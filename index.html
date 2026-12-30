@@ -35,6 +35,9 @@ button:hover,.btn:hover,select:hover{border-color:var(--mut)}
 .bar{height:2px;background:var(--line);margin:8px 0 18px}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
 #card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:30px 32px;min-height:320px;cursor:pointer;overflow-wrap:anywhere}
+#stage{position:relative;perspective:1100px}
+.slats{position:absolute;inset:0 0 auto 0;pointer-events:none;transform-style:preserve-3d}
+.slats>div{position:absolute;inset:0 0 auto 0;margin:0;backface-visibility:hidden;will-change:transform}
 .tag{font-size:.85rem;color:var(--mut)}
 #q{font-size:1.45rem;line-height:1.4;margin:8px 0 20px;white-space:pre-line}
 #a{border-top:1px solid var(--line);padding-top:18px;white-space:pre-line}
@@ -77,12 +80,14 @@ footer button:hover{color:var(--text)}
   <span>Celkem <b id="sAll">0</b></span>
 </div>
 <div class="bar"><i id="bar"></i></div>
+<div id="stage">
 <div id="card" tabindex="0" aria-live="polite">
   <div class="tag" id="t"></div>
   <div id="q"></div>
   <div id="a" hidden></div>
   <div id="x" hidden></div>
   <div class="hint" id="hint">Klikni nebo stiskni mezerník pro odpověď</div>
+</div>
 </div>
 <div class="actions" id="rate" hidden>
   <button class="again" data-g="1">1 · Znova<small id="i1"></small></button>
@@ -206,6 +211,7 @@ function math(el, text){
 }
 function next(){ current = queue[0] || null; flipped = false; render(); stats() }
 function render(){
+  stopFlip();
   $('a').hidden = !flipped;
   $('x').hidden = !flipped || !current?.x;
   $('rate').hidden = !flipped;
@@ -234,7 +240,55 @@ function stats(){
   $('sAll').textContent = cards.length;
   $('bar').style.width = (cards.length ? done/cards.length*100 : 0) + '%';
 }
-function flip(){ if (!current) return; flipped = !flipped; render() }
+let overlay = null;
+function stopFlip(){
+  if (!overlay) return;
+  overlay.remove(); overlay = null;
+  $('card').style.opacity = '';
+}
+// lamelové otočení: karta se rozpadne na svislé pruhy, které se jako vlna přetočí na druhou stranu
+function flip(){
+  if (!current) return;
+  const card = $('card');
+  if (!card.animate || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){ flipped = !flipped; render(); return }
+  stopFlip();
+  const before = card.cloneNode(true);
+  const dir = flipped ? -1 : 1;   // zpět se vlna valí opačně
+  flipped = !flipped; render();
+  const after = card.cloneNode(true);
+
+  const N = window.innerWidth < 520 ? 5 : 8, STEP = 45, OUT = 220, IN = 380;
+  overlay = document.createElement('div');
+  overlay.className = 'slats';
+  overlay.setAttribute('aria-hidden', 'true');
+  let last;
+  for (let i = 0; i < N; i++){
+    const delay = (dir > 0 ? i : N-1-i) * STEP;
+    const strip = face => {
+      const el = face.cloneNode(true);
+      el.style.clipPath = `inset(0 ${Math.max(0, 100 - (i+1)*100/N - .1)}% 0 ${i*100/N}%)`;
+      el.style.transformOrigin = `${(i+.5)*100/N}% 50%`;
+      overlay.append(el);
+      return el;
+    };
+    strip(before).animate([
+      {transform:'translateZ(0) rotateY(0deg)', filter:'brightness(1)', opacity:1},
+      {opacity:1, offset:.95},
+      {transform:`translateZ(60px) rotateY(${90*dir}deg)`, filter:'brightness(.65)', opacity:0}
+    ], {duration:OUT, delay, easing:'cubic-bezier(.5,0,.9,.6)', fill:'both'});
+    const anim = strip(after).animate([
+      {transform:`translateZ(60px) rotateY(${-90*dir}deg)`, filter:'brightness(.65)', opacity:0},
+      {opacity:1, offset:.04},
+      {transform:`translateZ(8px) rotateY(${12*dir}deg)`, filter:'brightness(1.04)', offset:.7},
+      {transform:'translateZ(0) rotateY(0deg)', filter:'brightness(1)', opacity:1}
+    ], {duration:IN, delay:delay+OUT, easing:'ease-out', fill:'both'});
+    if (delay === (N-1)*STEP) last = anim;
+  }
+  card.style.opacity = '0';
+  $('stage').append(overlay);
+  const mine = overlay;
+  last.onfinish = () => { if (overlay === mine) stopFlip() };
+}
 
 $('card').onclick = () => { if (!String(getSelection())) flip() };
 document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => rate(+b.dataset.g));
