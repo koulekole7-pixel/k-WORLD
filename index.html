@@ -35,9 +35,9 @@ button:hover,.btn:hover,select:hover{border-color:var(--mut)}
 .bar{height:2px;background:var(--line);margin:8px 0 18px}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
 #card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:30px 32px;min-height:320px;cursor:pointer;overflow-wrap:anywhere}
-#stage{position:relative;perspective:1100px}
-.slats{position:absolute;inset:0 0 auto 0;pointer-events:none;transform-style:preserve-3d}
-.slats>div{position:absolute;inset:0 0 auto 0;margin:0;backface-visibility:hidden;will-change:transform}
+#stage{position:relative}
+.ghost{position:absolute;inset:0 0 auto 0;overflow:hidden;pointer-events:none}
+#stage>.ghost{background:none;border-color:transparent;margin:0}
 .tag{font-size:.85rem;color:var(--mut)}
 #q{font-size:1.45rem;line-height:1.4;margin:8px 0 20px;white-space:pre-line}
 #a{border-top:1px solid var(--line);padding-top:18px;white-space:pre-line}
@@ -240,54 +240,44 @@ function stats(){
   $('sAll').textContent = cards.length;
   $('bar').style.width = (cards.length ? done/cards.length*100 : 0) + '%';
 }
-let overlay = null;
+let running = [], ghost = null;
 function stopFlip(){
-  if (!overlay) return;
-  overlay.remove(); overlay = null;
-  $('card').style.opacity = '';
+  running.forEach(a => a.cancel()); running = [];
+  ghost?.remove(); ghost = null;
 }
-// lamelové otočení: karta se rozpadne na svislé pruhy, které se jako vlna přetočí na druhou stranu
+// plynulé přelití: starý obsah se rozpustí, nový se z něj vynoří a karta mezitím změní výšku
 function flip(){
   if (!current) return;
   const card = $('card');
   if (!card.animate || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){ flipped = !flipped; render(); return }
+  const from = card.offsetHeight;   // změřit dřív, než se případná běžící animace zruší
   stopFlip();
-  const before = card.cloneNode(true);
-  const dir = flipped ? -1 : 1;   // zpět se vlna valí opačně
+  const old = card.cloneNode(true);
   flipped = !flipped; render();
-  const after = card.cloneNode(true);
+  const to = card.offsetHeight;
 
-  const N = window.innerWidth < 520 ? 5 : 8, STEP = 45, OUT = 220, IN = 380;
-  overlay = document.createElement('div');
-  overlay.className = 'slats';
-  overlay.setAttribute('aria-hidden', 'true');
-  let last;
-  for (let i = 0; i < N; i++){
-    const delay = (dir > 0 ? i : N-1-i) * STEP;
-    const strip = face => {
-      const el = face.cloneNode(true);
-      el.style.clipPath = `inset(0 ${Math.max(0, 100 - (i+1)*100/N - .1)}% 0 ${i*100/N}%)`;
-      el.style.transformOrigin = `${(i+.5)*100/N}% 50%`;
-      overlay.append(el);
-      return el;
-    };
-    strip(before).animate([
-      {transform:'translateZ(0) rotateY(0deg)', filter:'brightness(1)', opacity:1},
-      {opacity:1, offset:.95},
-      {transform:`translateZ(60px) rotateY(${90*dir}deg)`, filter:'brightness(.65)', opacity:0}
-    ], {duration:OUT, delay, easing:'cubic-bezier(.5,0,.9,.6)', fill:'both'});
-    const anim = strip(after).animate([
-      {transform:`translateZ(60px) rotateY(${-90*dir}deg)`, filter:'brightness(.65)', opacity:0},
-      {opacity:1, offset:.04},
-      {transform:`translateZ(8px) rotateY(${12*dir}deg)`, filter:'brightness(1.04)', offset:.7},
-      {transform:'translateZ(0) rotateY(0deg)', filter:'brightness(1)', opacity:1}
-    ], {duration:IN, delay:delay+OUT, easing:'ease-out', fill:'both'});
-    if (delay === (N-1)*STEP) last = anim;
-  }
-  card.style.opacity = '0';
-  $('stage').append(overlay);
-  const mine = overlay;
-  last.onfinish = () => { if (overlay === mine) stopFlip() };
+  old.classList.add('ghost');
+  old.setAttribute('aria-hidden', 'true');
+  $('stage').append(old);
+  ghost = old;
+
+  const time = {duration:600, easing:'cubic-bezier(.4,0,.2,1)', fill:'both'};
+  const height = [{height:from+'px'}, {height:to+'px'}];
+  running = [
+    card.animate(height, time),
+    old.animate(height, time),
+    old.animate([
+      {opacity:1, filter:'blur(0px)'},
+      {opacity:0, filter:'blur(8px)', offset:.6},
+      {opacity:0, filter:'blur(8px)'}
+    ], time),
+    ...[...card.children].map(el => el.animate([
+      {opacity:0, filter:'blur(8px)'},
+      {opacity:0, filter:'blur(8px)', offset:.2},
+      {opacity:1, filter:'blur(0px)'}
+    ], time))
+  ];
+  running[0].onfinish = stopFlip;
 }
 
 $('card').onclick = () => { if (!String(getSelection())) flip() };
