@@ -52,6 +52,9 @@ button:hover,.btn:hover,select:hover{border-color:var(--mut)}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
 #card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:30px 32px;min-height:320px;cursor:pointer;overflow-wrap:anywhere}
 #stage{position:relative}
+/* tažení karty: svislé posouvání a zoom prsty zůstávají prohlížeči */
+html{overflow-x:clip}
+#card{touch-action:pan-y pinch-zoom}
 .ghost{position:absolute;inset:0 0 auto 0;overflow:hidden;pointer-events:none}
 #stage>.ghost{background:none;border-color:transparent;margin:0}
 .tag{font-size:.85rem;color:var(--mut)}
@@ -1542,6 +1545,67 @@ $('shuffle').onclick = () => {
   start(false);
 };
 $('card').onclick = () => { if (!String(getSelection())) flip() };
+// tažení prstem nebo myší: doleva = další karta, doprava = předchozí
+let drag = null, swiped = false;
+const calm = () => !$('card').animate || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const offset = x => ({transform:'translateX(' + x + 'px)', opacity:1 - Math.min(Math.abs(x)/400, .5)});
+// široký vzorec se posouvá do strany sám, tam se netahá karta
+function scrollsSideways(el){
+  for (; el && el !== $('card'); el = el.parentElement)
+    if (el.scrollWidth > el.clientWidth && /auto|scroll/.test(getComputedStyle(el).overflowX)) return true;
+  return false;
+}
+function endDrag(e){
+  if (!drag || e.pointerId !== drag.id) return;
+  const {active, x, dx, t} = drag, card = $('card');
+  drag = null;
+  if (!active) return;
+  card.style.userSelect = card.style.transform = card.style.opacity = '';
+  const fast = Math.abs(dx) > 30 && Math.abs(dx) / (e.timeStamp - t) > .5;   // krátké švihnutí
+  const far = Math.abs(dx) > Math.min(90, card.offsetWidth/4);
+  const go = dx < 0 ? $('skip') : $('back');
+  if (e.type === 'pointerup' && (far || fast) && !go.disabled) turn(go === $('skip') ? skip : back, Math.sign(dx), x);
+  else if (!calm()) card.animate([offset(x), offset(0)], {duration:220, easing:'ease-out'});
+}
+// stará karta odjede ve směru tahu, nová přijede z druhé strany
+function turn(change, dir, x){
+  const card = $('card');
+  if (calm()){ change(); return }
+  const out = card.animate([offset(x), {transform:'translateX(' + dir*90 + 'px)', opacity:0}], {duration:140, easing:'ease-in', fill:'forwards'});
+  running = [out];
+  out.onfinish = () => {
+    change();   // render() přitom zruší odjezd
+    card.animate([{transform:'translateX(' + -dir*60 + 'px)', opacity:0}, offset(0)], {duration:260, easing:'ease-out'});
+  };
+}
+$('card').addEventListener('pointerdown', e => {
+  swiped = false;
+  if (!e.isPrimary || e.button || running.length && running[0].effect.getTiming().fill === 'forwards' || scrollsSideways(e.target)) return;
+  drag = {id:e.pointerId, x0:e.clientX, y0:e.clientY, t:e.timeStamp, x:0, dx:0, active:false};
+});
+addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const card = $('card'), dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
+  if (!drag.active){
+    if (Math.hypot(dx, dy) < 10) return;
+    if (Math.abs(dx) < Math.abs(dy) * 1.3){ drag = null; return }   // svislý pohyb = posouvání stránky
+    drag.active = swiped = true;
+    stopFlip();
+    card.setPointerCapture(e.pointerId);
+    card.style.userSelect = 'none';
+    getSelection().removeAllRanges();
+  }
+  drag.dx = dx;
+  // když tím směrem není kam, karta jen lehce popruží
+  drag.x = dx * ((dx < 0 ? $('skip') : $('back')).disabled ? .15 : .6);
+  card.style.transform = offset(drag.x).transform;
+  card.style.opacity = offset(drag.x).opacity;
+});
+addEventListener('pointerup', endDrag);
+addEventListener('pointercancel', endDrag);
+// po tažení se karta nesmí otočit ani zvětšit obrázek
+$('card').addEventListener('click', e => { if (swiped){ e.stopPropagation(); swiped = false } }, true);
+$('card').addEventListener('dragstart', e => e.preventDefault());
 document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => rate(+b.dataset.g));
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.tagName === 'SELECT') return;
