@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="sans-serif" font-size="14" fill="#222">
+<rect width="640" height="420" fill="#fff"/><text x="320.0" y="22" text-anchor="middle" font-weight="bold">NTC termistor B57421V2102J062</text>
+<path d="M66.0 44V368" stroke="#ddd"/><text x="66.0" y="386" text-anchor="middle">0</text>
+<path d="M176.8 44V368" stroke="#ddd"/><text x="176.8" y="386" text-anchor="middle">25</text>
+<path d="M287.6 44V368" stroke="#ddd"/><text x="287.6" y="386" text-anchor="middle">50</text>
+<path d="M398.4 44V368" stroke="#ddd"/><text x="398.4" y="386" text-anchor="middle">75</text>
+<path d="M509.2 44V368" stroke="#ddd"/><text x="509.2" y="386" text-anchor="middle">100</text>
+<path d="M620.0 44V368" stroke="#ddd"/><text x="620.0" y="386" text-anchor="middle">125</text>
+<path d="M66 368.0H620" stroke="#ddd"/><text x="59" y="373.0" text-anchor="end">0</text>
+<path d="M66 321.7H620" stroke="#ddd"/><text x="59" y="326.7" text-anchor="end">500</text>
+<path d="M66 275.4H620" stroke="#ddd"/><text x="59" y="280.4" text-anchor="end">1000</text>
+<path d="M66 229.1H620" stroke="#ddd"/><text x="59" y="234.1" text-anchor="end">1500</text>
+<path d="M66 182.9H620" stroke="#ddd"/><text x="59" y="187.9" text-anchor="end">2000</text>
+<path d="M66 136.6H620" stroke="#ddd"/><text x="59" y="141.6" text-anchor="end">2500</text>
+<path d="M66 90.3H620" stroke="#ddd"/><text x="59" y="95.3" text-anchor="end">3000</text>
+<path d="M66 44.0H620" stroke="#ddd"/><text x="59" y="49.0" text-anchor="end">3500</text>
+<path d="M66 44V368H620" fill="none" stroke="#222"/><text x="343.0" y="408" text-anchor="middle">Teplota (°C)</text><text transform="translate(16 206.0) rotate(-90)" text-anchor="middle">Odpor R (Ω)</text>
+<polyline fill="none" stroke="#c0392b" stroke-width="2.5" points="66.0,65.7 110.3,183.7 154.6,252.4 176.8,275.4 199.0,293.4 243.3,318.7 287.6,334.7 331.9,345.0 376.2,351.8 420.6,356.4 464.9,359.6 509.2,361.8 553.5,363.3 597.8,364.4 620.0,364.9"/></svg>

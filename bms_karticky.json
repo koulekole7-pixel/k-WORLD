@@ -13,21 +13,24 @@
    "okruh": "1. Spektrální charakteristiky",
    "otazka": "Jak se chová světlo modré LED po nasazení kloboučku s luminoforem z hlediska spektrálního složení a intenzity?",
    "odpoved": "V protokolech to přímo uvedeno není. Protokol jen ukládá porovnat spektrum s odkrytým a přikrytým luminoforem.",
-   "mimo": "Luminofor pohltí část modrého světla a vyzáří ho na delších vlnových délkách. Modrá špička zeslábne, přibude široké pásmo (zeleno-žluto-červené) a výsledek vnímáme jako bílé světlo. Celkový vyzářený výkon o něco klesne (ztráty při přeměně)."
+   "mimo": "Luminofor pohltí část modrého světla a vyzáří ho na delších vlnových délkách. Modrá špička zeslábne, přibude široké pásmo (zeleno-žluto-červené) a výsledek vnímáme jako bílé světlo. Celkový vyzářený výkon o něco klesne (ztráty při přeměně).",
+   "obrazek": [
+    "img/bila-led.png"
+   ]
   },
   {
    "okruh": "1. Spektrální charakteristiky",
    "otazka": "Pomocí čeho dochází k rozkladu světla ve spektrometru Ocean Optics USB2000+?",
-   "odpoved": "Pomocí **difrakční mřížky**. Rozložené spektrum pak zrcátko a sběrná čočka soustředí na lineární CCD senzor (Sony ILX511, 2048 pixelů), takže každý pixel odpovídá určité vlnové délce.",
-   "obrazek": [
-    "img/spektrometr.png"
-   ]
+   "odpoved": "Pomocí **difrakční mřížky**. Rozložené spektrum pak zrcátko a sběrná čočka soustředí na lineární CCD senzor (Sony ILX511, 2048 pixelů), takže každý pixel odpovídá určité vlnové délce."
   },
   {
    "okruh": "1. Spektrální charakteristiky",
    "otazka": "Jaký je spektrální rozsah žárovky se žhaveným vláknem?",
    "odpoved": "Žárovka je tepelný zářič: vyzařuje ve viditelné oblasti a výrazně i v blízké infračervené (NIR). Konkrétní meze protokol neuvádí.",
-   "mimo": "Spektrum je spojité, zhruba od 350–400 nm hluboko do IR (řádově jednotky µm). Maximum leží v IR, kolem 1 µm."
+   "mimo": "Spektrum je spojité, zhruba od 350–400 nm hluboko do IR (řádově jednotky µm). Maximum leží v IR, kolem 1 µm.",
+   "obrazek": [
+    "img/zarovka.png"
+   ]
   },
   {
    "okruh": "1. Spektrální charakteristiky",
@@ -35,55 +38,46 @@
    "odpoved": "Každý zdroj má jiné spektrální složení. Slunce má široké spektrum s absorpčními pásmy atmosféry. Žárovka září i v NIR, zářivky a výbojky v NIR prakticky ne.",
    "mimo": "Slunce a žárovka: spojité spektrum.\nZářivka/výbojka: čárové (ostré špičky).\nLED: jedno úzké pásmo (bílá LED = modrá špička + široké pásmo luminoforu).\nLaser: prakticky jediná velmi úzká čára.",
    "obrazek": [
-    "img/denni-spektrum.png"
+    "img/denni-spektrum.png",
+    "img/zarovka.png",
+    "img/zarivka.png",
+    "img/led-barvy.png"
    ]
   },
   {
    "okruh": "1. Spektrální charakteristiky",
    "otazka": "Jak se liší červený polovodičový laser od červené LED?",
    "odpoved": "V protokolech to přímo uvedeno není. Měří se to jako úkol (obě spektra do jednoho grafu).",
-   "mimo": "Laser má velmi úzké spektrum (jednotky nm a méně), světlo je koherentní a málo rozbíhavé. LED má širší spektrum (desítky nm), je nekoherentní a svítí do širokého úhlu."
+   "mimo": "Laser má velmi úzké spektrum (jednotky nm a méně), světlo je koherentní a málo rozbíhavé. LED má širší spektrum (desítky nm), je nekoherentní a svítí do širokého úhlu.",
+   "obrazek": [
+    "img/led-barvy.png"
+   ]
   },
   {
    "okruh": "2. Magnetické senzory",
    "otazka": "K čemu lze využít magnetický senzor s jazýčkovými kontakty a jaké má vlastnosti?",
-   "odpoved": "K **detekci přítomnosti magnetického pole** (např. přiblížení magnetu). Dva feromagnetické kontakty ve skleněné trubičce se v poli zmagnetují, přitáhnou a sepnou.\nVýstup je jen dvoustavový (sepnuto/rozepnuto) a má **hysterezi** – pole pro sepnutí a rozepnutí se liší.",
-   "obrazek": [
-    "img/jazyckovy-kontakt.png"
-   ]
+   "odpoved": "K **detekci přítomnosti magnetického pole** (např. přiblížení magnetu). Dva feromagnetické kontakty ve skleněné trubičce se v poli zmagnetují, přitáhnou a sepnou.\nVýstup je jen dvoustavový (sepnuto/rozepnuto) a má **hysterezi** – pole pro sepnutí a rozepnutí se liší."
   },
   {
    "okruh": "2. Magnetické senzory",
    "otazka": "Z jakého materiálu se vyrábí jazýčkové kontakty?",
    "odpoved": "Z **feromagnetického** materiálu, zataveného ve skleněné trubičce s inertním plynem.",
-   "mimo": "Obvykle slitina niklu a železa (NiFe), stykové plochy bývají pokoveny (např. rhodiem nebo rutheniem).",
-   "obrazek": [
-    "img/jazyckovy-kontakt.png"
-   ]
+   "mimo": "Obvykle slitina niklu a železa (NiFe), stykové plochy bývají pokoveny (např. rhodiem nebo rutheniem)."
   },
   {
    "okruh": "2. Magnetické senzory",
    "otazka": "Co umožňuje měřit magnetorezistivní můstek (např. HMC1501)?",
-   "odpoved": "Přesně **úhel magnetického pole** (přesnost až $0{,}07^\\circ$), dále rotaci (otáčky) a vzdálenost. Reaguje na směr siločar, na velikosti pole téměř nezáleží. Nejcitlivější typy slouží i jako elektronický kompas.",
-   "obrazek": [
-    "img/mr-vyuziti.png"
-   ]
+   "odpoved": "Přesně **úhel magnetického pole** (přesnost až $0{,}07^\\circ$), dále rotaci (otáčky) a vzdálenost. Reaguje na směr siločar, na velikosti pole téměř nezáleží. Nejcitlivější typy slouží i jako elektronický kompas."
   },
   {
    "okruh": "2. Magnetické senzory",
    "otazka": "Jaké je vnitřní uspořádání magnetorezistivního můstku (např. HMC1501)?",
-   "odpoved": "Čtyři magnetorezistory zapojené do **Wheatstoneova můstku**. Vlivem pole se odpor dvou protilehlých zvýší ($R+\\Delta R$) a druhých dvou sníží ($R-\\Delta R$). Výstupem je rozdílové napětí $\\Delta V$ úhlopříčky.",
-   "obrazek": [
-    "img/mr-mustek.png"
-   ]
+   "odpoved": "Čtyři magnetorezistory zapojené do **Wheatstoneova můstku**. Vlivem pole se odpor dvou protilehlých zvýší ($R+\\Delta R$) a druhých dvou sníží ($R-\\Delta R$). Výstupem je rozdílové napětí $\\Delta V$ úhlopříčky."
   },
   {
    "okruh": "2. Magnetické senzory",
    "otazka": "K čemu se využívá Hallův senzor?",
-   "odpoved": "Ke snímání magnetického pole, typicky pro **snímání pozice a otáček**. Lineární senzor A1301 dává napětí úměrné magnetické indukci s citlivostí $2{,}5\\ \\text{mV/G}$.",
-   "obrazek": [
-    "img/hall.png"
-   ]
+   "odpoved": "Ke snímání magnetického pole, typicky pro **snímání pozice a otáček**. Lineární senzor A1301 dává napětí úměrné magnetické indukci s citlivostí $2{,}5\\ \\text{mV/G}$."
   },
   {
    "okruh": "3. Senzory síly",
@@ -105,10 +99,7 @@
   {
    "okruh": "3. Senzory síly",
    "otazka": "Na čem závisí mechanické napětí v ohýbaném nosníku?",
-   "odpoved": "$$\\sigma_x=\\frac{6F\\,x}{b\\,h^2}=\\frac{3E\\,y_0\\,h\\,x}{2l^3}$$\nNa působící síle $F$, vzdálenosti $x$ místa od volného konce, šířce $b$ a hlavně tloušťce $h$ (kvadraticky). Vyjádřeno přes průhyb $y_0$ závisí na modulu pružnosti $E$, tloušťce a délce $l$.",
-   "obrazek": [
-    "img/tenzometry.png"
-   ]
+   "odpoved": "$$\\sigma_x=\\frac{6F\\,x}{b\\,h^2}=\\frac{3E\\,y_0\\,h\\,x}{2l^3}$$\nNa působící síle $F$, vzdálenosti $x$ místa od volného konce, šířce $b$ a hlavně tloušťce $h$ (kvadraticky). Vyjádřeno přes průhyb $y_0$ závisí na modulu pružnosti $E$, tloušťce a délce $l$."
   },
   {
    "okruh": "3. Senzory síly",
@@ -118,18 +109,12 @@
   {
    "okruh": "3. Senzory síly",
    "otazka": "Kde je místo největšího mechanického namáhání nosníku (kam umístit tenzometr)?",
-   "odpoved": "**U vetknutí** (upevnění) nosníku. Napětí roste se vzdáleností $x$ od volného konce, kde síla působí, takže tam bude změna odporu největší.",
-   "obrazek": [
-    "img/tenzometry.png"
-   ]
+   "odpoved": "**U vetknutí** (upevnění) nosníku. Napětí roste se vzdáleností $x$ od volného konce, kde síla působí, takže tam bude změna odporu největší."
   },
   {
    "okruh": "3. Senzory síly",
    "otazka": "Jaký je princip určení X-Y polohy v ploše pomocí senzorů síly?",
-   "odpoved": "Destička leží na čtyřech senzorech v rozích. Čím blíž je dotyk k rohu, tím větší sílu tam senzor měří. Poloha se spočítá jako těžiště sil:\n$$x=\\frac{F_2+F_3}{F_1+F_2+F_3+F_4},\\quad y=\\frac{F_3+F_4}{F_1+F_2+F_3+F_4}$$\nVlastní váhu destičky je třeba odečíst (offset).",
-   "obrazek": [
-    "img/xy-poloha.png"
-   ]
+   "odpoved": "Destička leží na čtyřech senzorech v rozích. Čím blíž je dotyk k rohu, tím větší sílu tam senzor měří. Poloha se spočítá jako těžiště sil:\n$$x=\\frac{F_2+F_3}{F_1+F_2+F_3+F_4},\\quad y=\\frac{F_3+F_4}{F_1+F_2+F_3+F_4}$$\nVlastní váhu destičky je třeba odečíst (offset)."
   },
   {
    "okruh": "3. Senzory síly",
@@ -154,18 +139,12 @@
   {
    "okruh": "4. Detektory kovů",
    "otazka": "Na jakém principu pracuje záznějový detektor kovů (BFO)?",
-   "odpoved": "Kov změní indukčnost hledací cívky a tím frekvenci oscilátoru $f_0=\\dfrac{1}{2\\pi\\sqrt{LC}}$. Signál se smíchá se signálem referenčního oscilátoru a vyhodnocuje se jen **rozdílová frekvence** (zázněj), obvykle slyšitelná.",
-   "obrazek": [
-    "img/zaznejovy.png"
-   ]
+   "odpoved": "Kov změní indukčnost hledací cívky a tím frekvenci oscilátoru $f_0=\\dfrac{1}{2\\pi\\sqrt{LC}}$. Signál se smíchá se signálem referenčního oscilátoru a vyhodnocuje se jen **rozdílová frekvence** (zázněj), obvykle slyšitelná."
   },
   {
    "okruh": "4. Detektory kovů",
    "otazka": "Jak pracuje detektor založený na utlumení vířivými proudy?",
-   "odpoved": "Střídavé pole cívky indukuje v kovu **vířivé proudy**. Ty vytvoří sekundární pole působící proti budicímu a tím ho oslabí. Detektor měří změnu napěťového přenosu mezi dvěma cívkami (změnu amplitudy oscilátoru). U feromagnetik navíc působí zakřivení siločar, které může přenos zesílit i zeslabit.",
-   "obrazek": [
-    "img/virive-proudy.png"
-   ]
+   "odpoved": "Střídavé pole cívky indukuje v kovu **vířivé proudy**. Ty vytvoří sekundární pole působící proti budicímu a tím ho oslabí. Detektor měří změnu napěťového přenosu mezi dvěma cívkami (změnu amplitudy oscilátoru). U feromagnetik navíc působí zakřivení siločar, které může přenos zesílit i zeslabit."
   },
   {
    "okruh": "4. Detektory kovů",
@@ -188,10 +167,7 @@
   {
    "okruh": "4. Detektory kovů",
    "otazka": "Jak kov způsobuje rozvážení magnetického toku cívek v detektoru vysílač-přijímač?",
-   "odpoved": "Cívky jsou natočené o 90° nebo překryté (dvojité D) tak, aby se jejich společný tok vykompenzoval – přijímací cívka nemá téměř žádný signál. Kov v blízkosti vlivem **vířivých proudů nebo ohnutím siločar** rovnováhu poruší, vzroste vazba a na přijímací cívce se objeví signál. Jeho fáze navíc prozradí vodivost (typ) kovu.",
-   "obrazek": [
-    "img/vysilac-prijimac.png"
-   ]
+   "odpoved": "Cívky jsou natočené o 90° nebo překryté (dvojité D) tak, aby se jejich společný tok vykompenzoval – přijímací cívka nemá téměř žádný signál. Kov v blízkosti vlivem **vířivých proudů nebo ohnutím siločar** rovnováhu poruší, vzroste vazba a na přijímací cívce se objeví signál. Jeho fáze navíc prozradí vodivost (typ) kovu."
   },
   {
    "okruh": "4. Detektory kovů",
@@ -212,36 +188,22 @@
   {
    "okruh": "5. MEMS akcelerometry",
    "otazka": "Jaké průběhy napětí z akcelerometru lze očekávat u harmonických vibrací a skokových změn polohy?",
-   "odpoved": "Akcelerometr měří druhou derivaci polohy.\n**Harmonické:** $y=Y_m\\sin\\omega t \\Rightarrow a=-\\omega^2 Y_m\\sin\\omega t$ – opět sinus, v protifázi, amplituda roste s $\\omega^2$.\n**Skok polohy:** krátké špičky opačné polarity na hranách, mezi nimi nula; reálně po nich doznívají tlumené vlastní kmity soustavy.",
-   "obrazek": [
-    "img/vibrace-sinus.png",
-    "img/vibrace-skok.png"
-   ]
+   "odpoved": "Akcelerometr měří druhou derivaci polohy.\n**Harmonické:** $y=Y_m\\sin\\omega t \\Rightarrow a=-\\omega^2 Y_m\\sin\\omega t$ – opět sinus, v protifázi, amplituda roste s $\\omega^2$.\n**Skok polohy:** krátké špičky opačné polarity na hranách, mezi nimi nula; reálně po nich doznívají tlumené vlastní kmity soustavy."
   },
   {
    "okruh": "5. MEMS akcelerometry",
    "otazka": "Jaký charakter má závislost výstupního napětí akcelerometru při měření náklonu?",
-   "odpoved": "**Sinusový / kosinusový**, protože senzor měří průmět tíhového zrychlení do své osy:\n$$U=U_{max}\\sin\\alpha\\quad\\text{resp.}\\quad U=U_{max}\\cos\\alpha$$\nOsy X a Y jsou proti sobě posunuté o 90°.",
-   "obrazek": [
-    "img/naklon.png"
-   ]
+   "odpoved": "**Sinusový / kosinusový**, protože senzor měří průmět tíhového zrychlení do své osy:\n$$U=U_{max}\\sin\\alpha\\quad\\text{resp.}\\quad U=U_{max}\\cos\\alpha$$\nOsy X a Y jsou proti sobě posunuté o 90°."
   },
   {
    "okruh": "5. MEMS akcelerometry",
    "otazka": "Na jakém principu pracují moderní integrované MEMS akcelerometry?",
-   "odpoved": "Na čipu je **pohyblivá hmota na pružných (torzních) závěsech**. Zrychlení ji vychýlí proti síle pružiny a výchylka se vyhodnotí **změnou kapacity**: k jedné elektrodě se přiblíží (kapacita roste), od druhé vzdálí (klesá). Na čipu je i zesilovač a teplotní kompenzace.",
-   "obrazek": [
-    "img/mems-model.png",
-    "img/mems-provedeni.png"
-   ]
+   "odpoved": "Na čipu je **pohyblivá hmota na pružných (torzních) závěsech**. Zrychlení ji vychýlí proti síle pružiny a výchylka se vyhodnotí **změnou kapacity**: k jedné elektrodě se přiblíží (kapacita roste), od druhé vzdálí (klesá). Na čipu je i zesilovač a teplotní kompenzace."
   },
   {
    "okruh": "6. Optické senzory",
    "otazka": "Jak pracuje optický senzor vzdálenosti s IR-LED, PIN diodou a triangulací? Co je pro funkci zásadní a co ne?",
-   "odpoved": "IR LED vyšle paprsek, ten se odrazí od objektu a přes optiku dopadne na PIN (polohově citlivý) detektor. **Úhel dopadu** závisí na vzdálenosti, a proto se mění i **místo dopadu**. To rozdělí proud na $I_1$ a $I_2$ a z jejich **poměru** se určí vzdálenost.\n**Zásadní:** úhel/poloha dopadu.\n**Nepodstatné:** množství odraženého světla (barva a odrazivost objektu) – téměř nemá vliv.",
-   "obrazek": [
-    "img/triangulace.png"
-   ]
+   "odpoved": "IR LED vyšle paprsek, ten se odrazí od objektu a přes optiku dopadne na PIN (polohově citlivý) detektor. **Úhel dopadu** závisí na vzdálenosti, a proto se mění i **místo dopadu**. To rozdělí proud na $I_1$ a $I_2$ a z jejich **poměru** se určí vzdálenost.\n**Zásadní:** úhel/poloha dopadu.\n**Nepodstatné:** množství odraženého světla (barva a odrazivost objektu) – téměř nemá vliv."
   },
   {
    "okruh": "6. Optické senzory",
@@ -255,10 +217,7 @@
   {
    "okruh": "6. Optické senzory",
    "otazka": "Jaké jsou vlastnosti Grayova kódu?",
-   "odpoved": "Mezi dvěma po sobě jdoucími stavy se změní **vždy jen jeden bit**, takže nemohou vzniknout falešné mezistavy. Proto je „bezpečný“ pro kodéry. Konstruuje se zrcadlením: kód se zrcadlově přepíše, horní polovině se předřadí 0, spodní 1.",
-   "obrazek": [
-    "img/gray.png"
-   ]
+   "odpoved": "Mezi dvěma po sobě jdoucími stavy se změní **vždy jen jeden bit**, takže nemohou vzniknout falešné mezistavy. Proto je „bezpečný“ pro kodéry. Konstruuje se zrcadlením: kód se zrcadlově přepíše, horní polovině se předřadí 0, spodní 1."
   },
   {
    "okruh": "6. Optické senzory",
@@ -269,10 +228,7 @@
    "okruh": "6. Optické senzory",
    "otazka": "Jaký vliv má Schmittův klopný obvod na zpracování signálu z optické závory?",
    "odpoved": "Pozvolnou (analogovou) změnu napětí z fototranzistoru převede na **ostré, jednoznačně definované logické úrovně**.",
-   "mimo": "Díky hysterezi (různé prahy pro 0→1 a 1→0) také brání zakmitávání při šumu kolem prahu.",
-   "obrazek": [
-    "img/koder-schema.png"
-   ]
+   "mimo": "Díky hysterezi (různé prahy pro 0→1 a 1→0) také brání zakmitávání při šumu kolem prahu."
   },
   {
    "okruh": "6. Optické senzory",
@@ -299,7 +255,10 @@
    "okruh": "7. Teplotní senzory",
    "otazka": "Jaké jsou vlastnosti PT1000, PN diody, NTC termistoru a KTY 83-120 z hlediska linearity a citlivosti?",
    "odpoved": "**PT1000:** téměř lineární, malá citlivost (dle tabulky asi $3{,}85\\ \\Omega/^\\circ\\text{C}$, tj. cca 0,39 %/°C).\n**PN dioda:** mírně nelineární, napětí s teplotou klesá.\n**NTC:** vysoká citlivost, silně nelineární (nutná linearizace).\n**KTY:** křemíkový, kladný koeficient, prakticky lineární (protokol a katalog popisují KTY82).",
-   "mimo": "KTY83-120 v podkladech není. Má podobné chování: R₂₅ ≈ 1000 Ω, citlivost asi 0,8 %/°C (tedy zhruba dvojnásobná proti Pt). Dioda: asi −2 mV/°C."
+   "mimo": "KTY83-120 v podkladech není. Má podobné chování: R₂₅ ≈ 1000 Ω, citlivost asi 0,8 %/°C (tedy zhruba dvojnásobná proti Pt). Dioda: asi −2 mV/°C.",
+   "obrazek": [
+    "img/teplotni-senzory.svg"
+   ]
   },
   {
    "okruh": "7. Teplotní senzory",
@@ -315,7 +274,10 @@
   {
    "okruh": "7. Teplotní senzory",
    "otazka": "Jak se mění odpor termistoru NTC se zvyšující se teplotou?",
-   "odpoved": "**Klesá**, a to nelineárně (přibližně exponenciálně):\n$$R=A\\,e^{B/T}$$"
+   "odpoved": "**Klesá**, a to nelineárně (přibližně exponenciálně):\n$$R=A\\,e^{B/T}$$",
+   "obrazek": [
+    "img/ntc.svg"
+   ]
   },
   {
    "okruh": "7. Teplotní senzory",
@@ -349,10 +311,7 @@
   {
    "okruh": "8. Ultrazvuk a plyny",
    "otazka": "Na jakém principu pracují senzory plynů a chemických par řady TGS?",
-   "odpoved": "Citlivou vrstvou je zahřívaný zrnitý oxid cíničitý $\\text{SnO}_2$. Na čistém vzduchu se na povrch váže kyslík, odebírá elektrony a vytváří **potenciálovou bariéru** → velký odpor. Detekovaný plyn kyslík redukuje, bariéra se sníží a **odpor klesne**. Vyhodnocuje se děličem napětí.",
-   "obrazek": [
-    "img/tgs-zapojeni.png"
-   ]
+   "odpoved": "Citlivou vrstvou je zahřívaný zrnitý oxid cíničitý $\\text{SnO}_2$. Na čistém vzduchu se na povrch váže kyslík, odebírá elektrony a vytváří **potenciálovou bariéru** → velký odpor. Detekovaný plyn kyslík redukuje, bariéra se sníží a **odpor klesne**. Vyhodnocuje se děličem napětí."
   },
   {
    "okruh": "8. Ultrazvuk a plyny",
@@ -373,10 +332,7 @@
   {
    "okruh": "9. Termočlánek a Peltier",
    "otazka": "Co se dá měřit pomocí termočlánku?",
-   "odpoved": "**Rozdíl teplot** mezi dvěma spoji. Absolutní teplotu jen tehdy, když známe teplotu srovnávacího (studeného) konce – ta se měří jiným senzorem (v přípravku LM35) a přičte se.",
-   "obrazek": [
-    "img/termoclanek.png"
-   ]
+   "odpoved": "**Rozdíl teplot** mezi dvěma spoji. Absolutní teplotu jen tehdy, když známe teplotu srovnávacího (studeného) konce – ta se měří jiným senzorem (v přípravku LM35) a přičte se."
   },
   {
    "okruh": "9. Termočlánek a Peltier",
@@ -391,26 +347,17 @@
   {
    "okruh": "9. Termočlánek a Peltier",
    "otazka": "Co je to Seebeckův jev?",
-   "odpoved": "Vznik elektrického napětí na spojích dvou různých vodičů (s různou výstupní prací elektronu), mají-li spoje **různou teplotu**. V uzavřené smyčce pak teče proud. Při stejných teplotách se napětí vyruší. Teplo → elektřina.",
-   "obrazek": [
-    "img/termoclanek.png"
-   ]
+   "odpoved": "Vznik elektrického napětí na spojích dvou různých vodičů (s různou výstupní prací elektronu), mají-li spoje **různou teplotu**. V uzavřené smyčce pak teče proud. Při stejných teplotách se napětí vyruší. Teplo → elektřina."
   },
   {
    "okruh": "9. Termočlánek a Peltier",
    "otazka": "Co je to Peltierův jev?",
-   "odpoved": "Opak Seebeckova jevu: průchodem proudu spoji dvou různých materiálů vzniká **rozdíl teplot** – jedna strana se ochlazuje, druhá ohřívá. Otočením směru proudu se strany prohodí. Elektřina → teplo/chlad.",
-   "obrazek": [
-    "img/peltier.png"
-   ]
+   "odpoved": "Opak Seebeckova jevu: průchodem proudu spoji dvou různých materiálů vzniká **rozdíl teplot** – jedna strana se ochlazuje, druhá ohřívá. Otočením směru proudu se strany prohodí. Elektřina → teplo/chlad."
   },
   {
    "okruh": "9. Termočlánek a Peltier",
    "otazka": "Co musí být splněno, aby se Peltierův článek dal využít ke chlazení?",
-   "odpoved": "Na **teplé straně musí být chladič**, který odvede teplo včetně Joulova tepla. Jinak se sice vytvoří rozdíl teplot, ale obě strany budou topit. Proud také nesmí být příliš velký.",
-   "obrazek": [
-    "img/peltier.png"
-   ]
+   "odpoved": "Na **teplé straně musí být chladič**, který odvede teplo včetně Joulova tepla. Jinak se sice vytvoří rozdíl teplot, ale obě strany budou topit. Proud také nesmí být příliš velký."
   },
   {
    "okruh": "9. Termočlánek a Peltier",
@@ -430,10 +377,7 @@
   {
    "okruh": "10. Kapacitní senzor",
    "otazka": "Jaké uspořádání desek se hodí pro detekci velkých a jaké pro malé posuny?",
-   "odpoved": "**Malé posuny:** změna vzdálenosti $d$ – při malé mezeře velmi citlivé (využívá to i senzor tlaku v tonometru).\n**Velké posuny:** změna plochy překryvu $S$ – závislost je lineární v celém rozsahu.",
-   "obrazek": [
-    "img/kondenzator-desky.png"
-   ]
+   "odpoved": "**Malé posuny:** změna vzdálenosti $d$ – při malé mezeře velmi citlivé (využívá to i senzor tlaku v tonometru).\n**Velké posuny:** změna plochy překryvu $S$ – závislost je lineární v celém rozsahu."
   },
   {
    "okruh": "10. Kapacitní senzor",
@@ -443,10 +387,7 @@
   {
    "okruh": "10. Kapacitní senzor",
    "otazka": "Proč kapacitní senzor reaguje i na přiblížení ruky?",
-   "odpoved": "Ruka (tělo) je **vodivá** a má vazbu na zem. Vytvoří s deskami přídavné (parazitní) kapacity, které se přičtou k měřené. Celková kapacita vzroste a frekvence multivibrátoru klesne. Vliv je různý podle toho, ke které desce se přiblížíš (druhá je spojená se zemí).",
-   "obrazek": [
-    "img/parazitni-kapacity.png"
-   ]
+   "odpoved": "Ruka (tělo) je **vodivá** a má vazbu na zem. Vytvoří s deskami přídavné (parazitní) kapacity, které se přičtou k měřené. Celková kapacita vzroste a frekvence multivibrátoru klesne. Vliv je různý podle toho, ke které desce se přiblížíš (druhá je spojená se zemí)."
   }
  ]
 }
