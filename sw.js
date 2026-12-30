@@ -1,5 +1,5 @@
 // offline provoz: vlastní soubory nejdřív ze sítě (ať se projeví nové verze), KaTeX z mezipaměti
-const CACHE = 'karticky-v1';
+const CACHE = 'karticky-v2';
 const FILES = [
   "./",
   "index.html",
@@ -33,7 +33,7 @@ const FILES = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys()
@@ -43,8 +43,12 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const own = new URL(e.request.url).origin === location.origin;
-  const network = () => fetch(e.request).then(res => {
-    if (res.ok){ const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)) }
+  // vlastní soubory se vždy ověří na serveru, mezipaměť prohlížeče nesmí vrátit starou verzi
+  const network = () => fetch(e.request, own ? {cache: 'no-cache'} : {}).then(res => {
+    if (res.ok){
+      const copy = res.clone();
+      e.waitUntil(caches.open(CACHE).then(c => c.put(e.request, copy)));
+    }
     return res;
   });
   const cached = () => caches.match(e.request, {ignoreSearch: own});

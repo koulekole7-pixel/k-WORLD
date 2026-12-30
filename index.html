@@ -317,7 +317,27 @@ $('del').onclick = () => { if (confirm('Odebrat balíček „'+deck+'“ i s pok
 
 fillDecks(load(K+'last', builtin.name));
 // instalace jako aplikace
-if (window.navigator?.serviceWorker) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (window.navigator?.serviceWorker) navigator.serviceWorker.register('sw.js', {updateViaCache:'none'}).then(reg => {
+  // nainstalovaná appka se z pozadí jen probudí, proto se na novou verzi ptáme i sami
+  let running = null, busy = false;
+  async function checkUpdate(){
+    if (busy || !navigator.onLine) return;
+    busy = true;
+    try{
+      reg.update().catch(() => {});
+      const res = await fetch(location.href, {cache:'no-store'});
+      if (res.ok){
+        const text = await res.text();
+        if (running === null) running = text;
+        else if (text !== running) location.reload();   // pokrok je v localStorage, neztratí se
+      }
+    }catch{}   // bez signálu zůstane současná verze
+    busy = false;
+  }
+  navigator.serviceWorker.ready.then(checkUpdate);
+  addEventListener('online', checkUpdate);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate() });
+}).catch(() => {});
 let installEvent = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvent = e; $('install').hidden = false });
 addEventListener('appinstalled', () => $('install').hidden = true);
