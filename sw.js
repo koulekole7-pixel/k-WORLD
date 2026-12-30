@@ -1,12 +1,12 @@
 // offline provoz: vlastní soubory nejdřív ze sítě (ať se projeví nové verze), KaTeX z mezipaměti
-const CACHE = 'karticky-v4';
+const CACHE = 'karticky-v5';
 const FILES = [
   "./",
   "index.html",
   "manifest.webmanifest",
-  "icon-192.png",
-  "icon-512.png",
-  "apple-touch-icon.png",
+  "eso-192.png",
+  "eso-512.png",
+  "eso-apple.png",
   "img/bila-led.png",
   "img/denni-spektrum.png",
   "img/fototranzistor.png",

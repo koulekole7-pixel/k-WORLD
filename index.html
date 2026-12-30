@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kartičky">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="eso-192.png">
+<link rel="apple-touch-icon" href="eso-apple.png">
 <title>Kartičky</title>
 <script>
 // režim se nastaví ještě před vykreslením, aby stránka neprobliknula
@@ -70,12 +70,15 @@ footer{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:28px;padding-top:12px
 footer button{border:0;background:none;padding:0;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
 footer button:hover{color:var(--text)}
 #f{display:flex;flex-direction:column;gap:10px;margin-top:18px;white-space:normal}
+#f figure{margin:0}
+#f figcaption{font-size:.9rem;font-weight:600;text-align:center;margin-bottom:4px}
 #f img{display:block;width:auto;margin:0 auto;max-width:100%;max-height:420px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:6px;cursor:zoom-in}
 #zoom{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.85);overflow:auto;display:flex;padding:12px;cursor:zoom-out}
 #zoom img{margin:auto;width:min(100%,1000px);height:auto;background:#fff;border-radius:6px;padding:8px}
 #shuffle{min-height:42px;border-radius:8px}
 #shuffle[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--panel);font-weight:600}
-.nav{margin-top:10px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
+.nav button{min-height:40px}
 .nav button:disabled{opacity:.4;cursor:default}
 [hidden]{display:none!important}
 @media(max-width:520px){main{padding:16px 12px}#card{padding:20px 18px}#q{font-size:1.25rem}.kbd{display:none}}
@@ -120,8 +123,9 @@ footer button:hover{color:var(--text)}
   <button class="good" data-g="2">2 · Dobré<small id="i2"></small></button>
   <button class="easy" data-g="3">3 · Snadné<small id="i3"></small></button>
 </div>
-<div class="nav"><button type="button" id="back" disabled>← Předchozí karta</button></div>
-<p class="kbd">Mezerník = otočit · 1 = Znova · 2 = Dobré · 3 = Snadné · ← = předchozí karta</p>
+<div class="nav"><button type="button" id="back" disabled>← Předchozí</button>
+  <button type="button" id="skip" disabled>Přeskočit →</button></div>
+<p class="kbd">Mezerník = otočit · 1 = Znova · 2 = Dobré · 3 = Snadné · ← = předchozí · → = přeskočit</p>
 <footer>
   <button id="cram">Projít všechny znovu</button>
   <button id="reset">Smazat pokrok balíčku</button>
@@ -674,6 +678,13 @@ function start(all){
   }
   next();
 }
+// přeskočení: karta jde bez hodnocení na konec fronty
+function skip(){
+  if (queue.length < 2) return;
+  history.push({id: current.id, prev: progress[current.id], queue: queue.slice()});
+  queue.push(queue.shift());
+  next();
+}
 // návrat na předchozí kartu vrátí i její hodnocení
 function back(){
   const last = history.pop(); if (!last) return;
@@ -715,12 +726,17 @@ function render(){
   $('x').hidden = !flipped || !current?.x;
   $('f').hidden = !flipped || !current?.img.length;
   $('back').disabled = !history.length;
+  $('skip').disabled = queue.length < 2;
   $('f').replaceChildren(...(current?.img ?? []).map(src => {
     const img = document.createElement('img');   // načte se už na lícové straně, ať po otočení neposkočí
     img.src = src; img.alt = 'Obrázek k odpovědi';
     img.onclick = e => { e.stopPropagation(); zoom(src) };
-    img.onerror = () => img.remove();
-    return img;
+    const fig = document.createElement('figure'), name = document.createElement('figcaption');
+    name.textContent = NAMES[src] ?? '';
+    name.hidden = !NAMES[src];
+    fig.append(name, img);
+    img.onerror = () => fig.remove();
+    return fig;
   }));
   $('rate').hidden = !flipped;
   $('hint').hidden = flipped || !current;
@@ -748,6 +764,15 @@ function stats(){
   $('sAll').textContent = cards.length;
   $('bar').style.width = (cards.length ? done/cards.length*100 : 0) + '%';
 }
+// název světelného zdroje nad grafem spektra
+const NAMES = {
+  'img/slunce.png':'Sluneční záření',
+  'img/denni-spektrum.png':'Denní světlo',
+  'img/zarovka.png':'Žárovka se žhaveným vláknem',
+  'img/zarivka.png':'Zářivka',
+  'img/bila-led.png':'Bílá LED (modrá LED s luminoforem)',
+  'img/led-barvy.png':'Barevné LED – modrá, žlutozelená, červená'
+};
 function zoom(src){
   const img = document.createElement('img'); img.src = src; img.alt = 'Zvětšený obrázek';
   $('zoom').replaceChildren(img); $('zoom').hidden = false;
@@ -795,6 +820,7 @@ function flip(){
 document.body.onclick = () => {};
 $('zoom').onclick = () => $('zoom').hidden = true;
 $('back').onclick = back;
+$('skip').onclick = skip;
 $('shuffle').onclick = () => {
   shuffled = !shuffled;
   $('shuffle').setAttribute('aria-pressed', shuffled);
@@ -806,6 +832,7 @@ document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.tagName === 'SELECT') return;
   if (!$('zoom').hidden){ if (e.key === 'Escape' || e.code === 'Space'){ e.preventDefault(); $('zoom').hidden = true } return }
   if (e.key === 'ArrowLeft' || e.key === 'Backspace'){ e.preventDefault(); back(); return }
+  if (e.key === 'ArrowRight'){ e.preventDefault(); skip(); return }
   if (e.code === 'Space' && e.target.tagName === 'BUTTON') return;
   if (e.code === 'Space'){ e.preventDefault(); flip() }
   else if (['1','2','3'].includes(e.key)) rate(+e.key);
