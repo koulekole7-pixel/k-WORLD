@@ -43,7 +43,8 @@ node --check sw.js              # syntaxe service workeru
 
 - Primárním zdrojem jsou protokoly (a jejich datasheety). Co v nich není, patří do pole `mimo`.
 - Ke každé otázce jedna stručná, ale dostatečně vysvětlující odpověď.
-- Obrázky jen grafy, charakteristiky a průběhy. Žádné fotky měřicích sestav, elektrická schémata ani nevyplněné šablony z protokolů.
+- Obrázky: grafy, charakteristiky a průběhy. Schémata tam patří, když si je uživatel vyžádá nebo je chce otázka (např. „nakreslete“). Žádné fotky měřicích sestav ani nevyplněné šablony z protokolů.
+- Zkouškový balíček (`bms_zkouska.json`, v `index.html` blok `builtin-zk`) má v `img/zk/` výřezy slajdů z `../Prezentace/`, včetně schémat. Vzorce a odvození v odpovědích vycházejí z týchž slajdů; kde je na slajdu chyba, odpověď uvádí správný tvar.
 - Obrázky z internetu (spektra) nesmí odporovat protokolům. Na stránce se zdroje neuvádějí; autory zapisuj do `ZDROJE.txt`, licence CC BY-SA to vyžaduje.
 - Popisky nad spektry (název světelného zdroje) jsou v mapě `NAMES` v `index.html`, klíčované cestou k obrázku.
 
