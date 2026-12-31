@@ -29,7 +29,7 @@ node --check sw.js              # syntaxe service workeru
 
 ## Architektura
 
-**Data.** Vestavěný balíček je JSON v `<script id="builtin">` v `index.html`. Stejný obsah je v `bms_karticky.json`, takže se **změny kartiček dělají na obou místech**. Pole karty: `otazka`, `odpoved`, `okruh`, volitelně `mimo` (doplnění mimo protokoly, zobrazuje se zvlášť s upozorněním) a `obrazek` (pole cest). `normalize()` přijímá i anglické názvy polí a sjednocuje vestavěná i nahraná (JSON/CSV) data.
+**Data.** Vestavěný balíček je JSON v `<script id="builtin">` v `index.html`. Stejný obsah je v `bms_karticky.json`, takže se **změny kartiček dělají na obou místech**. Pole karty: `otazka`, `odpoved`, `okruh`, volitelně `mimo` (doplnění mimo protokoly, zobrazuje se zvlášť s upozorněním) a `obrazek` (pole cest). V textu odpovědi `**…**` znamená tučně a `==…==` decentní zvýraznění (skládá je `math()`); potřebný vztah se rámuje přes `\boxed{}` v KaTeXu. `normalize()` přijímá i anglické názvy polí a sjednocuje vestavěná i nahraná (JSON/CSV) data.
 
 **Pokrok.** `localStorage` s prefixem `flash:`, pro každý balíček zvlášť. ID karty je hash z `okruh|otázka`, takže **přeformulování otázky nebo přejmenování okruhu zahodí uložený pokrok** té karty.
 

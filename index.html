@@ -60,6 +60,7 @@ html{overflow-x:clip}
 .tag{font-size:.85rem;color:var(--mut)}
 #q{font-size:1.45rem;line-height:1.4;margin:8px 0 20px;white-space:pre-line}
 #a{border-top:1px solid var(--line);padding-top:18px;white-space:pre-line}
+#a mark{background:none;color:var(--acc);font-weight:600}
 #x{margin-top:20px;border-left:2px solid var(--warn);padding-left:14px;font-size:.93rem;white-space:pre-line}
 #x small{display:block;color:var(--warn);font-weight:600}
 .katex-display{overflow-x:auto;overflow-y:hidden;margin:.5em 0;white-space:normal}
@@ -539,81 +540,85 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "1. Úvod – proč senzory",
    "otazka": "Napište 6 základních energetických (signálových) domén obklopujících náš reálný svět",
-   "odpoved": "1. **Elektrická** – napětí, proud, odpor, kapacita\n2. **Mechanická** – poloha, síla, tlak, zrychlení, průtok\n3. **Teplotní** – teplota, teplo, tepelný tok\n4. **Magnetická** – magnetická indukce a tok\n5. **Záření** – světlo, IR, UV, rtg\n6. **Biochemická** – koncentrace látek, pH, plyny, biomolekuly\n\nSenzor převádí veličinu z některé domény (nejčastěji) na elektrický signál.",
+   "odpoved": "1. ==**elektrická**==\n2. ==**mechanická**==\n3. ==**teplotní**==\n4. ==**magnetická**==\n5. ==**záření**==\n6. ==**biochemická**==",
    "obrazek": [
-    "img/zk/s01-12.png"
+    "img/zk/s01-12.png",
+    "img/zk/domeny.svg"
    ]
   },
   {
    "okruh": "1. Úvod – proč senzory",
    "otazka": "Nakreslete, jak vzniká doména MEMS, MOES, co vyjadřuje zkratka",
-   "odpoved": "Vznikají **propojením energetických domén** na jednom čipu (multidisciplinarita).\n**MEMS** = Mikro Elektro Mechanický Systém (elektronika + mechanika).\n**MOES** = Mikro Opto Elektrický Systém (elektronika + optika).\nSpojením všech tří vzniká MOEMS (např. matice mikrozrcadel).",
+   "odpoved": "Domény vznikají ==**propojením energetických domén**== v jedné mikrostruktuře.\n**MEMS** = Mikro Elektro Mechanický Systém (==elektronika + mechanika==).\n**MOES** = Mikro Opto Elektrický Systém (==elektronika + optika==).",
    "obrazek": [
-    "img/zk/s01-16.png"
+    "img/zk/s01-16.png",
+    "img/zk/mems.svg"
    ]
   },
   {
    "okruh": "1. Úvod – proč senzory",
    "otazka": "Uveďte 3 hlavní funkce měřicího (regulačního) řetězce",
-   "odpoved": "1. **Snímání informace** (vstup) – senzory\n2. **Zpracování signálu** – analogově (ASP) nebo digitálně (DSP)\n3. **Akční funkce** (výstup) – aktuátory, které zpětně působí na prostředí",
+   "odpoved": "1. ==**Snímání informace**==: senzor převede měřenou veličinu na elektrický signál.\n2. ==**Zpracování signálu**==: signál se zesílí, filtruje a vyhodnotí, analogově (ASP) nebo digitálně (DSP).\n3. ==**Akční funkce**==: aktuátor podle výsledku působí zpět na prostředí.",
    "obrazek": [
-    "img/zk/s01-17.png"
+    "img/zk/s01-17.png",
+    "img/zk/retezec.svg"
    ]
   },
   {
    "okruh": "1. Úvod – proč senzory",
    "otazka": "Aktivní a pasivní senzory. Definujte aktivní a pasivní senzor. Uveďte konkrétní příklady senzorů pro obě skupiny. Principiální blokové zapojení pro měření fyzikální veličiny (pasivní a aktivní senzor).",
-   "odpoved": "**Aktivní (generátorový):** sám z měřené veličiny vyrobí elektrický signál, pro samotný převod nepotřebuje napájení. Termočlánek, piezoelektrický senzor, fotodioda ve fotovoltaickém režimu, indukční snímač.\n\n**Pasivní (modulační):** měřená veličina jen mění jeho parametr (R, L, C), potřebuje pomocný zdroj energie. Termistor, tenzometr, kapacitní senzor, fotorezistor.",
+   "odpoved": "**Aktivní (generátorový)** senzor ==si elektrický signál vyrobí sám== z energie měřené veličiny, takže pro samotný převod ==nepotřebuje napájení==. Příklady: termočlánek, piezoelektrický senzor, fotodioda ve fotovoltaickém režimu, indukční snímač.\n**Pasivní (modulační)** senzor žádné napětí nevyrábí, ==měřená veličina jen mění jeho parametr== ($R$, $L$, $C$). Aby se změna projevila jako signál, ==potřebuje pomocný zdroj== $U_0$. Příklady: termistor, tenzometr, kapacitní senzor, fotorezistor.",
    "obrazek": [
-    "img/zk/s01-22.png"
+    "img/zk/s01-22.png",
+    "img/zk/aktivni.svg"
    ]
   },
   {
    "okruh": "1. Úvod – proč senzory",
    "otazka": "Napište alespoň 5 základních požadavků na výběr senzoru",
-   "odpoved": "• jednoznačná závislost výstupu na vstupu a vhodný tvar přenosové charakteristiky\n• velká citlivost a požadovaná přesnost\n• časová stálost a spolehlivost\n• vhodná frekvenční charakteristika (časová konstanta)\n• minimální závislost na parazitních vlivech (teplota, tlak, vlhkost)\n• minimální zatěžování a ovlivňování měřeného prostředí\n• co největší výstupní signál\n\nVšechny najednou splnit nelze – **výběr senzoru je vždy kompromis**."
+   "odpoved": "• ==**jednoznačná závislost**== výstupu na vstupu, aby z výstupu šla určit měřená hodnota\n• ==**velká citlivost a přesnost**==, aby se rozlišily i malé změny\n• ==**časová stálost a spolehlivost**==, aby se údaj časem neměnil\n• ==**vhodná frekvenční charakteristika**==, aby senzor stíhal sledovat změny veličiny\n• ==**malý vliv rušivých veličin**== (teplota, tlak, vlhkost)\n• ==**minimální ovlivnění měřeného prostředí**=="
   },
   {
    "okruh": "2. Senzorové sítě a IoT",
    "otazka": "Nakreslete princip činnosti senzorových sítí v medicíně (BAN)",
-   "odpoved": "**BAN (Body Area Network)** = síť senzorů na těle pacienta.\nSenzory (EKG, EEG, EMG, EOG, teplota, tlak, vodivost kůže) bezdrátově posílají data do **osobní řídicí jednotky** (telefon, hodinky). Ta je přes internet předá na server, odkud je sleduje lékař; při problému jde alarm.\nPoužití: dlouhodobé sledování pacientů (i doma), sportovců, vojáků.",
+   "odpoved": "**BAN (Body Area Network)** je ==síť senzorů umístěných na těle pacienta==. Senzory měří například EKG, EEG, teplotu nebo tlak a data posílají ==**bezdrátově na krátkou vzdálenost**== do osobní jednotky (telefonu). Ta je ==přes internet předá na server==, kde je sleduje lékař, a při nebezpečných hodnotách vyvolá alarm.",
    "obrazek": [
-    "img/zk/s02-30.png"
+    "img/zk/s02-30.png",
+    "img/zk/ban.svg"
    ]
   },
   {
    "okruh": "2. Senzorové sítě a IoT",
    "otazka": "Nakreslete princip využití Internetu věcí (IoT) v medicíně",
-   "odpoved": "Řetězec: **senzory → brána → internet / cloud → aplikace**.\n• senzory (nositelné, v lůžku, v bytě) měří veličiny\n• brána sbírá data a připojuje je k internetu\n• server data ukládá, zpracovává a vizualizuje\n• klienti (lékař, sestra, rodina, pacient) je čtou a mohou zpětně řídit aktuátory (např. dávkovač léku)",
+   "odpoved": "Princip je řetězec ==**senzory → brána → internet (cloud) → uživatel**==. Senzory na pacientovi nebo v bytě měří veličiny a bezdrátově je posílají do brány. Brána je připojuje k internetu, na serveru se data ukládají a vyhodnocují a lékař nebo rodina je čtou odkudkoli.",
    "obrazek": [
-    "img/zk/s02-34.png"
+    "img/zk/s02-34.png",
+    "img/zk/iot.svg"
    ]
   },
   {
    "okruh": "2. Senzorové sítě a IoT",
    "otazka": "Nakreslete princip činnosti implantované senzorové sítě BAN",
-   "odpoved": "**Implantované senzory** snímají srdce, mozek, míchu; umí i **aktivně stimulovat** (kardiostimulátor, hluboká mozková stimulace u Parkinsonovy choroby, páteřní stimulátor, stimulátor močového měchýře).\nKomunikují bezdrátově přes kůži s jednotkou na těle a ta dál s lékařem – obousměrně.\nNároky: **biokompatibilita**, velmi nízká spotřeba, odolnost proti rušení (Wi-Fi, mikrovlnky, mobily).",
+   "odpoved": "Senzory jsou ==**uvnitř těla**== a snímají například činnost srdce nebo mozku. Některé umí i **stimulovat** (kardiostimulátor, hluboká mozková stimulace). Komunikují ==bezdrátově přes tkáň s jednotkou na povrchu těla== a ta dál s okolím, a to oběma směry.",
    "obrazek": [
-    "img/zk/s02-37.png"
+    "img/zk/s02-37.png",
+    "img/zk/implant.svg"
    ]
   },
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Napište základní typy parametrů charakterizujících senzor (3 typy)",
-   "odpoved": "1. **Statické** – chování v ustáleném stavu (přesnost, citlivost, linearita …)\n2. **Dynamické** – odezva na změnu vstupu v čase (doba odezvy, časová konstanta, frekvenční charakteristika)\n3. **Vliv prostředí** – chyby od okolí a vzájemné působení senzoru, prostředí a zátěže",
-   "obrazek": [
-    "img/zk/s03-19.png"
-   ]
+   "odpoved": "1. ==**Statické parametry**== popisují chování v ustáleném stavu, kdy se vstup nemění (citlivost, přesnost, linearita).\n2. ==**Dynamické parametry**== popisují, jak rychle a jak věrně výstup sleduje změnu vstupu (časová konstanta, frekvenční charakteristika).\n3. ==**Vliv prostředí**== zahrnuje chyby způsobené okolím a vzájemné působení senzoru, měřeného prostředí a zátěže."
   },
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Vyjmenujte alespoň 5 základních statických parametrů charakterizujících senzor",
-   "odpoved": "• přesnost\n• rozlišovací schopnost\n• citlivost, selektivita\n• práh citlivosti a práh měření\n• linearita, zkreslení\n• šum\n• hystereze, reprodukovatelnost\n• nestabilita a drift\n• výstupní impedance, rozsah měření"
+   "odpoved": "• ==**přesnost**==: jak blízko je údaj skutečné hodnotě\n• ==**citlivost**==: změna výstupu na jednotkovou změnu vstupu\n• ==**rozlišovací schopnost**==: nejmenší rozlišitelná změna vstupu\n• ==**práh citlivosti**==: nejmenší vstup, na který senzor reaguje\n• ==**linearita**==: odchylka charakteristiky od přímky\n• ==**hystereze**==: rozdíl výstupu při rostoucí a klesající veličině\n• ==**reprodukovatelnost**==: shoda výsledků opakovaných měření\n• ==**drift**==: pomalá změna výstupu v čase"
   },
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Nakreslete obecnou a ideální převodní charakteristiku senzoru, napište základní rovnice popisující charakteristiky",
-   "odpoved": "Převodní charakteristika je závislost výstupu $y$ na vstupní veličině $x$.\n**Obecná:** $y = f(x)$ – libovolná křivka.\n**Ideální lineární:** $y = k\\cdot x$ – přímka, citlivost $k$ je všude stejná.",
+   "odpoved": "Převodní charakteristika je ==závislost výstupu $y$ na vstupní veličině $x$==.\n**Obecná** charakteristika reálného senzoru je libovolná křivka:\n$$\\boxed{y = f(x)}$$\n**Ideální** charakteristika je přímka procházející počátkem:\n$$\\boxed{y = k\\cdot x}$$\nSměrnice $k = \\Delta y/\\Delta x$ je citlivost. Je v celém rozsahu stejná.",
    "obrazek": [
     "img/zk/s03-05.png",
     "img/zk/s03-05-2.png"
@@ -622,7 +627,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Nakreslete princip vzniku aditivní a multiplikativní chyby",
-   "odpoved": "**Aditivní (chyba nuly):** charakteristika je posunutá o konstantu, $y = A + kx$. Chyba je stejná v celém rozsahu.\n**Multiplikativní (chyba citlivosti):** změní se směrnice, $y = k_2 x$ místo $y = kx$. Chyba roste úměrně s měřenou hodnotou.",
+   "odpoved": "Ideální senzor má charakteristiku $y = kx$.\n**Aditivní chyba (chyba nuly)** ==posune celou přímku o konstantu==:\n$$\\boxed{y = A + kx}$$\nAbsolutní chyba $\\Delta y = A$ je v celém rozsahu stejná, proto nejvíc vadí u malých hodnot.\n**Multiplikativní chyba (chyba citlivosti)** ==změní směrnici==:\n$$\\boxed{y = k_2 x} \\quad\\Rightarrow\\quad \\Delta y = (k_2 - k)\\,x$$\nChyba roste úměrně s měřenou hodnotou.",
    "obrazek": [
     "img/zk/s03-06.png"
    ]
@@ -630,7 +635,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Nakreslete princip kalibrace nelineárních senzorů",
-   "odpoved": "**Kalibrace (cejchování)** = zvýšení přesnosti. Porovná se reálná charakteristika s ideální (teoretickou) a zjistí se odchylka:\n$$\\delta = X_m - X_t$$\n$\\delta$ – odchylka skutečné hodnoty od teoretické, $\\Delta$ – odchylka teoretické hodnoty od tolerančního pásma. Odchylka se pak koriguje (tabulka, proložená přímka, polynom).\n**Nelinearita** se vztahuje k proložené přímce $y = A_0 + konst\\cdot x$ nebo k přímce krajními body: $\\delta = f(x) - k_i x$, přímku volíme tak, aby byla největší $\\delta$ co nejmenší.",
+   "odpoved": "Reálná charakteristika se od ideální odchyluje. **Kalibrace** znamená, že se senzoru přivedou známé hodnoty, ==porovná se jeho údaj se správnou hodnotou a zjistí se odchylka==:\n$$\\boxed{\\delta = X_m - X_t}$$\n$X_m$ je změřená a $X_t$ správná hodnota. ==Odchylka se pak při měření odečítá== (tabulkou nebo proloženou křivkou), takže se přesnost zvýší.\nU nelineárního senzoru se linearita posuzuje vůči proložené přímce:\n$$\\delta = f(x) - (A_0 + k x)$$\nPřímka se volí tak, aby největší $\\delta$ byla co nejmenší.",
    "obrazek": [
     "img/zk/s03-07.png"
    ]
@@ -638,45 +643,41 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Napište matematický vztah pro definice přesnosti",
-   "odpoved": "**Relativní chyba senzoru** (vztaženo ke skutečné hodnotě):\n$$\\varepsilon_a = 100\\cdot\\frac{X_m - X_t}{X_t}\\ (\\%)$$\n**Vztaženo na plný rozsah výstupu** (FSO – Full Scale Output):\n$$\\varepsilon_f = 100\\cdot\\frac{X_m - X_t}{X_{FSO}}\\ (\\%)$$\n$X_m$ změřená (measurement), $X_t$ správná (true) hodnota."
+   "odpoved": "Přesnost se vyjadřuje chybou, tedy rozdílem změřené hodnoty $X_m$ a správné hodnoty $X_t$.\n==**Relativní chyba**== vztažená ke správné hodnotě:\n$$\\boxed{\\varepsilon_a = \\frac{X_m - X_t}{X_t}\\cdot 100\\ (\\%)}$$\n==**Chyba vztažená k plnému rozsahu**== (FSO):\n$$\\boxed{\\varepsilon_f = \\frac{X_m - X_t}{X_{FSO}}\\cdot 100\\ (\\%)}$$"
   },
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Napište matematický vztah pro rozlišovací schopnost",
-   "odpoved": "Nejmenší rozlišitelná změna vstupu vztažená k rozsahu:\n$$R_{max} = \\frac{\\Delta X_{min}}{X_{max} - X_{min}}\\cdot 100\\ [\\%]$$\nČím menší číslo, tím jemnější rozlišení."
+   "odpoved": "Rozlišovací schopnost je ==nejmenší změna vstupu $\\Delta X_{min}$==, která se ještě projeví na výstupu, vztažená k rozsahu:\n$$\\boxed{R = \\frac{\\Delta X_{min}}{X_{max}-X_{min}}\\cdot 100\\ (\\%)}$$\nČím menší číslo, tím jemnější rozlišení."
   },
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Napište matematický vztah pro průměrnou rozlišovací schopnost",
-   "odpoved": "$$R_{av} = 100\\cdot\\frac{\\sum_{i=1}^{n}\\Delta X_i}{n\\cdot(X_{max}-X_{min})}\\ (\\%)$$\n$\\Delta X_i$ je rozlišitelný krok v $i$-tém úseku, $n$ počet úseků."
+   "odpoved": "Rozlišitelný krok nemusí být v celém rozsahu stejný. Průměrná rozlišovací schopnost je proto ==průměr z $n$ kroků vztažený k rozsahu==:\n$$\\boxed{R_{av} = \\frac{\\frac{1}{n}\\sum_{i=1}^{n}\\Delta X_i}{X_{max}-X_{min}}\\cdot 100\\ (\\%)}$$"
   },
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Napište matematické vztahy pro citlivost, selektivitu, citlivost multisenzorového systému",
-   "odpoved": "**Citlivost** (platí v daném pracovním bodě $P_0$):\n$$S = \\frac{\\Delta y}{\\Delta x}$$\n**Selektivita** – citlivost na zvolenou veličinu $\\alpha$:\n$$S_\\alpha = \\frac{\\Delta y}{\\Delta x_\\alpha}$$\n**Multisenzorový systém** – $\\beta$-tý senzor, veličina $\\alpha$:\n$$S_{\\alpha\\beta} = \\frac{\\Delta y_\\beta}{\\Delta x_\\alpha}$$"
+   "odpoved": "==**Citlivost**== říká, o kolik se změní výstup při změně vstupu. U nelineární charakteristiky platí v daném pracovním bodě:\n$$\\boxed{S = \\frac{\\Delta y}{\\Delta x}}$$\n==**Selektivita**== je schopnost reagovat jen na zvolenou veličinu $\\alpha$, i když působí i jiné:\n$$\\boxed{S_\\alpha = \\frac{\\Delta y}{\\Delta x_\\alpha}}$$\n==**Multisenzorový systém**==: citlivost $\\beta$-tého senzoru na veličinu $\\alpha$:\n$$\\boxed{S_{\\alpha\\beta} = \\frac{\\Delta y_\\beta}{\\Delta x_\\alpha}}$$"
   },
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Napište vztah pro minimální detekovatelný signál",
-   "odpoved": "**MDS** (minimum detectable signal) je signál, který se právě odliší od vnitřního šumu senzoru (odstup signál/šum = 1).\nŠum na výstupu je efektivní hodnota šumového napětí:\n$$y_{š} = \\sqrt{\\overline{u_š^2}}$$\nPřepočteno na vstup:\n$$x_{min} = \\frac{\\sqrt{\\overline{u_š^2}}}{S}$$",
-   "obrazek": [
-    "img/zk/s03-12.png"
-   ]
+   "odpoved": "Senzor má vlastní šum, takže i bez vstupního signálu na výstupu kolísá napětí. **Minimální detekovatelný signál** je takový, jehož odezva je ==právě stejně velká jako šum== (poměr signál/šum = 1):\n$$S\\cdot x_{min} = \\sqrt{\\overline{u_š^2}}\\quad\\Rightarrow\\quad \\boxed{x_{min} = \\frac{\\sqrt{\\overline{u_š^2}}}{S}}$$\n$\\sqrt{\\overline{u_š^2}}$ je efektivní hodnota šumového napětí a $S$ citlivost."
   },
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Nakreslete křivky vyjadřující hysterezi a reprodukovatelnost",
-   "odpoved": "**Hystereze:** při stejném vstupu je výstup jiný, když veličina **roste** a když **klesá** – smyčka, udává se $\\Delta y_{max}$.\n**Reprodukovatelnost:** rozdíl výstupů v **opakovaných cyklech** měření za stejných podmínek.\nObě se udávají v % FSO.",
+   "odpoved": "**Hystereze**: při stejné hodnotě vstupu je výstup jiný ==podle toho, zda veličina rostla, nebo klesala==. Charakteristika tvoří smyčku s největším rozdílem $\\Delta y_{max}$.\n**Reprodukovatelnost**: ==při opakovaných cyklech za stejných podmínek== se křivky nepřekrývají přesně. Udává se největším rozdílem $R$ mezi cykly.",
    "obrazek": [
     "img/zk/s03-13.png",
-    "img/zk/s03-13-2.png",
-    "img/zk/s03-14.png"
+    "img/zk/s03-13-2.png"
    ]
   },
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Nakreslete elektrický model senzoru s napěťovým výstupem a připojením zátěže, napište podmínky mezi výstupní impedancí senzoru s napěťovým výstupem a vstupní impedancí zátěže",
-   "odpoved": "Model: zdroj napětí $y(t)$ v sérii s výstupní impedancí $Z_{out}$, zátěž je vstupní impedance $Z_{in}$.\n$$u_{in} = y\\cdot\\frac{Z_{in}}{Z_{in}+Z_{out}}$$\nAby se signál neztrácel, musí platit $Z_{in} \\gg Z_{out}$.",
+   "odpoved": "Senzor se nahradí ==zdrojem napětí $y(t)$ v sérii s výstupní impedancí $Z_{out}$==, vyhodnocovací obvod vstupní impedancí $Z_{in}$. Vznikne dělič:\n$$u_{in} = y\\cdot\\frac{Z_{in}}{Z_{in}+Z_{out}}$$\nAby se na vstup dostalo celé napětí senzoru, musí být zlomek blízký jedné:\n$$\\boxed{Z_{in} \\gg Z_{out}}$$",
    "obrazek": [
     "img/zk/s03-15.png"
    ]
@@ -684,7 +685,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Nakreslete elektrický model senzoru s proudovým výstupem a připojením zátěže, napište podmínky mezi výstupní impedancí senzoru s proudovým výstupem a vstupní impedancí zátěže",
-   "odpoved": "Model: zdroj proudu $y(t)$ s paralelní výstupní impedancí $Z_{out}$, k němu zátěž $Z_{in}$.\n$$i_{in} = y\\cdot\\frac{Z_{out}}{Z_{out}+Z_{in}}$$\nAby proud tekl do zátěže, musí platit $Z_{in} \\ll Z_{out}$.",
+   "odpoved": "Senzor se nahradí ==zdrojem proudu $y(t)$ s paralelní výstupní impedancí $Z_{out}$==, k němu je připojena zátěž $Z_{in}$. Proud se mezi ně rozdělí:\n$$i_{in} = y\\cdot\\frac{Z_{out}}{Z_{out}+Z_{in}}$$\nAby téměř všechen proud tekl do zátěže, musí platit:\n$$\\boxed{Z_{in} \\ll Z_{out}}$$",
    "obrazek": [
     "img/zk/s03-15-2.png"
    ]
@@ -692,7 +693,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Nakreslete a popište charakteristiky včetně os: pracovní rozsah senzoru, práh měření",
-   "odpoved": "Osy: vodorovně vstup $x$, svisle výstup $y$.\n**Práh měření** $x_T$ – nejmenší hodnota vstupu, od které senzor dává použitelný výstup (ideální senzor reaguje už od nuly).\n**Pracovní rozsah** $x_{min}$ až $x_{max}$ – oblast, kde má senzor deklarovanou citlivost a přesnost; mimo ni se charakteristika ohýbá nebo saturuje.",
+   "odpoved": "**Práh měření** $x_T$ je ==nejmenší hodnota vstupu, od které lze z výstupu veličinu určit==. Pod ním je odezva příliš malá nebo utopená v šumu. Kreslí se v osách vstup $x$ a výstup $y$.\n**Pracovní rozsah** $x_{min}$ až $x_{max}$ je ==oblast, kde má senzor zaručenou citlivost a přesnost==. Kreslí se jako závislost citlivosti na $x$: uvnitř rozsahu je citlivost téměř stálá, na okrajích klesá.",
    "obrazek": [
     "img/zk/s03-16.png",
     "img/zk/s03-16-2.png"
@@ -701,7 +702,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Nakreslete model senzoru jako black-box s příkladem vstupního a výstupního zpětného působení",
-   "odpoved": "Senzor je „černá skříňka“: vstup $x$, výstup $y$.\n**Vstupní zpětné působení** – senzor ovlivní měřené prostředí (teploměr odebírá teplo, snímač průtoku brzdí tekutinu).\n**Výstupní zpětné působení** – zátěž ovlivní senzor (vyhodnocovací obvod s malou vstupní impedancí zatíží výstup).\nK tomu vlastní chyby senzoru (systematické, náhodné, stárnutí).",
+   "odpoved": "Senzor se bere jako „černá skříňka“ se vstupem $x$ a výstupem $y$, o jejíž vnitřek se nezajímáme.\n**Vstupní zpětné působení**: ==senzor ovlivňuje to, co měří==. ==Teploměr odebírá teplo, průtokoměr brzdí tekutinu==.\n**Výstupní zpětné působení**: ==připojený obvod ovlivňuje senzor==. Malá vstupní impedance zatíží výstup a napětí poklesne.",
    "obrazek": [
     "img/zk/s03-23.png"
    ]
@@ -709,7 +710,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Nakreslete model senzoru s působením chybových veličin: uveďte příklady chybových veličin, hlavních a vedlejších vstupních veličin",
-   "odpoved": "Příklad tlakový senzor:\n**Hlavní vstupní:** tlak. **Hlavní výstupní:** napětí (i s chybami).\n**Vedlejší vstupní:** teplota, čas, napájecí napětí.\n**Chybové veličiny** (vlastnosti, které zkreslují výstup): nelinearita, hystereze, reprodukovatelnost, nestabilita, chyba kalibrace, teplotní koeficient, napěťová citlivost.",
+   "odpoved": "Na tlakovém senzoru:\n==**Hlavní vstupní veličina**== je ta, kterou chceme měřit (tlak), ==**hlavní výstupní veličina**== je signál senzoru (napětí).\n==**Vedlejší vstupní veličiny**== působí zároveň, i když je měřit nechceme: teplota, čas, napájecí napětí.\n==**Chybové veličiny**== jsou vlastnosti, kvůli kterým se výstup liší od ideálního: nelinearita, hystereze, reprodukovatelnost, stabilita, kalibrace, teplotní koeficient, napěťová citlivost.",
    "obrazek": [
     "img/zk/s03-24.png"
    ]
@@ -717,16 +718,15 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Nakreslete princip kompenzační metody ke zmenšení chyb (např. vyloučení vlivu teploty na měření)",
-   "odpoved": "Rušivou veličinu $R$ (typicky teplotu) **měří druhý senzor** a v rozdílovém členu se od výstupu hlavního senzoru odečte:\n$$y_{vyst} = (y + R) - R = y$$\nPodmínka: rušivou veličinu lze samostatně snímat.",
+   "odpoved": "Použije se, když lze rušivou veličinu (nejčastěji teplotu) snímat zvlášť. ==**Měřicí senzor**== vnímá měřenou veličinu i rušení, ==**kompenzační senzor**== jen rušení. ==Rozdílový člen signály odečte==:\n$$\\boxed{y_{výst} = (y + R) - R = y}$$\nOba senzory musí být stejné a ve stejných podmínkách.",
    "obrazek": [
-    "img/zk/s03-26.png",
-    "img/zk/s03-26-2.png"
+    "img/zk/s03-26.png"
    ]
   },
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Nakreslete princip diferenciální metody ke zmenšení chyb (např. vyloučení vlivu posunutí na měření)",
-   "odpoved": "**Dva stejné senzory** (totožné charakteristiky): měřená veličina na ně působí s opačným znaménkem, rušivá $r$ se shodným. Výstupy se odečtou:\n$$Y \\approx (Y_0+\\Delta Y+R) - (Y_0-\\Delta Y+R) = 2\\,\\Delta Y$$\nRušení $R$ i klidová hodnota $Y_0$ zmizí, **citlivost se zdvojnásobí** a zlepší se linearita.",
+   "odpoved": "Dva **stejné senzory** se zapojí tak, že měřená veličina na ně působí s ==opačným znaménkem== ($x_0 \\pm \\Delta x$), ale rušení $R$ stejně. Výstupy se odečtou:\n$$\\boxed{Y = (Y_0+\\Delta Y+R) - (Y_0-\\Delta Y+R) = 2\\,\\Delta Y}$$\nRušení i klidová hodnota zmizí, ==**citlivost je dvojnásobná**== a zlepší se linearita, protože se odečtou i sudé členy nelinearity.",
    "obrazek": [
     "img/zk/s03-27.png"
    ]
@@ -734,7 +734,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Nakreslete blokově princip zpětnovazební metody pro zmenšování chyb",
-   "odpoved": "Výstup se **zpětným převodníkem** (E → fyzikální veličina) převede na veličinu $x_k$, která se odečte od měřené $x_0$. Senzor pak pracuje jen s malou odchylkou $x_0 - x_k$ kolem nuly.\nVýsledek určuje hlavně zpětný převodník, takže se **potlačí nelinearita** senzoru.",
+   "odpoved": "Výstup $Y$ se ==**zpětným převodníkem**== převede zpět na stejnou fyzikální veličinu $x_k$ a ta se ==odečte od měřené $x_0$==. Senzor tak vidí jen malý rozdíl. Je-li $A$ zesílení senzoru se zesilovačem a $\\beta$ přenos zpětného převodníku:\n$$Y = A(x_0 - \\beta Y)\\quad\\Rightarrow\\quad \\boxed{Y = \\frac{A}{1+A\\beta}\\,x_0 \\approx \\frac{x_0}{\\beta}\\ \\ (A\\beta\\gg1)}$$\nVýsledek tedy nezávisí na nelineárním senzoru, ale jen na zpětném převodníku.",
    "obrazek": [
     "img/zk/s03-28.png"
    ]
@@ -742,16 +742,15 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Nakreslete blokově princip linearizace sériovým členem pro zmenšování chyb",
-   "odpoved": "Za nelineární senzor se zařadí **linearizační člen s inverzní charakteristikou**, takže celek je lineární.\nAnalogově: obvod s nelineárním prvkem.\nDigitálně: A/D převodník → paměť ROM (tabulka) → D/A převodník. Je přesnější, ale po výměně senzoru se musí změnit data.",
+   "odpoved": "Za nelineární senzor se zařadí ==**linearizační člen s inverzní charakteristikou**==. Má-li senzor $x_1 = f(x)$, člen provede $y = k\\cdot f^{-1}(x_1)$, takže celek je lineární:\n$$\\boxed{y = k\\,x}$$",
    "obrazek": [
-    "img/zk/s03-29.png",
-    "img/zk/s03-30.png"
+    "img/zk/s03-29.png"
    ]
   },
   {
    "okruh": "3. Parametry senzorů",
    "otazka": "Nakreslete blokově princip korekce dynamické charakteristiky senzoru",
-   "odpoved": "Za senzor se zařadí **korekční člen**, který upraví jeho kmitočtovou charakteristiku (např. RC členy – dolní, horní nebo pásmová propust).\nPomalý senzor (dolní propust) se doplní derivačním členem a celková šířka pásma se rozšíří.",
+   "odpoved": "Senzor bývá pomalý, chová se jako **dolní propust**: na vysokých frekvencích jeho přenos klesá. Za něj se zařadí ==**korekční člen**== ==s opačným průběhem== (typicky RC obvod), který právě vyšší frekvence zdůrazní. Přenosy se násobí, takže výsledná charakteristika zůstane rovná do vyšších frekvencí a senzor reaguje rychleji.",
    "obrazek": [
     "img/zk/s03-32.png"
    ]
@@ -759,7 +758,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "4a. Kapacitní senzory",
    "otazka": "Kapacitní senzor: deskový kondenzátor, diferenciální rovnice popisující změnu kapacity, náhradní zapojení pro připojení kapacitního senzoru k měřicímu obvodu, nerovnice pro určení frekvence napájecího signálu",
-   "odpoved": "**Deskový kondenzátor:**\n$$C = \\varepsilon\\frac{S}{d},\\qquad \\varepsilon = \\varepsilon_0\\varepsilon_r$$\n**Změna kapacity** (úplný diferenciál):\n$$dC = \\frac{\\partial C}{\\partial S}dS + \\frac{\\partial C}{\\partial \\varepsilon}d\\varepsilon + \\frac{\\partial C}{\\partial d}d(d) = \\frac{\\varepsilon}{d}\\,dS + \\frac{S}{d}\\,d\\varepsilon - \\frac{\\varepsilon S}{d^2}\\,d(d)$$\n**Náhradní zapojení:** $C$ s paralelním odporem dielektrika $R_d$, v sérii $L_s$, $R_s$ (přívody), na výstupu svod $R_k$ a parazitní kapacita $C_k$.\n**Pracovní kmitočet:**\n$$R_s,\\ \\omega L_s \\ll \\frac{1}{\\omega C} \\ll R_d,\\ R_k,\\ \\frac{1}{\\omega C_k}$$",
+   "odpoved": "Kapacita deskového kondenzátoru:\n$$\\boxed{C = \\varepsilon_0\\varepsilon_r\\frac{S}{d}}$$\nMěřená veličina může měnit plochu, permitivitu nebo vzdálenost desek. Změnu popisuje úplný diferenciál:\n$$\\boxed{dC = \\frac{\\partial C}{\\partial S}dS + \\frac{\\partial C}{\\partial \\varepsilon}d\\varepsilon + \\frac{\\partial C}{\\partial d}\\,dd} = \\frac{\\varepsilon}{d}dS + \\frac{S}{d}d\\varepsilon - \\frac{\\varepsilon S}{d^2}dd$$\n==**Náhradní zapojení**==: ke kapacitě $C$ patří svod dielektrika $R_d$, sériový odpor $R_s$ a indukčnost $L_s$ přívodů, svodový odpor $R_k$ a kapacita kabelu $C_k$.\n==**Frekvence**== se volí tak, aby rozhodovala jen reaktance $C$: přívody musí mít impedanci mnohem menší a svody i kabel mnohem větší:\n$$\\boxed{R_s,\\ \\omega L_s \\ll \\frac{1}{\\omega C} \\ll R_d,\\ R_k,\\ \\frac{1}{\\omega C_k}}$$",
    "obrazek": [
     "img/zk/s04a-04.png"
    ]
@@ -767,9 +766,8 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "4a. Kapacitní senzory",
    "otazka": "Změna vzdálenosti elektrod: princip a popis činnosti včetně charakteristik",
-   "odpoved": "Pohyblivá elektroda mění mezeru $d$ (posuvy asi do 1 mm):\n$$C_0 = \\varepsilon_0\\varepsilon_r\\frac{S}{d},\\qquad C = \\varepsilon_0\\varepsilon_r\\frac{S}{d\\pm\\Delta d} = C_0\\frac{1}{1\\pm\\frac{\\Delta d}{d}}$$\nKapacita závisí na posuvu **hyperbolicky**, impedance **lineárně**.\n**Diferenciální zapojení** (tři elektrody): jedna kapacita roste, druhá klesá – vyšší citlivost a lepší linearita.",
+   "odpoved": "Měřený pohyb posouvá elektrodu a ==mění mezeru $d$==:\n$$C_0 = \\varepsilon_0\\varepsilon_r\\frac{S}{d},\\qquad \\boxed{C = \\varepsilon_0\\varepsilon_r\\frac{S}{d\\pm\\Delta d} = C_0\\frac{1}{1\\pm\\frac{\\Delta d}{d}}}$$\nKapacita je na posuvu závislá ==**hyperbolicky**==, tedy nelineárně, proto se hodí jen pro malé posuvy (asi do 1 mm), kde je ale velmi citlivá. Impedance $1/\\omega C$ je naopak na $d$ závislá lineárně.\n==**Diferenciální zapojení**== má pohyblivou elektrodu mezi dvěma pevnými: jedna kapacita roste, druhá klesá. Tím se zvýší citlivost a zlepší linearita.",
    "obrazek": [
-    "img/zk/s04a-05.png",
     "img/zk/s04a-05-2.png",
     "img/zk/s04a-05-3.png"
    ]
@@ -777,40 +775,33 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "4a. Kapacitní senzory",
    "otazka": "Vzájemný posuv elektrod: princip a popis činnosti včetně charakteristik",
-   "odpoved": "Elektrody se posouvají do strany, mění se **plocha překrytí** (posuvy nad 1 mm):\n$$C = \\varepsilon_0\\varepsilon_r\\frac{bx}{d},\\qquad C_0 = \\varepsilon_0\\varepsilon_r\\frac{ba}{d},\\qquad C = C_0\\frac{x}{a}$$\nKapacita je **lineární**, impedance hyperbolická. Chybu působí změna vzdálenosti desek.\nVarianty: diferenciální uspořádání, válcový kondenzátor, interdigitální struktura.",
+   "odpoved": "Elektrody se posouvají do strany, takže mezera zůstává a mění se ==**plocha překrytí**==. Pro desky šířky $b$, délky $a$ a překrytí $x$:\n$$C_0 = \\varepsilon_0\\varepsilon_r\\frac{ab}{d},\\qquad \\boxed{C = \\varepsilon_0\\varepsilon_r\\frac{bx}{d} = C_0\\frac{x}{a}}$$\nKapacita je na posuvu závislá ==**lineárně**== a lze měřit i větší posuvy (nad 1 mm). Chybu způsobí, když se při pohybu změní vzdálenost desek $d$.",
    "obrazek": [
-    "img/zk/s04a-06.png",
-    "img/zk/s04a-06-2.png",
-    "img/zk/s04a-06-3.png",
-    "img/zk/s04a-07.png",
-    "img/zk/s04a-07-2.png"
+    "img/zk/s04a-06.png"
    ]
   },
   {
    "okruh": "4a. Kapacitní senzory",
    "otazka": "Zasouvání dielektrika mezi elektrody: princip a popis činnosti včetně charakteristik",
-   "odpoved": "Mezi pevné elektrody délky $a$ a šířky $b$ se zasouvá dielektrikum do hloubky $x$. Jsou to **dva kondenzátory paralelně**:\n$$C = C_A + C_B$$\nČást s vloženým dielektrikem ($d_2$, $\\varepsilon_1$) a vzduchovou mezerou ($d_1$, $\\varepsilon_2$) je sériová kombinace:\n$$\\frac{1}{C_A} = \\frac{1}{\\varepsilon_1\\frac{bx}{d_2}} + \\frac{1}{\\varepsilon_2\\frac{bx}{d_1}},\\qquad C_B = \\varepsilon_2\\frac{b(a-x)}{d_1+d_2}$$\nZávislost $C$ na zasunutí je **lineární**. Použití: výška hladiny kapaliny nebo obilí v zásobníku.",
+   "odpoved": "Mezi pevné elektrody (délka $a$, šířka $b$) se do hloubky $x$ zasouvá dielektrikum. Část s dielektrikem a zbylá část mají stejné napětí, jsou to ==**dva kondenzátory paralelně**==:\n$$\\boxed{C = C_A + C_B}$$\nV části $A$ je dielektrikum ($\\varepsilon_1$, tloušťka $d_2$) a nad ním mezera ($\\varepsilon_2$, $d_1$), tedy dvě kapacity v sérii:\n$$C_A = \\frac{bx}{\\frac{d_2}{\\varepsilon_1}+\\frac{d_1}{\\varepsilon_2}},\\qquad C_B = \\varepsilon_2\\frac{b(a-x)}{d_1+d_2}$$\nObě části jsou lineární v $x$, takže ==**$C(x)$ je přímka**==.",
    "obrazek": [
     "img/zk/s04a-09.png",
-    "img/zk/s04a-09-2.png",
-    "img/zk/s04a-10.png",
-    "img/zk/s04a-10-2.png"
+    "img/zk/s04a-09-2.png"
    ]
   },
   {
    "okruh": "4a. Kapacitní senzory",
    "otazka": "Změna vlastností dielektrika: princip a popis činnosti včetně charakteristik",
-   "odpoved": "Geometrie je stálá, mění se **$\\varepsilon_r$** vlhkostí, teplotou nebo mechanickou deformací: $C \\sim \\varepsilon_r$.\nVyplňuje-li dielektrikum jen část mezery, jde o **dva kondenzátory v sérii**:\n$$\\frac{1}{C} = \\frac{1}{C_1}+\\frac{1}{C_2} = \\frac{d_1}{\\varepsilon_1 S}+\\frac{d_2}{\\varepsilon_2 S}$$\nTypický příklad: senzor relativní vlhkosti s navlhavým polymerem.",
+   "odpoved": "Rozměry se nemění, měřená veličina mění ==**permitivitu**== $\\varepsilon_r$ dielektrika, například vlhkost pohlcená polymerem nebo teplota. ==Kapacita je $\\varepsilon_r$ přímo úměrná==.\nLeží-li v mezeře dvě vrstvy nad sebou, jde o ==**dva kondenzátory v sérii**==:\n$$\\boxed{\\frac{1}{C} = \\frac{1}{C_1}+\\frac{1}{C_2}} = \\frac{d_1}{\\varepsilon_1 S}+\\frac{d_2}{\\varepsilon_2 S}\\quad\\Rightarrow\\quad \\boxed{C = \\frac{S}{\\frac{d_1}{\\varepsilon_1}+\\frac{d_2}{\\varepsilon_2}}}$$",
    "obrazek": [
     "img/zk/s04a-11.png",
-    "img/zk/s04a-11-2.png",
-    "img/zk/s04a-11-3.png"
+    "img/zk/s04a-11-2.png"
    ]
   },
   {
    "okruh": "4a. Kapacitní senzory",
    "otazka": "Elektronická zapojení pro vyhodnocování kapacity: s napěťovým kapacitním děličem a střídavým a stejnosměrným výstupním signálem, synchronním demodulátorem",
-   "odpoved": "Oscilátor s **konstantní frekvencí** napájí dělič z kapacit:\n$$X_C = \\frac{1}{2\\pi f C},\\qquad u_{výst} = f(C_S)$$\nDělič $C_1$ (horní), $C_2$ (dolní, na něm výstup): $u_2 = u\\,\\dfrac{C_1}{C_1+C_2}$\n**AC výstup:** přímo napětí z děliče.\n**DC výstup:** dělič s usměrňovačem (diferenciálně dvě větve).\n**Synchronní demodulátor:** místo diody elektronický spínač řízený oscilátorem, filtrační C se nabíjí bez chyb usměrňovače.",
+   "odpoved": "Oscilátor s ==**konstantní frekvencí**== napájí dělič ze dvou kapacit. Reaktance je $X_C = 1/2\\pi fC$. Pro výstup na dolní kapacitě $C_2$:\n$$\\boxed{u_2 = u\\,\\frac{X_{C_2}}{X_{C_1}+X_{C_2}} = u\\,\\frac{C_1}{C_1+C_2}}$$\nFrekvence se vykrátí a výstup ==závisí jen na poměru kapacit==. Je-li jedna $C_S$ senzor (nebo se v diferenciálním senzoru mění obě opačně), mění se amplituda napětí.\n**Střídavý výstup** je přímo napětí děliče. **Stejnosměrný** se získá usměrňovačem s filtrem, u diferenciálního senzoru ze dvou větví proti sobě.\n==**Synchronní demodulátor**== používá místo diody ==spínač řízený oscilátorem==. Filtrační kondenzátor se nabíjí ve správné půlperiodě bez chyby způsobené úbytkem na diodě.",
    "obrazek": [
     "img/zk/s04a-13.png",
     "img/zk/s04a-14.png",
@@ -820,7 +811,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "4a. Kapacitní senzory",
    "otazka": "Elektronické zapojení pro vyhodnocování kapacity: se zesilovačem se zpětnou vazbou, s kapacitním můstkem, s oscilátorem.",
-   "odpoved": "**Zesilovač** s měřicí $C_s$ ve zpětné vazbě:\n$$U_2 = -\\frac{X_{C_s}}{X_{C_1}}U = -\\frac{\\frac{1}{\\omega C_s}}{\\frac{1}{\\omega C_1}}U = -\\frac{C_1}{C_s}U$$\n**Kapacitní můstek** ($C_s$, $C_N$, vinutí $N_1$, $N_2$), v rovnováze:\n$$\\frac{X_{C_s}}{X_{N_1}} = \\frac{X_{C_N}}{X_{N_2}}\\ \\Rightarrow\\ \\frac{C_s}{C_N} = \\frac{N_2}{N_1}$$\n**Oscilátor:** $f = g(C)$ (LC, RC, multivibrátor, např. 555); vyhodnocuje se kmitočet, šířka impulzu nebo amplituda.",
+   "odpoved": "==**Zesilovač se zpětnou vazbou**==: oscilátor napájí přes $C_1$ invertující vstup, senzor $C_s$ je ve zpětné vazbě. Zesílení je poměr impedancí:\n$$\\boxed{U_2 = -\\frac{X_{C_s}}{X_{C_1}}U = -\\frac{C_1}{C_s}U}$$\n==**Kapacitní můstek**==: senzor $C_s$ a normál $C_N$ tvoří můstek s vinutími $N_1$, $N_2$ napájený oscilátorem. Při rovnováze:\n$$\\boxed{\\frac{X_{C_s}}{X_{N_1}} = \\frac{X_{C_N}}{X_{N_2}}}\\quad\\Rightarrow\\quad\\boxed{\\frac{C_s}{C_N} = \\frac{N_2}{N_1}}$$\nRozvážení se zesílí a udává změnu $C_s$. Kmitočet generátoru musí být ==$f_G \\le f_{rez}$==.\n==**Oscilátor**==: senzorová kapacita určuje kmitočet, $f = g(C)$. Vyhodnocuje se změna kmitočtu nebo amplitudy, kmitočet se snadno zpracuje digitálně.",
    "obrazek": [
     "img/zk/s04a-16.png",
     "img/zk/s04a-17.png",
@@ -830,7 +821,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "4b. Kapacitní tlakové senzory",
    "otazka": "Model kapacitního tlakového senzoru",
-   "odpoved": "Kondenzátor s jednou **pružnou Si membránovou** elektrodou a druhou pevnou (Al), dielektrikum vzduch nebo vakuum. Tlak membránu prohne o $z(r)$, mezera je $h = h_0 - z$:\n$$C_0 = \\varepsilon\\frac{S}{h_0}$$\n$$\\Delta C = C - C_0 = \\iint_S \\varepsilon\\frac{dS}{h_0 - z(r)} - \\varepsilon\\frac{S}{h_0}$$\nCitlivost $S_p = \\dfrac{\\Delta C}{\\Delta p}$. Charakteristika je **nelineární**, teplotní závislost velmi malá, kompatibilní s CMOS.",
+   "odpoved": "Senzor je kondenzátor, jehož jedna elektroda je na ==**pružné Si membráně**== a druhá pevná na substrátu. Tlak membránu prohne, ==mezera se zmenší a kapacita vzroste==.\nBez tlaku je $C_0 = \\varepsilon S/h_0$. Membrána se neprohne všude stejně, v poloměru $r$ je mezera $h_0 - z(r)$. Kapacita se proto sčítá z plošných elementů:\n$$\\boxed{\\Delta C = C - C_0 = \\iint_S \\frac{\\varepsilon\\,dS}{h_0 - z(r)} - \\varepsilon\\frac{S}{h_0}}$$\nCitlivost je $S_p = \\Delta C/\\Delta p$. Charakteristika je nelineární, ale teplotní závislost velmi malá.",
    "obrazek": [
     "img/zk/s04b-04.png"
    ]
@@ -838,17 +829,16 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "4b. Kapacitní tlakové senzory",
    "otazka": "Integrovaná struktura kapacitního senzoru s referenční a měřicí kapacitou, citlivost, souvislost citlivosti s rozměrem elektrody (faktor γ)",
-   "odpoved": "Na čipu je **měřicí kapacita C** pod membránou a **referenční $C_0$**, která se tlakem nemění. Pro kruhovou elektrodu o poloměru $\\gamma R$:\n$$C_0 = \\varepsilon_0\\frac{\\pi\\gamma^2R^2}{h_0} = konst$$\n$$dC = \\varepsilon_0\\varepsilon_r\\frac{dS}{h} = \\varepsilon_0\\varepsilon_r\\frac{2\\pi r}{h}dr,\\qquad C = \\int_0^{\\gamma R}\\varepsilon_0\\frac{2\\pi r}{h_0 - z(r)}dr$$\n$$\\Delta C = C - C_0,\\qquad S_r = \\frac{dC}{dp} = f(\\gamma)$$\nRelativní citlivost kruhové elektrody má **maximum pro γ = 0,6** (36 % plochy). Vyšší dává dvouprstencová struktura.",
+   "odpoved": "Na čipu je ==**měřicí kapacita**== $C$ pod membránou a vedle ní ==**referenční**== $C_0$, která na tlak nereaguje. Vyhodnocením rozdílu se vyloučí teplota a další vlivy společné oběma.\nPro kruhovou elektrodu o poloměru $\\gamma R$ ($R$ je poloměr membrány):\n$$C_0 = \\varepsilon\\frac{\\pi\\gamma^2R^2}{h_0},\\qquad C = \\int_0^{\\gamma R}\\frac{\\varepsilon\\,2\\pi r}{h_0 - z(r)}\\,dr,\\qquad \\boxed{S_r = \\frac{dC}{dp} = f(\\gamma)}$$\nCitlivost závisí na $\\gamma$: střed membrány se prohýbá nejvíc a okraje skoro vůbec, takže velká elektroda přidává jen parazitní kapacitu a malá má malý signál. ==**Optimum je $\\gamma = 0{,}6$**==, tedy 36 % plochy.",
    "obrazek": [
     "img/zk/s04b-07.png",
-    "img/zk/s04b-08.png",
-    "img/zk/s04b-11.png"
+    "img/zk/s04b-08.png"
    ]
   },
   {
    "okruh": "4b. Kapacitní tlakové senzory",
    "otazka": "Obvodová zapojení pro vyhodnocování změny kapacity: impedančním můstkem, obvody s kapacitně řízenými oscilátory, se spínanými kondenzátory, obvody s fázovým závěsem (PLL)",
-   "odpoved": "Vyhodnocuje se relativní změna $C/C_0 \\to U, I, f$.\n**Impedanční můstek:** $U_{výst} = konst\\cdot U_z\\cdot fce(C-C_0)$, pro $C = C_0$ je $U_{výst}=0$.\n**Kapacitně řízené oscilátory:** C/f ($f = fce(C)$) nebo C/t – nabíjení konstantním proudem:\n$$I\\,t = C\\,u\\ \\Rightarrow\\ u = \\frac{I}{C}t$$\n**Spínané kondenzátory:** $Q = CU$, fáze $\\Phi_1$, $\\Phi_2$, $U_{výst} \\approx \\dfrac{C-C_0}{C_F}$ (úměrně).\n**PLL:** dva shodné VCO; referenční ($C_0$) je zavěšen na $f_{ref}$, jeho napětí $U_c$ řídí i měřicí VCO ($C$). Výstup $f_{výst}$, teplotní změny se kompenzují.",
+   "odpoved": "==**Impedanční můstek**== porovnává $C$ s referencí $C_0$. Při $C = C_0$ je výstup nulový, jinak:\n$$\\boxed{U_{výst} = k\\cdot U_z\\cdot f(C - C_0)}$$\n==**Kapacitně řízený oscilátor**== (např. integrátor a komparátor): kondenzátor se nabíjí proudem $I$, $u = It/C$. Doba do dosažení prahu je úměrná $C$, takže $f \\sim 1/C$.\n==**Spínané kondenzátory**==: v jedné fázi se $C$ nabije ($Q = CU_z$), ve druhé se náboj přenese do integračního $C_F$, takže $U = Q/C_F$. Po odečtení referenční větve:\n$$\\boxed{U_{výst} = U_z\\frac{C - C_0}{C_F}}$$\n==**Fázový závěs (PLL)**==: dva stejné napěťově řízené oscilátory. První (s $C_0$) se závěsem drží na referenční frekvenci a jeho řídicí napětí $U_c$ řídí i druhý (s $C$). Frekvence druhého se liší jen vlivem měřené kapacity, teplotní změny obou se kompenzují.",
    "obrazek": [
     "img/zk/s04b-15.png",
     "img/zk/s04b-16.png",
@@ -859,7 +849,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "5. Piezoelektrický jev",
    "otazka": "Podélný piezoelektrický jev.",
-   "odpoved": "Síla $F_x$ působí **ve směru elektrické osy x**, polarizace je s ní rovnoběžná a úměrná tlaku:\n$$P_e = k_p p_x = k_p\\frac{F_x}{S_x}$$\nNa stěnách kolmých k ose x vznikne náboj:\n$$Q_x = P_e S_x = k_p F_x$$\na napětí na elektrodách:\n$$U_x = \\frac{Q_x}{C} = \\frac{k_p}{C}F_x = k_u F_x$$\n$k_p$ piezoelektrická konstanta, $k_u$ napěťová citlivost. Náboj **nezávisí na rozměrech**.",
+   "odpoved": "Piezoelektrický jev: deformací krystalu se posunou náboje v mřížce a na povrchu se objeví náboj. U **podélného jevu** působí síla $F_x$ ==ve směru elektrické osy $x$== a polarizace vzniká ve stejném směru, úměrná tlaku:\n$$P_e = k_p\\,p_x = k_p\\frac{F_x}{S_x}$$\nNáboj na elektrodách je polarizace krát plocha:\n$$Q_x = P_e S_x = k_p F_x\\quad\\Rightarrow\\quad \\boxed{U_x = \\frac{Q_x}{C} = \\frac{k_p}{C}F_x = k_u F_x}$$\nPlocha se vykrátila, ==**náboj nezávisí na rozměrech**== krystalu. $k_p$ je piezoelektrická konstanta a $k_u$ napěťová citlivost.",
    "obrazek": [
     "img/zk/s05-04.png"
    ]
@@ -867,7 +857,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "5. Piezoelektrický jev",
    "otazka": "Příčný piezoelektrický jev.",
-   "odpoved": "Síla $F_y$ působí **kolmo na elektrickou osu** (ve směru mechanické osy y). Polarizace je opět rovnoběžná s x, ale **opačná**:\n$$P_e = -k_p p_y = -k_p\\frac{F_y}{S_y}$$\n$$Q_x = P_e S_x = -k_p\\frac{F_y S_x}{S_y} = -k_p\\frac{b}{a}F_y$$\n$$|U_x| = \\frac{|Q_x|}{C} = k_u\\frac{b}{a}F_y$$\nPoměrem rozměrů $b/a$ lze náboj **zvětšit**.",
+   "odpoved": "U **příčného jevu** působí síla $F_y$ ==kolmo na elektrickou osu== (ve směru mechanické osy $y$), ale náboj vzniká opět na plochách kolmých k ose $x$ a má ==**opačné znaménko**==:\n$$P_e = -k_p\\frac{F_y}{S_y}$$\n$$Q_x = P_e S_x = -k_p F_y\\frac{S_x}{S_y} = -k_p\\frac{b}{a}F_y\\quad\\Rightarrow\\quad \\boxed{U_x = -k_u\\frac{b}{a}F_y}$$\n$b$ je rozměr ve směru síly $F_y$, $a$ tloušťka mezi elektrodami. Na rozdíl od podélného jevu lze tedy ==**tvarem krystalu**== ($b \\gg a$) náboj zvětšit.",
    "obrazek": [
     "img/zk/s05-05.png"
    ]
@@ -875,34 +865,28 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "5. Piezoelektrický jev",
    "otazka": "Piezoelektrické materiály.",
-   "odpoved": "Princip: nesymetrická krystalová struktura, deformací vzniknou elektrické dipóly.\n• **Monokrystaly:** křemen (SiO₂), LiNbO₃, LiTaO₃, Rochellova sůl\n• **Keramika:** PZT, PLZT (2–8× větší napětí), BaTiO₃ – musí se **polarizovat** silným polem pod Curieovou teplotou\n• **Polymery:** PVDF – pružné, polarizace natahováním nebo polem\n• **Kompozity** keramika/polymer, tenké vrstvy ZnO\nNedostatky: hystereze, vliv teploty, stárnutí.",
-   "obrazek": [
-    "img/zk/s05-09.png",
-    "img/zk/s05-13.png"
-   ]
+   "odpoved": "Piezoelektrický materiál musí mít ==**nesymetrickou strukturu**==, aby deformace posunula těžiště kladných a záporných nábojů.\n• ==**Monokrystaly**==: křemen (SiO₂), LiNbO₃. Velmi stabilní, menší citlivost.\n• ==**Keramika**==: PZT, BaTiO₃. Po výrobě jsou domény orientované náhodně, takže se jev ruší. Musí se ==**polarizovat**== silným stejnosměrným polem za zvýšené teploty; po ochlazení orientace zůstane.\n• ==**Polymery**==: PVDF. Pružné fólie, polarizují se natahováním nebo polem."
   },
   {
    "okruh": "5. Piezoelektrický jev",
    "otazka": "Piezoelektrický senzor.",
-   "odpoved": "Využívá **přímý jev**: mechanická síla → náboj na elektrodách.\nElektricky se chová jako **kondenzátor** se zdrojem náboje, mechanicky jako tuhá pružina (má rezonanci).\nJe **aktivní** (nepotřebuje napájení), ale **neměří statické síly** – náboj se vybije přes svody.\nMěří: sílu, tlak, vibrace, zrychlení, náraz. Aplikace: mikrofon, fonendoskop, mikrováhy, ultrazvuková sonda.",
+   "odpoved": "Využívá ==**přímý jev**==: síla deformuje krystal a na elektrodách vznikne náboj $Q = k_p F$. Elektricky se senzor chová jako zdroj náboje s kondenzátorem, napětí je $U = Q/C$.\nJe aktivní (nepotřebuje napájení) a velmi tuhý, takže stíhá rychlé děje. ==**Statickou sílu ale měřit neumí**==, protože náboj se přes svodový odpor postupně vybije.",
    "obrazek": [
-    "img/zk/s05-15.png",
-    "img/zk/s05-26.png"
+    "img/zk/s05-15.png"
    ]
   },
   {
    "okruh": "5. Piezoelektrický jev",
    "otazka": "Piezoelektrický aktuátor.",
-   "odpoved": "Využívá **nepřímý (inverzní) jev**: přiložené elektrické pole → deformace materiálu.\nDeformace je malá, ale velmi přesná, rychlá a se značnou silou. Módy: změna délky, tloušťky, planární, střih, ohyb.\nPoužití: vysílač ultrazvuku, rezonátory, mikroposuvy, bzučáky. Stejný prvek může být střídavě aktuátorem i senzorem.",
+   "odpoved": "Využívá ==**nepřímý jev**==: přiložené napětí vytvoří v materiálu elektrické pole a ten ==se deformuje==, ==změna rozměru je úměrná napětí== ($\\Delta l = k_p U$ pro podélný jev). Podle orientace pole se prvek prodlužuje, zkracuje nebo smýká.",
    "obrazek": [
-    "img/zk/s05-15-2.png",
-    "img/zk/s05-18.png"
+    "img/zk/s05-15-2.png"
    ]
   },
   {
    "okruh": "5. Piezoelektrický jev",
    "otazka": "Vyhodnocování signálů z piezoelektrických senzorů, požadavky na impedance.",
-   "odpoved": "Senzor je **zdroj náboje** $Q(t)$ s vnitřním odporem $R_i$ a kapacitou $C$, proto je nutné impedanční přizpůsobení:\n$$R_{vstup} \\gg R_{výst}$$\n• **Impedanční převodník** (sledovač $A=1$, FET), často přímo v pouzdře senzoru\n• **Nábojový zesilovač** (kondenzátor ve zpětné vazbě): $U_2 \\approx -\\dfrac{Q}{C_g}$, nezávisí na kapacitě kabelu\nStatické síly měřit nelze, náboj se vybije přes svody.",
+   "odpoved": "Senzor je ==**zdroj náboje**== s vlastní kapacitou $C$ a velkým vnitřním odporem $R_i$. Náboj se vybíjí s časovou konstantou $\\tau = RC$, kde $R$ zahrnuje i vstup obvodu. Proto musí mít obvod ==**velmi velký vstupní a malý výstupní odpor**==:\n$$\\boxed{R_{vstup} \\gg R_{výst\\ senzoru}}$$\n==**Impedanční převodník**== (sledovač se zesílením 1, často FET přímo v pouzdře) signál nezesiluje, jen nezatěžuje senzor a umožní vést signál kabelem. Napětí $U = Q/(C + C_{kabelu})$ ale závisí na délce kabelu.\n==**Nábojový zesilovač**== má ve zpětné vazbě kondenzátor $C_g$. Vstup je virtuální zem, na kapacitě senzoru ani kabelu napětí není a celý náboj přejde na $C_g$:\n$$\\boxed{U_2 = -\\frac{Q}{C_g}}$$\nVýstup tedy na kabelu nezávisí.",
    "obrazek": [
     "img/zk/s05-23.png",
     "img/zk/s05-24.png"
@@ -911,16 +895,12 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "6. Piezoodporový jev",
    "otazka": "Piezoodporový jev: Hookův zákon, závislost elektrického odporu na změně mechanického namáhání",
-   "odpoved": "**Hookeův zákon** (platí pro malá mechanická napětí, pružná deformace):\n$$\\sigma = \\varepsilon E,\\qquad \\varepsilon = \\frac{dl}{l}$$\n$\\sigma$ mechanické napětí, $\\varepsilon$ relativní prodloužení, $E$ Youngův modul.\n**Piezoodporový (tenzometrický) jev** – odpor závisí na mechanickém namáhání:\n$$R = f(F) = \\rho\\frac{l}{S} = \\rho\\frac{l^2}{V}$$\nNezaměňovat s piezoelektrickým jevem (ten vytváří náboj).",
-   "obrazek": [
-    "img/zk/s06-02.png",
-    "img/zk/s06-03.png"
-   ]
+   "odpoved": "==**Hookeův zákon**== platí pro pružnou deformaci, po které se těleso vrátí do původního tvaru: ==mechanické napětí je úměrné relativnímu prodloužení==,\n$$\\boxed{\\sigma = E\\,\\varepsilon},\\qquad \\varepsilon = \\frac{\\Delta l}{l}$$\n$E$ je Youngův modul.\n**Piezoodporový jev** je ==změna odporu při namáhání==. Odpor vodiče je\n$$\\boxed{R = \\rho\\frac{l}{S}}$$\nTahem se vodič prodlouží a zúží, případně se změní i $\\rho$, takže $R$ vzroste. Nezaměňovat s piezoelektrickým jevem, při kterém vzniká náboj."
   },
   {
    "okruh": "6. Piezoodporový jev",
    "otazka": "Objemová deformace, podélná deformace",
-   "odpoved": "**Objemová deformace** (všestranný tlak $p$):\n$$\\frac{\\Delta R}{R} = \\alpha\\, p$$\n$\\alpha$ tlakový součinitel (závisí na teplotě i tlaku).\n**Podélná deformace** (síla v ose prvku):\n$$\\frac{\\Delta R}{R} = K\\frac{\\Delta l}{l} = K\\varepsilon,\\qquad K = \\frac{dR/R}{\\varepsilon}$$\n$K$ (gauge factor) je součinitel deformační citlivosti, u čistých kovů a slitin od −12 (Ni) do +6 (Pt).",
+   "odpoved": "==**Objemová deformace**==: tlak $p$ působí ze všech stran a mění objem. Relativní změna odporu je mu úměrná:\n$$\\boxed{\\frac{\\Delta R}{R} = \\alpha\\,p}$$\n$\\alpha$ je tlakový součinitel.\n==**Podélná deformace**==: síla působí v ose prvku. Z $R = \\rho l/S$ plyne\n$$\\frac{dR}{R} = \\frac{dl}{l} - \\frac{dS}{S} + \\frac{d\\rho}{\\rho}$$\nPři prodloužení se průřez zmenší, $dS/S = -2\\mu\\,\\varepsilon$ ($\\mu$ je Poissonovo číslo), proto\n$$\\frac{dR}{R} = \\left(1+2\\mu+\\frac{d\\rho/\\rho}{\\varepsilon}\\right)\\varepsilon = \\boxed{K\\,\\varepsilon}$$\n$K$ je součinitel deformační citlivosti (gauge factor). U kovů rozhoduje změna geometrie, u polovodičů změna $\\rho$.",
    "obrazek": [
     "img/zk/s06-04.png",
     "img/zk/s06-05.png"
@@ -929,18 +909,17 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "6. Piezoodporový jev",
    "otazka": "Kovové tenzometry: s volným drátkem, lepené, fóliové",
-   "odpoved": "**S volným drátkem (nelepené):** drát napnutý mezi úchyty, rozměry v cm.\n**Lepené drátkové:** meandr drátku na podložce nalepené na měřený objekt.\n**Fóliové:** meandr vyleptaný z kovové fólie, libovolné tvary (biaxiální, růžice), dnes nejběžnější.\nMateriály: Pt, Ni, Cu, Fe, konstantan – slitiny s **malým teplotním součinitelem**; $K$ jednotky (konstantan ≈ 2). Charakteristika lineární.",
+   "odpoved": "Všechny fungují stejně: ==deformace prodlouží vodič a změní jeho odpor==, $\\Delta R/R = K\\varepsilon$. Liší se provedením.\n==**S volným drátkem**==: drát napnutý mezi úchyty na pohyblivých částech, rozměry v centimetrech.\n==**Lepené drátkové**==: drátek složený do meandru na nosné podložce, která se nalepí na měřený díl. Meandr dá velkou délku na malé ploše ve směru měření.\n==**Fóliové**==: meandr vyleptaný z tenké kovové fólie. Lze vyrobit libovolný tvar.\nTypické materiály jsou ==Pt, Ni, Cu, Fe==, součinitel deformační citlivosti $K$ je ==od −12 (Ni) do +6 (Pt)==.",
    "obrazek": [
     "img/zk/s06-09.png",
     "img/zk/s06-10.png",
-    "img/zk/s06-11.png",
     "img/zk/s06-14.png"
    ]
   },
   {
    "okruh": "6. Piezoodporový jev",
    "otazka": "Piezoodporový jev v polovodičích, Teplotní součinitel odporu",
-   "odpoved": "Mechanické napětí v určité krystalografické ose **anizotropně mění pohyblivost nosičů**, a tím měrný odpor. Jev je mnohonásobně silnější než u kovů.\n**K > 0 pro typ P, K \u003c 0 pro typ N**; závisí na ose, dotaci a teplotě.\n**Teplotní součinitel odporu:**\n$$\\Delta R = \\alpha_R R_0 \\Delta T\\ \\Rightarrow\\ \\alpha_R = \\frac{1}{R_0}\\frac{\\Delta R}{\\Delta T}\\ (^\\circ\\mathrm{C}^{-1})$$\n$R_0$ odpor při pokojové teplotě.",
+   "odpoved": "V polovodiči mechanické napětí mění pásovou strukturu a tím ==**pohyblivost nosičů**==, tedy měrný odpor $\\rho$. Tato změna je o dva řády silnější než geometrická u kovů ($K$ kolem 100 místo 2).\nJev je anizotropní: ==**$K > 0$ pro typ P a $K \u003c 0$ pro typ N**==. Závisí na krystalografickém směru, dotaci a teplotě.\n==**Teplotní součinitel odporu**== říká, jak se odpor mění s teplotou:\n$$\\Delta R = \\alpha_R R_0\\,\\Delta T\\quad\\Rightarrow\\quad\\boxed{\\alpha_R = \\frac{1}{R_0}\\frac{\\Delta R}{\\Delta T}}$$",
    "obrazek": [
     "img/zk/s06-20.png"
    ]
@@ -948,16 +927,15 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "6. Piezoodporový jev",
    "otazka": "Polovodičové lepené tenzometry, polovodičové difúzní tenzometry",
-   "odpoved": "**Lepené:** samostatný Si proužek nalepený na měřený prvek, rozměry mm.\n**Difúzní:** piezorezistory vytvořené difúzí **přímo v Si** nosníku nebo membráně – žádné lepidlo, µm až mm, hromadná výroba (MEMS).\nOproti kovovým: $K$ ≈ 125 místo ≈ 2, ale větší teplotní závislost a nelineární charakteristika. Vyšší teploty: SOI, SiC.",
+   "odpoved": "==**Lepené**==: proužek křemíku vyrobený zvlášť a nalepený na měřený prvek. Lepidlo přenáší deformaci a může způsobovat hysterezi a tečení.\n==**Difúzní**==: odpory se vytvoří difúzí ==**přímo v křemíkovém nosníku nebo membráně**==. Žádný lepený spoj, rozměry v µm až mm a hromadná výroba (MEMS).\nOproti kovovým ==mají mnohem větší citlivost== ($K \\approx 125$ proti 2), ale větší teplotní závislost a nelineární charakteristiku.",
    "obrazek": [
-    "img/zk/s06-21.png",
-    "img/zk/s06-24.png"
+    "img/zk/s06-21.png"
    ]
   },
   {
    "okruh": "6. Piezoodporový jev",
    "otazka": "Tenzometry – vyhodnocování signálu: tenzometrický můstek, vyvážení můstku, kompenzace teploty v můstku, zvýšení citlivosti 2x v můstku, zvýšení citlivosti 4x v můstku",
-   "odpoved": "**Wheatstoneův můstek**, vyvážený při $U_A = U_B$:\n$$U_A = U_z\\frac{R_3}{R_1+R_3},\\quad U_B = U_z\\frac{R_{T4}}{R_2+R_{T4}}\\ \\Rightarrow\\ \\frac{R_1}{R_3} = \\frac{R_2}{R_{T4}}$$\n**Kompenzace teploty:** v sousední větvi nezatížený tenzometr $R_{T2}$ na stejné teplotě, $\\dfrac{R_1}{R_3} = \\dfrac{R_{T2}}{R_{T4}}$.\n**Zvýšení citlivosti** (tah a tlak v sousedních větvích):\n1 aktivní: $U \\approx \\dfrac{U_z}{4}\\dfrac{\\Delta R}{R}$\n2 aktivní (2×): $U = \\dfrac{U_z}{2}\\dfrac{\\Delta R}{R}$\n4 aktivní (4×): $U = U_z\\dfrac{\\Delta R}{R}$",
+   "odpoved": "Změna odporu je velmi malá, proto se tenzometr zapojí do ==**Wheatstoneova můstku**==, který převede $\\Delta R$ na napětí. Napětí středů větví:\n$$U_A = U_z\\frac{R_3}{R_1+R_3},\\qquad U_B = U_z\\frac{R_4}{R_2+R_4}$$\n==**Vyvážení**== ($U = U_B - U_A = 0$) nastane, když\n$$\\boxed{\\frac{R_1}{R_3} = \\frac{R_2}{R_4}}$$\n**Jeden aktivní tenzometr** $R_4 = R+\\Delta R$, ostatní $R$:\n$$U = U_z\\left(\\frac{R+\\Delta R}{2R+\\Delta R}-\\frac12\\right) = U_z\\frac{\\Delta R}{4R+2\\Delta R} \\approx \\boxed{\\frac{U_z}{4}\\frac{\\Delta R}{R}}$$\n==**Kompenzace teploty**==: místo $R_2$ se dá nezatížený tenzometr na stejné teplotě. Teplota změní $R_2$ i $R_4$ stejně, poměr se nezmění.\n==**Citlivost 2×**==: dva aktivní tenzometry, jeden v tahu a druhý v tlaku, v sousedních větvích (horní a spodní strana nosníku): $U = \\frac{U_z}{2}\\frac{\\Delta R}{R}$.\n==**Citlivost 4×**==: všechny čtyři aktivní, po dvou v tahu a tlaku: $U = U_z\\frac{\\Delta R}{R}$.",
    "obrazek": [
     "img/zk/s06-32.png",
     "img/zk/s06-33.png",
@@ -968,7 +946,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "6. Piezoodporový jev",
    "otazka": "Tlakový senzor pro měření absolutního a diferenciálního tlaku.",
-   "odpoved": "**Si membrána** se čtyřmi difúzními piezorezistory u okrajů (tam je největší napětí). Tlak ji prohne a rozváží můstek.\n**Absolutní:** pod membránou je uzavřená **vakuová dutina** – měří se proti vakuu.\n**Diferenciální:** tlak je přiveden **z obou stran**, měří se rozdíl $p_1 - p_2$ (proti atmosféře = relativní tlak).",
+   "odpoved": "Tlak prohýbá ==**křemíkovou membránu**==, v ní jsou difúzní piezorezistory. Umístěny jsou u okraje a ve středu, kde je napětí největší a má opačné znaménko, takže dva odpory rostou a dva klesají. Zapojené do můstku dávají napětí úměrné tlaku.\n**Absolutní senzor**: pod membránou je uzavřená vakuová dutina, tlak se měří ==proti vakuu==.\n**Diferenciální senzor**: tlak se přivádí ==z obou stran== a membrána reaguje na rozdíl $p_1 - p_2$.",
    "obrazek": [
     "img/zk/s06-63.png",
     "img/zk/s06-65.png"
@@ -977,16 +955,15 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "6. Piezoodporový jev",
    "otazka": "Obvodové zapojení s můstkem pro vyhodnocování signálu ze 4 piezoodporů tlakového senzoru, teplotní kompenzace s termistorem.",
-   "odpoved": "Čtyři piezorezistory tvoří **plný můstek** (dva rostou, dva klesají), $R_{kal}$ slouží ke kalibraci:\n$$U_{výst} = U_{můst}\\frac{\\Delta R}{R}$$\nCitlivost Si s teplotou klesá. **NTC termistor v sérii s napájením můstku** (s paralelním rezistorem) při ohřátí sníží odpor, napětí na můstku vzroste a pokles citlivosti vyrovná. Kompenzuje se také offset.",
+   "odpoved": "Čtyři piezorezistory tvoří ==**plný můstek**==, dva tlakem rostou a dva klesají:\n$$\\boxed{U_{výst} = U_m\\frac{\\Delta R}{R}}$$\n$U_m$ je napětí na můstku, $R_{kal}$ v napájení slouží ke kalibraci.\n**Teplotní kompenzace**: ==citlivost křemíku ($\\Delta R/R$) s teplotou klesá==. Proto je v sérii s napájením můstku ==**termistor NTC**== (s paralelním rezistorem). Při ohřátí jeho odpor klesne, $U_m$ vzroste a součin $U_m\\cdot\\Delta R/R$ zůstane přibližně stálý.",
    "obrazek": [
-    "img/zk/s06-69.png",
-    "img/zk/s06-70.png"
+    "img/zk/s06-69.png"
    ]
   },
   {
    "okruh": "7a. Senzory SAW",
    "otazka": "Základní princip činnosti senzorů SAW (s povrchově akustickou vlnou), význam budicí a snímací interdigitální struktury.",
-   "odpoved": "Na piezoelektrickém substrátu (LiNbO₃, křemen) jsou dva **interdigitální měniče (IDT)** – hřebínkové elektrody.\n**Budicí IDT:** střídavé napětí → (nepřímý piezojev) → **Rayleighova povrchová vlna** (podélná a příčná složka).\n**Snímací IDT:** vlna → (přímý piezojev) → elektrický signál.\n$$f_0 \\approx \\frac{v_{SAW}}{\\lambda},\\qquad \\tau = \\frac{L}{v_{SAW}},\\qquad |\\varphi| \\approx 2\\pi f\\tau$$\n$\\lambda$ je dána roztečí prstů (šířka i mezera $\\lambda/4$), $L$ měřicí dráha. Měřená veličina mění $v_{SAW}$ nebo $L$, a tím frekvenci, zpoždění, fázi a amplitudu.",
+   "odpoved": "Na piezoelektrickém substrátu (křemen, LiNbO₃) jsou dva ==**interdigitální měniče (IDT)**==, do sebe zasunuté hřebínkové elektrody.\n==**Budicí IDT**==: střídavé napětí periodicky deformuje povrch (nepřímý piezojev) a vzniká **povrchová Rayleighova vlna**. ==**Snímací IDT**== ji přímým jevem převede zpět na napětí.\nNejsilněji se vlna budí, když rozteč prstů odpovídá vlnové délce:\n$$\\boxed{f_0 = \\frac{v}{\\lambda}}$$\n$v$ je rychlost vlny a $\\lambda$ její délka. Měřená veličina mezi měniči mění rychlost nebo dráhu vlny, a tím frekvenci, zpoždění, fázi a útlum.",
    "obrazek": [
     "img/zk/s07a-04.png",
     "img/zk/s07a-03.png"
@@ -995,7 +972,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "7a. Senzory SAW",
    "otazka": "Vyhodnocování signálu ze SAW senzorů.",
-   "odpoved": "Vyhodnocuje se:\na) **frekvence oscilátoru** se SAW ve zpětné vazbě (nejčastější)\nb) **rozdíl amplitud** mezi vstupem a výstupem\nc) **rozdíl fází** mezi vstupem a výstupem\nTeplotní kompenzace: měřicí a referenční kanál, měří se **rozdílová frekvence** $f_d$.\nSAW lze číst i bezdrátově jako pasivní senzor bez baterie.",
+   "odpoved": "==**Frekvence**==: SAW prvek se zapojí do zpětné vazby zesilovače a vznikne oscilátor. Jeho kmitočet je dán zpožděním vlny, takže změna rychlosti se projeví změnou kmitočtu:\n$$\\boxed{\\frac{\\Delta f}{f} \\approx \\frac{\\Delta v}{v} - \\frac{\\Delta L}{L}}$$\nJe to nejčastější způsob, frekvence se přesně měří čítačem.\n==**Amplituda**==: porovná se signál na vstupu a výstupu, veličina mění útlum.\n==**Fáze**==: porovná se fázový posuv vstupu a výstupu, $\\varphi = 2\\pi fL/v$.",
    "obrazek": [
     "img/zk/s07a-05.png"
    ]
@@ -1003,7 +980,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "7a. Senzory SAW",
    "otazka": "SAW senzory pro měření teploty, vlhkosti, koncentrace chemických látek.",
-   "odpoved": "**Teplota:** rychlost vlny závisí na teplotě. LiNbO₃, −40 až 160 °C, citlivost asi 4 kHz/°C.\n**Vlhkost:** v dráze vlny je **navlhavá vrstva**, pohlcená voda změní její hmotnost, a tím $f$.\n**Chemické látky:** **selektivně citlivá vrstva** (polymer) váže plyn → mění se hmotnost a mechanické vlastnosti → posun $\\Delta f$. Silnější vrstva = větší citlivost; detekce pod 100 ppb.",
+   "odpoved": "Ve všech případech měřená veličina ==mění rychlost povrchové vlny==, a tím kmitočet oscilátoru.\n**Teplota**: rychlost vlny v substrátu je teplotně závislá. Pro LiNbO₃ asi 4 kHz/°C.\n**Vlhkost**: v dráze vlny je ==navlhavá vrstva==. Pohlcená voda zvýší její hmotnost a změní mechanické vlastnosti, vlna se zpomalí.\n**Chemické látky**: místo navlhavé vrstvy je ==**selektivně citlivá vrstva**==, která váže jen určitý plyn nebo páru. Posun $\\Delta f$ roste s navázaným množstvím.",
    "obrazek": [
     "img/zk/s07a-13.png",
     "img/zk/s07a-14.png",
@@ -1013,7 +990,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "7b. Ultrazvuk",
    "otazka": "Ultrazvuk základní parametry: přibližná rychlost šíření ve vzduchu, teplotní závislost, závislost na tlaku vzduchu, dolní kmitočtová hranice ultrazvuku.",
-   "odpoved": "**Dolní hranice:** 20 kHz.\n**Teplotní závislost** rychlosti ve vzduchu:\n$$c = 331{,}6 + 0{,}61\\cdot T\\quad (\\mathrm{m\\,s^{-1}},\\ T\\ \\text{ve}\\ ^\\circ\\mathrm{C})$$\n(0 °C: 331,6 m/s; 20 °C: 343,8 m/s; 40 °C: 355,3 m/s)\n**Tlaková závislost:** rychlost závisí i na tlaku plynu (diagram tlak–teplota), vliv je proti teplotě malý.",
+   "odpoved": "Ultrazvuk je zvuk nad hranicí slyšitelnosti, tedy od ==**20 kHz**==. Ve vzduchu se šíří rychlostí asi 340 m/s, která roste s teplotou:\n$$\\boxed{c = 331{,}6 + 0{,}61\\,T}\\quad (\\mathrm{m/s},\\ T\\ \\text{ve}\\ ^\\circ\\mathrm{C})$$\nNa **tlaku** vzduchu závisí ==jen málo==. Při měření vzdálenosti je proto potřeba kompenzovat hlavně teplotu.",
    "obrazek": [
     "img/zk/s07b-03.png"
    ]
@@ -1021,7 +998,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "7b. Ultrazvuk",
    "otazka": "Měření vzdálenosti ultrazvukem: Základní princip a způsob vyhodnocování.",
-   "odpoved": "Piezoměnič vyšle **krátký impulz**, ten se odrazí od překážky a stejný (nebo druhý) měnič přijme **ozvěnu**. Měří se doba letu $\\Delta t$:\n$$d = \\frac{c(T)\\cdot\\Delta t}{2}$$\nObvod: elektronika vysílače → měnič → elektronika přijímače → vyhodnocení (mikropočítač) → koncový stupeň. Po vyslání měnič doznívá (mrtvá zóna). Kvůli teplotě se $c$ koriguje.",
+   "odpoved": "Piezoelektrický měnič vyšle **krátký impulz**, ten se odrazí od překážky a vrátí se jako ozvěna do téhož (nebo druhého) měniče. ==Měří se doba $\\Delta t$ od vyslání k přijetí==. Vlna urazí cestu tam i zpět, proto\n$$2d = c\\,\\Delta t\\quad\\Rightarrow\\quad \\boxed{d = \\frac{c(T)\\,\\Delta t}{2}}$$\nMikropočítač spustí vysílač, přijímač zachytí ozvěnu a z času se s opravou na teplotu spočítá vzdálenost. Po vyslání měnič ještě doznívá, takže velmi blízké předměty změřit nelze.",
    "obrazek": [
     "img/zk/s07b-06.png",
     "img/zk/s07b-06-2.png"
@@ -1030,32 +1007,27 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "7b. Ultrazvuk",
    "otazka": "Zásady použití více ultrazvukových senzorů v jednom prostoru.",
-   "odpoved": "Senzory se nesmí rušit cizími ozvěnami:\n• **synchronizace** činnosti dvou a více senzorů\n• **prostorové oddělení** (dostatečná vzdálenost, jiné nasměrování)\n• **časový multiplex** – měří postupně, jeden po druhém",
-   "obrazek": [
-    "img/zk/s07b-08.png"
-   ]
+   "odpoved": "Senzor neumí poznat, čí ozvěnu přijal, takže by mohl zachytit impulz sousedního a změřit špatnou vzdálenost. Zabrání se tomu takto:\n• ==**synchronizace**==: senzory vysílají současně podle společného signálu\n• ==**prostorové oddělení**==: jsou dost daleko od sebe nebo jinak nasměrované, aby se jejich kužely nepřekrývaly\n• ==**časový multiplex**==: měří postupně, další vysílá až po doznění ozvěn předchozího"
   },
   {
    "okruh": "7b. Ultrazvuk",
    "otazka": "Typické aplikace ultrazvukových senzorů.",
-   "odpoved": "• měření vzdálenosti, parkovací senzory, senzor přiblížení\n• závora (počítání i průhledných lahví, odolává stříkající vodě)\n• výška hladiny kapalin a sypkých látek\n• kontrola přítomnosti (papír ve stroji)\n• průtokoměry\n• medicína: sonografie (B-mode), Doppler (průtok krve), echokardiografie, terapie, litotrypse, sonikace"
+   "odpoved": "• ==**měření vzdálenosti a přiblížení**== (parkovací senzory)\n• ==**závory a počítání předmětů**==, fungují i na průhledné láhve\n• ==**výška hladiny**== kapalin a sypkých látek\n• ==**průtokoměry**==\n• ==**medicína**==: sonografie, Dopplerovské měření toku krve"
   },
   {
    "okruh": "8. Teplotní senzory",
    "otazka": "Odporové kovové teplotní senzory (RTD), typické materiály, typický teplotní rozsah, aproximace průběhu odporu v závislosti na teplotě, obvodová zapojení pro vyhodnocování signálu z RTD",
-   "odpoved": "**Materiály:** Pt (nejběžnější, lineární, −260 až 630 °C), Ni (levný, nelineární, −60 až 120 °C), Cu, W. Typicky 100 až 1000 Ω.\n**Aproximace:**\n$$R = R_0(1+\\alpha\\vartheta+\\beta\\vartheta^2+\\gamma\\vartheta^3)$$\npro malý rozsah $R = R_0(1+\\alpha\\vartheta)$.\n**Obvody:** Wheatstoneův můstek nebo zdroj proudu (1 mA) s OZ. Odpor vedení se kompenzuje **tří- nebo čtyřvodičovým** zapojením.",
+   "odpoved": "Princip: odpor čistých kovů ==**roste s teplotou**==, protože kmity mřížky víc brzdí elektrony.\n**Materiály**: ==platina== (nejběžnější, stálá, −260 až 630 °C), ==nikl== (levnější, citlivější, ale nelineární, −60 až 120 °C), ==měď== (malý rozsah).\n**Aproximace**:\n$$\\boxed{R = R_0(1+\\alpha\\vartheta+\\beta\\vartheta^2+\\gamma\\vartheta^3)}$$\n$R_0$ je odpor při 0 °C. V malém rozsahu stačí $\\boxed{R = R_0(1+\\alpha\\vartheta)}$.\n**Vyhodnocení**: Wheatstoneův můstek, nebo zdroj konstantního proudu a zesilovač ($U = IR$). Proud musí být malý, aby senzor sám sebe neohříval.\n**Odpor vedení** se ve dvouvodičovém zapojení přičítá k senzoru. ==**Třívodičové**== zapojení ho rozdělí do sousedních větví můstku, kde se odečte. ==**Čtyřvodičové**== vede proud jedním párem a napětí měří druhým, takže na vedení nezávisí.",
    "obrazek": [
     "img/zk/s08-10.png",
-    "img/zk/s08-13.png",
-    "img/zk/s08-14.png"
+    "img/zk/s08-13.png"
    ]
   },
   {
    "okruh": "8. Teplotní senzory",
    "otazka": "Odporové polovodičové teplotní senzory, termistory, monokrystalické",
-   "odpoved": "**Termistory:** NTC (odpor klesá), PTC (roste). Pro NTC:\n$$R = A\\,e^{B/T},\\qquad \\frac{R_1}{R_2} = e^{B\\left(\\frac{1}{T_1}-\\frac{1}{T_2}\\right)}$$\n$$\\alpha = \\frac{1}{R}\\frac{dR}{dT} = -\\frac{B}{T^2}$$\n$B$ materiálová teplotní konstanta, $A$ daná tvarem. 1 kΩ až 100 kΩ, velmi citlivé, **nelineární**.\n**Monokrystalické Si (KTY):** **odpor šíření** pod malým kontaktem o průměru $D$:\n$$R = \\frac{\\rho}{\\beta D}$$\nS teplotou klesá pohyblivost, takže **R roste** (≈ 0,01 K⁻¹). −55 až 150 °C, 1 nebo 2 kΩ.",
+   "odpoved": "**Termistory** jsou polovodičové odpory. ==**NTC**==: teplem přibývá volných nosičů, odpor klesá:\n$$\\boxed{R = A\\,e^{B/T}}$$\n$A$ je dána tvarem a materiálem, $B$ je teplotní konstanta, $T$ v kelvinech. Dělením hodnot pro dvě teploty a derivací:\n$$\\frac{R_1}{R_2} = e^{B\\left(\\frac{1}{T_1}-\\frac{1}{T_2}\\right)},\\qquad \\boxed{\\alpha = \\frac{1}{R}\\frac{dR}{dT} = -\\frac{B}{T^2}}$$\nJsou mnohem citlivější než kovy, ale silně nelineární. ==**PTC**== má odpor, který nad určitou teplotou prudce roste.\n**Monokrystalické Si senzory (KTY)** měří ==**odpor šíření**== pod malým kontaktem o průměru $D$:\n$$\\boxed{R = \\frac{\\rho}{\\beta D}}$$\n($\\beta$ je geometrická konstanta.) S teplotou klesá pohyblivost nosičů, roste $\\rho$, a tedy i $R$. Charakteristika je mírně zakřivená, rozsah asi −50 až 150 °C.",
    "obrazek": [
-    "img/zk/s08-17.png",
     "img/zk/s08-18.png",
     "img/zk/s08-19.png"
    ]
@@ -1063,18 +1035,17 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "8. Teplotní senzory",
    "otazka": "Teplotní senzory s p-n přechodem, základní rovnice popisující proud přechodem (Shockley rovnice), odvození rovnice pro teplotní závislost napětí na přechodu p-n na teplotě, citlivost teplotních senzorů s p-n přechodem, typický průběh teplotní závislosti napětí na přechodu p-n v závislosti na teplotě a různé proudy přechodem, princip vyhodnocování napětí v závislosti na teplotě, charakteristika závislosti napětí na teplotě v širokém teplotním rozsahu.",
-   "odpoved": "**Shockleyho rovnice** a napětí v propustném směru:\n$$I = I_S\\left(e^{\\frac{qU}{nkT}}-1\\right)\\ \\Rightarrow\\ U \\doteq \\frac{nkT}{q}\\ln\\frac{I}{I_S}$$\n**Teplotní závislost** – saturační proud silně roste s teplotou:\n$$I_S = C\\,T^3 e^{-\\frac{E_g}{nkT}}$$\nDerivací $U$ podle $T$ (při $I$ = konst., $n$ = konst.):\n$$\\beta = \\frac{dU}{dT} = \\frac{nk}{q}\\ln\\frac{I}{I_S} - \\frac{nkT}{q}\\cdot\\frac{1}{I_S}\\frac{dI_S}{dT},\\qquad \\frac{1}{I_S}\\frac{dI_S}{dT} = \\frac{3}{T}+\\frac{E_g}{nkT^2}$$\n$$\\beta = \\frac{U - E_g/q - 3nk T/q}{T} \\approx -2\\ \\text{mV/K}$$\nVětší proud → větší napětí a menší sklon (pozor na vlastní ohřev). Pod 50 K se sklon mění.\n**Vyhodnocení:** konstantní proud + OZ. V IO dva tranzistory s poměrem ploch $N$: $\\Delta U_{BE} = \\dfrac{nkT}{q}\\ln N$.",
+   "odpoved": "Proud přechodem popisuje ==**Shockleyho rovnice**==:\n$$\\boxed{I = I_S\\left(e^{\\frac{qU}{nkT}}-1\\right)}$$\nV propustném směru je jednička zanedbatelná, takže\n$$\\boxed{U \\doteq \\frac{nkT}{q}\\ln\\frac{I}{I_S}}$$\n**Teplotní závislost**: vypadá to, že $U$ s teplotou roste, ale saturační proud $I_S$ roste mnohem rychleji:\n$$I_S = C\\,T^3 e^{-\\frac{E_g}{nkT}}\\quad\\Rightarrow\\quad\\frac{d\\ln I_S}{dT} = \\frac{3}{T}+\\frac{E_g}{nkT^2}$$\nDerivací $U$ podle $T$ při stálém proudu:\n$$\\boxed{\\frac{dU}{dT} = \\frac{U}{T} - \\frac{nkT}{q}\\frac{d\\ln I_S}{dT} = \\frac{U - E_g/q - 3nkT/q}{T}}$$\nProtože $U \u003c E_g/q$, je ==**citlivost záporná**==, asi ==**−2 mV/K**==, a téměř stálá, takže $U(\\vartheta)$ je skoro přímka. Větší proud dá vyšší napětí a menší sklon (ale ohřívá čip).\n**Vyhodnocení**: diodou (nebo přechodem B-E) teče ==konstantní proud== a operační zesilovač napětí upraví na požadovaný rozsah.",
    "obrazek": [
     "img/zk/s08-25.png",
     "img/zk/s08-27.png",
-    "img/zk/s08-28.png",
-    "img/zk/s08-75.png"
+    "img/zk/s08-28.png"
    ]
   },
   {
    "okruh": "8. Teplotní senzory",
    "otazka": "Termoelektrické kovové teplotní senzory, materiály, princip činnosti, typické charakteristiky, princip vyhodnocování signálu z termočlánků",
-   "odpoved": "**Seebeckův jev:** dva různé kovy se dvěma spoji o různých teplotách dávají napětí\n$$U = \\alpha_{AB}(T_1 - T_2)$$\nTypy: **K** (NiCr-Ni, ≈ 41 µV/K), **J** (Fe-CuNi), **E** (NiCr-CuNi, největší napětí), **T** (Cu-CuNi), **S, R, B** (PtRh, do 1700 °C), W-Rh přes 2000 °C.\n**Vyhodnocení:** měří se napětí (mV), zesílí se a přičte teplota **srovnávacího (studeného) konce** měřená jiným senzorem.",
+   "odpoved": "==**Seebeckův jev**==: spojí-li se dva různé kovy a spoje mají různé teploty, vzniká termoelektrické napětí úměrné ==rozdílu teplot==:\n$$\\boxed{U = \\alpha_{AB}(T_1 - T_2)}$$\n**Materiály**: typ K (NiCr–Ni, nejběžnější, do 1200 °C), J (Fe–CuNi, do 750 °C), T (Cu–CuNi, nízké teploty), S, R, B (PtRh, do 1700 °C). Charakteristiky jsou téměř lineární, napětí jen desítky µV/K.\n**Vyhodnocení**: napětí se zesílí. Termočlánek měří jen **rozdíl** teplot, proto se k výsledku přičítá teplota ==studeného (srovnávacího) konce==, měřená jiným senzorem.",
    "obrazek": [
     "img/zk/s08-37.png",
     "img/zk/s08-39.png",
@@ -1084,7 +1055,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "8. Teplotní senzory",
    "otazka": "Bezkontaktní senzory infračerveného záření: s termoelektrickým článkem, MEMS bolometr, pyroelektrický princip",
-   "odpoved": "Záření ohřeje **absorbér** na tepelně izolované membráně.\n**Termoelektrický (termobaterie):** horké konce termočlánků v absorbéru, studené na rámu; bez napájení, pracuje při pokojové teplotě.\n**Bolometr:** ohřev změní **odpor** (materiál s velkým TKR), čte se v můstku; matice = termokamera (8–14 µm).\n**Pyroelektrický:** **změna** teploty mění polarizaci krystalu a vzniká náboj; reaguje jen na změny (čidlo pohybu).",
+   "odpoved": "Bezkontaktní senzory zachytí tepelné záření na ==**absorbéru**==, který je na tenké membráně tepelně izolovaný od rámu, a měří jeho ohřátí.\n==**Termoelektrický**==: mnoho termočlánků v sérii, teplé konce u absorbéru a studené na rámu. Napájení není třeba.\n==**Bolometr (MEMS)**==: ohřátím se změní odpor citlivé vrstvy.\n==**Pyroelektrický**==: ==**změna** teploty== změní polarizaci krystalu a uvolní náboj. Na stálou teplotu nereaguje.",
    "mimo": "Pyroelektrický proud $i = pA\\,\\dfrac{dT}{dt}$; pro stálý zdroj se záření přerušuje clonkou.",
    "obrazek": [
     "img/zk/s08-46.png",
@@ -1095,7 +1066,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "8. Teplotní senzory",
    "otazka": "Teplotní senzor SAW, princip činnosti, elektronický vyhodnocovací obvod",
-   "odpoved": "Rychlost povrchové vlny (LiNbO₃) **závisí na teplotě**, mění se i vzdálenost prstů → mění se frekvence.\n**Obvod:** SAW ve zpětné vazbě zesilovače tvoří **oscilátor**; jeho kmitočet měří čítač (případně se směšuje s referencí).\nCitlivost ≈ 4 kHz/°C; pro −50 až 150 °C je $\\Delta f$ ≈ 800 kHz. Výstup je frekvenční (snadno digitální), lze číst bezdrátově.",
+   "odpoved": "Rychlost povrchové vlny v LiNbO₃ a vzdálenost měničů ==**závisí na teplotě**==, takže se s teplotou mění kmitočet.\n**Obvod**: SAW prvek je ve zpětné vazbě vysokofrekvenčního zesilovače a tvoří ==**oscilátor**==; čítač měří jeho kmitočet.\nCitlivost je asi 4 kHz/°C, mezi −50 a 150 °C tedy $\\Delta f \\approx 800$ kHz. Závislost je téměř lineární a frekvenční výstup se snadno digitalizuje.",
    "obrazek": [
     "img/zk/s08-68.png"
    ]
@@ -1103,27 +1074,23 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "8. Teplotní senzory",
    "otazka": "Teplotní senzory pro měření kryogenních teplot, základní typy teplotních senzorů, teplotní rozsahy.",
-   "odpoved": "Kryogenní teploty = **50 K a níže**.\n• **Termočlánky** – levné, ale malé a nestálé napětí\n• **Odporové:** Pt (10–90 K), uhlíkové (1–20 K, i 0,01–1 K), termistory (od 20 K)\n• **Kapacitní** – vhodné v silném magnetickém poli (lineární do 5 K)\n• **Magnetické** (susceptibilita paramagnetických solí) – mK až 5 K\n• **Šumové** – $\\overline{u^2} = 4kTR\\,\\Delta f$\n• **p-n přechod** – nad 50 K ≈ −2 mV/K, níže jiný koeficient; citlivý na magnetické pole",
-   "obrazek": [
-    "img/zk/s08-72.png"
-   ]
+   "odpoved": "Kryogenní teploty jsou přibližně ==**od 50 K níže**==. Běžné senzory tam ztrácejí citlivost.\n• ==**Odporové**==: platina (asi 14 až 850 K), rhodium-železo (0,65 až 400 K), germanium (0,05 až 100 K), oxid ruthenia (od 0,05 K)\n• ==**Diodové**==: Si a GaAlAs, 1,4 až 500 K\n• ==**Termočlánky**==: asi od 1,4 K, ale s malým napětím\n• ==**Kapacitní**==: 1,4 až 290 K, málo citlivé na magnetické pole\n• ==**Šumové**==: ze šumového napětí odporu $\\overline{u^2} = 4kTR\\,\\Delta f$ plyne přímo $T$"
   },
   {
    "okruh": "9. Magnetické senzory",
    "otazka": "Senzory magnetického pole s Hallovým jevem, princip činnosti Hallova senzoru, princip měření vzdálenosti a posuvu, princip činnosti zapojení senzoru pro vyhodnocování signálu (vyhodnocovací obvod).",
-   "odpoved": "Destičkou tloušťky $a$ teče proud $I$, kolmé pole $B$ Lorentzovou silou vychýlí nosiče a vznikne příčné **Hallovo napětí**:\n$$U_H = \\frac{R_H}{a}\\,B\\,I$$\n**Vzdálenost:** magnet se oddaluje, $U_H$ nelineárně klesá. **Posuv:** senzor mezi dvěma magnety (diferenciálně) – lineární kolem středu.\n**Obvod:** stabilizátor → Hallův prvek → rozdílový zesilovač s teplotní kompenzací → lineární výstup, nebo klopný obvod s hysterezí (spínač: otáčky, poloha).",
+   "odpoved": "==**Hallův jev**==: destičkou tloušťky $a$ a šířky $w$ teče proud $I$ a kolmo na ni působí pole $B$. ==Lorentzova síla== vychyluje nosiče k boku, hromadění náboje vytvoří pole $E_H$, které ji vyrovná:\n$$qE_H = qvB$$\nZ proudu $I = nqv\\,aw$ se dosadí rychlost a s $U_H = E_H w$ vyjde\n$$\\boxed{U_H = \\frac{1}{nq}\\frac{BI}{a} = \\frac{R_H}{a}BI}$$\nNapětí je velké u tenké destičky s malou koncentrací nosičů (polovodiče).\n==**Vzdálenost**==: čím dál je železný předmět od senzoru s magnetem, tím menší je $B$ i $U_H$ (nelineárně). ==**Posuv**==: senzor mezi dvěma magnety, kolem středu je $U_H$ lineární s výchylkou.\n==**Vyhodnocení**==: stabilizovaný proud, rozdílový zesilovač $U_H$, případně komparátor s hysterezí jako spínač.",
    "obrazek": [
     "img/zk/s09-04.png",
     "img/zk/s09-10.png",
     "img/zk/s09-13.png",
-    "img/zk/s09-16.png",
-    "img/zk/s09-16-2.png"
+    "img/zk/s09-16.png"
    ]
   },
   {
    "okruh": "9. Magnetické senzory",
    "otazka": "Senzory magnetického pole s magnetoodporovým principem, princip činnosti magnetoodporového senzoru, princip činnosti zapojení pro vyhodnocování magnetické indukce B, převodní charakteristiky R=f(B) pro kovový a polovodičový typ senzoru.",
-   "odpoved": "**Polovodič (InSb):** Lorentzova síla zakřiví a zúží proudové dráhy → **R s polem roste**.\n**Kov (permalloy, 81 % Ni 19 % Fe):** pole stáčí magnetizaci vůči proudu (anizotropní jev) → **R s polem klesá**.\n**Vyhodnocení:** čtyři magnetorezistory v **Wheatstoneově můstku** (KMZ10B) + rozdílový zesilovač; nutná teplotní stabilizace.",
+   "odpoved": "Magnetické pole mění odpor prvku.\n**Polovodič** (InSb): Lorentzova síla zakřiví dráhy nosičů, ty se prodlouží a ==**odpor roste**== nezávisle na polaritě pole.\n**Kov** (permalloy): odpor závisí na úhlu mezi proudem a magnetizací. Vnější pole magnetizaci stočí od proudu a ==**odpor klesá**==.\n**Vyhodnocení**: čtyři magnetorezistory v ==**můstku**== (KMZ10B), dva rostou a dva klesají, a rozdílový zesilovač:\n$$\\boxed{\\Delta U = E\\,U_0\\,B_y}$$\n$E$ je citlivost, $U_0$ napájecí napětí. V pracovní oblasti je výstup lineární a zachovává znaménko pole.",
    "obrazek": [
     "img/zk/s09-28.png",
     "img/zk/s09-29.png",
@@ -1134,17 +1101,16 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "9. Magnetické senzory",
    "otazka": "Magnetodioda, princip činnosti zjednodušené struktury magnetodiody",
-   "odpoved": "Dlouhá polovodičová oblast mezi **p⁺ a n⁺**, do níž se injektují díry i elektrony (dvojí injekce). Jeden bok má **velkou** rychlost rekombinace (Si–Al₂O₃), druhý **malou** (Si–SiO₂).\nPole $B$ vychýlí oba typy nosičů ke stejnému boku: k velké rekombinaci → proud klesne, k opačnému → proud vzroste. Mění se **V-A charakteristika**.\nCitlivost SOS 5 V/T, CMOS 25 V/T; silně nelineární a teplotně závislá.",
+   "odpoved": "Magnetodioda je dlouhá slabě dotovaná oblast mezi ==**p⁺ a n⁺**==, do které se injektují díry i elektrony. Jeden bok destičky má ==**velkou rychlost rekombinace**== a druhý malou.\nPole $B$ Lorentzovou silou tlačí oba druhy nosičů (jdou proti sobě) ==**ke stejnému boku**==. K boku s velkou rekombinací: nosiče zanikají, ==odpor roste a proud klesá==. K druhému boku: proud vzroste. Mění se tak V-A charakteristika a směr pole lze rozlišit.\nCitlivost je velká, ale nelineární a teplotně závislá.",
    "obrazek": [
     "img/zk/s09-35.png",
-    "img/zk/s09-35-2.png",
-    "img/zk/s09-36.png"
+    "img/zk/s09-35-2.png"
    ]
   },
   {
    "okruh": "9. Magnetické senzory",
    "otazka": "Magnetotranzistor, základní struktura bipolárního laterálního magnetotranzistoru, princip činnosti.",
-   "odpoved": "Emitor, **dva kolektory C₁, C₂** a dva bázové kontakty b₁, b₂ na povrchu čipu.\nPole $B$ kolmé k povrchu Lorentzovou silou vychýlí proud z emitoru k jednomu kolektoru:\n$$\\Delta I_C = I_{C1} - I_{C2} \\sim B$$\nNapětí mezi b₁–b₂ vytvoří v bázi Hallovo pole, které vychýlení ještě zesílí. Rozlišení až 10⁻⁷ T.",
+   "odpoved": "Laterální bipolární magnetotranzistor má na povrchu čipu emitor, ==**dva kolektory**== a dva bázové kontakty. Bez pole se proud emitoru dělí mezi kolektory stejně. Pole $B$ kolmé k povrchu Lorentzovou silou ==proud vychýlí k jednomu z nich==:\n$$\\boxed{\\Delta I_C = I_{C1} - I_{C2} \\sim B}$$\nNapětí mezi bázovými kontakty urychluje nosiče a vzniklé Hallovo pole vychýlení ještě zvětšuje.",
    "obrazek": [
     "img/zk/s09-40.png"
    ]
@@ -1152,17 +1118,16 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "9. Magnetické senzory",
    "otazka": "SQUID, princip činnosti struktury SQUID, nejmenší měřitelné magnetické pole, typy plynů k dosažení kryogenních teplot.",
-   "odpoved": "**Supravodivá smyčka se dvěma Josephsonovými přechody** (izolant tenčí než 1 µm, proud tuneluje). Celkový proud $I = I_a + I_b$: proudy obou větví **interferují**, jejich fázový rozdíl je přímo úměrný magnetickému toku $\\Phi$ smyčkou.\n**Nejmenší pole:** řádově až $5\\cdot10^{-18}$ T.\n**Chlazení:** kapalné **helium** (Nb, nejpřesnější, drahé) nebo kapalný **dusík** (YBa₂Cu₃O₇, levnější, méně přesné).\nPoužití: MEG, MKG, geologie.",
+   "odpoved": "**SQUID** je supravodivá smyčka přerušená ==**dvěma Josephsonovými přechody**==, tenkými izolanty, kterými supravodivý proud tuneluje. Proud $I$ se rozdělí do obou větví a za smyčkou se sčítá. Magnetický tok $\\Phi$ posouvá fáze vln v obou větvích proti sobě, takže ==**interferují**==:\n$$I = I_a + I_b$$\nJejich fázový rozdíl je úměrný toku $\\Phi$, proto lze měřit velmi malá pole. ==**Nejmenší pole**== je řádu $10^{-18}$ T (udává se $5\\cdot10^{-18}$ T).\n**Chlazení**: ==kapalné helium== (4,2 K, niob, nejpřesnější) nebo ==kapalný dusík== (77 K, YBaCuO, levnější, méně přesné).",
    "mimo": "Výstup je periodický s kvantem toku $\\Phi_0 = h/2e \\approx 2{,}07\\cdot10^{-15}$ Wb; He vře při 4,2 K, N₂ při 77 K.",
    "obrazek": [
-    "img/zk/s09-46.png",
-    "img/zk/s09-47.png"
+    "img/zk/s09-46.png"
    ]
   },
   {
    "okruh": "9. Magnetické senzory",
    "otazka": "SAW mikrosenzor magnetického pole, základní princip činnosti senzoru, vyhodnocování výstupního signálu.",
-   "odpoved": "Mezi IDT je tenká **magnetoelastická vrstva** (např. granát YIG). Pole $B$ změní její mechanické vlastnosti, tím **rychlost povrchové vlny**.\n**Vyhodnocení:** senzor ve zpětné vazbě oscilátoru, $B$ se projeví **změnou frekvence** (nebo fáze) – výstup je snadno digitální.",
+   "odpoved": "Mezi interdigitálními měniči je tenká ==**magnetoelastická vrstva**== (například granát YIG). Magnetické pole změní její elastické vlastnosti, a tím ==**rychlost povrchové vlny**==.\n**Vyhodnocení**: prvek je ve zpětné vazbě oscilátoru, takže změna rychlosti se projeví ==**změnou kmitočtu**==, $\\Delta f/f \\approx \\Delta v/v$. Lze vyhodnotit i fázi.",
    "obrazek": [
     "img/zk/s07a-17.png"
    ]
@@ -1170,7 +1135,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "10. Akcelerometry",
    "otazka": "Akcelerometr: Nakreslete a vysvětlete princip činnosti, co je to seismická hmota, napište základní rovnici popisující pohyb hmoty u jednoosého akcelerometru",
-   "odpoved": "**Seismická (setrvačná) hmota** $m$ je pružně (tuhost $k$) uložená v pouzdře a tlumená ($b$). Při zrychlení se setrvačností opožďuje za základnou a vychýlí se o $x$.\n$y$ – pohyb základny, $x$ – výchylka hmoty vůči základně, $z$ – absolutní poloha hmoty:\n$$z(t) = x(t) + y(t)$$\n**Pohybová rovnice:**\n$$m\\frac{d^2z}{dt^2} + b\\frac{dx}{dt} + kx = 0\\ \\Rightarrow\\ m\\ddot{x} + b\\dot{x} + kx = -m\\ddot{y}$$\nPod rezonancí $\\omega_0 = \\sqrt{k/m}$ je výchylka úměrná zrychlení: $|x| = \\dfrac{m}{k}a$.",
+   "odpoved": "Uvnitř pouzdra je ==**seismická (setrvačná) hmota**== $m$, uložená na pružině $k$ a tlumiči $b$. Když pouzdro zrychlí, hmota se díky setrvačnosti ==opozdí a vychýlí== se o $x$. ==Výchylka je mírou zrychlení==.\nPohyb základny je $y$, absolutní poloha hmoty $z = x + y$. Na hmotu působí jen pružina a tlumič:\n$$m\\ddot z + b\\dot x + kx = 0\\quad\\Rightarrow\\quad \\boxed{m\\ddot x + b\\dot x + kx = -m\\ddot y}$$\nPři pomalých změnách (pod rezonancí $\\omega_0 = \\sqrt{k/m}$) jsou derivace $x$ zanedbatelné:\n$$kx = -ma\\quad\\Rightarrow\\quad \\boxed{x = -\\frac{m}{k}a}$$\nVětší hmota a měkčí pružina dají větší citlivost, ale menší frekvenční rozsah.",
    "obrazek": [
     "img/zk/s10-05.png"
    ]
@@ -1178,16 +1143,15 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "10. Akcelerometry",
    "otazka": "Akcelerometr s principem piezoelektrickým: Nakreslete zjednodušeně základní strukturu a popište princip činnosti akcelerometru",
-   "odpoved": "**Seismická hmota na piezokrystalu** s elektrodami. Zrychlení vyvolá sílu $F = ma$, která krystal stlačuje nebo smýká → náboj $Q = k_pF \\sim a$.\nŠiroké pásmo, aktivní senzor, vhodný na vibrace a rázy.\n**Nevýhoda: neměří statické zrychlení** (náboj se vybije).",
+   "odpoved": "Na ==**piezokrystalu**== s elektrodami sedí ==**seismická hmota**==. Při zrychlení tlačí hmota na krystal silou $F = ma$ a vzniká náboj:\n$$\\boxed{Q = k_p F = k_p\\,m\\,a}$$\nJe tuhý, má široké frekvenční pásmo a hodí se na vibrace a rázy. ==**Statické zrychlení neměří**==, náboj se vybije.",
    "obrazek": [
-    "img/zk/s10-11.png",
-    "img/zk/s10-11-2.png"
+    "img/zk/s10-11.png"
    ]
   },
   {
    "okruh": "10. Akcelerometry",
    "otazka": "Akcelerometr s principem piezoodporovým: Nakreslete zjednodušeně základní strukturu a popište princip činnosti akcelerometru",
-   "odpoved": "**Vetknutý nosník** se seismickou hmotou na konci; u vetknutí (největší napětí) jsou **piezorezistory**. Výchylka hmoty nosník ohne, odpor se změní a vyhodnotí se můstkem.\nMěří i **statické** zrychlení, pásmo od 0 asi do 13 kHz. Vyrábí se MEMS technologií (Si na skle); teplotně závislý.",
+   "odpoved": "==**Vetknutý nosník**== nese na volném konci seismickou hmotu. Při zrychlení ji setrvačná síla $F = ma$ vychýlí a nosník se ohne. Největší mechanické napětí je u vetknutí, tam jsou ==**piezorezistory**==, jejichž odpor se změní:\n$$\\boxed{\\frac{\\Delta R}{R} = K\\varepsilon \\sim a}$$\nVyhodnocuje se můstkem. Na rozdíl od piezoelektrického měří i ==statické zrychlení==, ale je teplotně závislý.",
    "obrazek": [
     "img/zk/s10-09.png"
    ]
@@ -1195,7 +1159,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "10. Akcelerometry",
    "otazka": "Akcelerometr s principem kapacitním: Nakreslete a vysvětlete princip činnosti",
-   "odpoved": "**Diferenciální uspořádání:** pohyblivá seismická hmota mezi dvěma pevnými elektrodami tvoří dvě kapacity. Při zrychlení jedna **roste** a druhá **klesá**:\n$$\\Delta C = C_1 - C_2 \\approx 2C_0\\frac{x}{d}$$\nMěří i statické zrychlení, vysoká citlivost, malá spotřeba – airbagy, mobily.",
+   "odpoved": "Seismická hmota na pružných závěsech je ==pohyblivou elektrodou mezi dvěma pevnými==. Při zrychlení se vychýlí o $x$, ==k jedné se přiblíží a od druhé vzdálí==:\n$$C_1 = C_0\\frac{d}{d-x},\\qquad C_2 = C_0\\frac{d}{d+x}$$\n$$\\boxed{\\Delta C = C_1 - C_2 = C_0\\frac{2xd}{d^2-x^2} \\approx 2C_0\\frac{x}{d}\\quad (x\\ll d)}$$\nRozdíl je lineární ve výchylce, a tedy i ve zrychlení. Měří i statické zrychlení a má malou spotřebu.",
    "obrazek": [
     "img/zk/s10-14.png"
    ]
@@ -1203,25 +1167,21 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "10. Akcelerometry",
    "otazka": "Akcelerometr s principem kapacitním s hřebenovým uspořádáním: Nakreslete a vysvětlete princip činnosti",
-   "odpoved": "Hmota na pružných závěsech nese řadu **prstů**, které zapadají mezi prsty pevné (hřebínky). Každý pohyblivý prst s dvěma pevnými tvoří diferenciální dvojici.\nVšechny dvojice jsou **paralelně**, takže se jejich malé kapacity sčítají: $\\Delta C \\approx 2NC_0\\dfrac{x}{d}$.\nKombinací struktur v osách x, y, z vzniká 2D a 3D akcelerometr.",
+   "odpoved": "Jedna dvojice elektrod by měla příliš malou kapacitu. Proto hmota na pružných závěsech nese řadu ==**prstů**==, které zapadají mezi pevné prsty. Každý pohyblivý prst tvoří se dvěma pevnými diferenciální kondenzátor a všechny jsou zapojeny ==**paralelně**==, takže se změny sčítají:\n$$\\boxed{\\Delta C \\approx 2NC_0\\frac{x}{d}}$$\n$N$ je počet prstů.",
    "obrazek": [
     "img/zk/s10-17.png",
-    "img/zk/s10-20.png",
     "img/zk/s10-20-2.png"
    ]
   },
   {
    "okruh": "11. Senzory průtoku",
    "otazka": "Napište rovnici popisující: Rychlostní průtok, objemový průtok a hmotnostní průtok",
-   "odpoved": "**Rychlostní průtok** – rychlost není napříč trubicí konstantní, bere se průměrná:\n$$v_a = \\frac{\\int v\\,dS}{S}\\quad(\\mathrm{m/s})$$\n**Objemový průtok** ($S v_a = \\int v\\,dS$):\n$$Q_v = vS = \\frac{V}{t}\\quad(\\mathrm{m^3\\,s^{-1}})$$\n**Hmotnostní průtok** (nestlačitelné médium):\n$$Q_m = \\frac{m}{t} = \\rho\\frac{V}{t}\\quad(\\mathrm{kg/s})$$",
-   "obrazek": [
-    "img/zk/s11-12.png"
-   ]
+   "odpoved": "==**Rychlostní průtok**== je rychlost tekutiny. U stěn je menší než uprostřed, proto se bere průměr přes průřez $S$:\n$$\\boxed{v_a = \\frac{1}{S}\\int v\\,dS}\\quad(\\mathrm{m/s})$$\n==**Objemový průtok**== je objem proteklý za čas:\n$$\\boxed{Q_V = \\frac{V}{t} = v_a S}\\quad(\\mathrm{m^3/s})$$\n==**Hmotnostní průtok**== je hmotnost proteklá za čas:\n$$\\boxed{Q_m = \\frac{m}{t} = \\rho\\,Q_V}\\quad(\\mathrm{kg/s})$$"
   },
   {
    "okruh": "11. Senzory průtoku",
    "otazka": "Průtokoměr založený na tlakovém gradientu: Nakreslete a vysvětlete princip činnosti",
-   "odpoved": "V potrubí je **zúžení nebo odpor proudění** (clona, Venturiho trubice, porézní vložka). Měří se rozdíl tlaků $\\Delta p = p_1 - p_2$ před a v něm. Z Bernoulliho rovnice pro rychlost platí:\n$$v_{2a} = \\frac{1}{\\sqrt{k\\,(1-R^2)}}\\sqrt{\\frac{2}{\\rho}\\Delta p},\\qquad R = \\frac{A_2}{A_1}$$\ntedy $Q \\sim \\sqrt{\\Delta p}$.\nVýhoda: žádné pohyblivé části. Nevýhoda: omezení průtoku.",
+   "odpoved": "Do potrubí se vloží ==**zúžení nebo odpor**== (clona, porézní vložka) a měří se ==rozdíl tlaků== před ním a v něm. V zúžení tekutina zrychlí a tlak klesne.\nZ Bernoulliho rovnice a rovnice kontinuity:\n$$p_1 + \\tfrac12\\rho v_1^2 = p_2 + \\tfrac12\\rho v_2^2,\\qquad A_1v_1 = A_2v_2$$\nDosazením $v_1 = R\\,v_2$, kde $R = A_2/A_1$:\n$$\\boxed{v_2 = \\frac{1}{\\sqrt{k\\,(1-R^2)}}\\sqrt{\\frac{2\\,\\Delta p}{\\rho}}}$$\nKoeficient $k$ zahrnuje skutečné ztráty (bez ztrát $k = 1$). Průtok je úměrný $\\sqrt{\\Delta p}$. Nemá pohyblivé části, ale klade proudění odpor.",
    "obrazek": [
     "img/zk/s11-15.png"
    ]
@@ -1229,30 +1189,26 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "11. Senzory průtoku",
    "otazka": "Elektromagnetický (indukční) průtokový senzor: Nakreslete a vysvětlete princip činnosti, napište základní rovnici pro výpočet elektrické veličiny na výstupu senzoru v závislosti na rychlosti průtoku, základní požadavek (elektrický) na protékající médium",
-   "odpoved": "**Faradayův zákon:** vodivá kapalina protéká magnetickým polem $B$ kolmým na potrubí, na dvou elektrodách (kolmo na $B$ i na tok) se indukuje napětí\n$$u = B\\,l\\,v$$\n$l$ vzdálenost elektrod (průměr potrubí).\nPožadavek: médium musí být **elektricky vodivé** (kapaliny, tekuté kovy). Nebrání průtoku.",
+   "odpoved": "Potrubím teče vodivá kapalina ==**kolmo k magnetickému poli**== $B$. Na ionty působí Lorentzova síla, rozdělí kladné a záporné na protilehlé strany a mezi dvěma elektrodami vznikne napětí. V rovnováze:\n$$qvB = qE,\\qquad u = El\\quad\\Rightarrow\\quad \\boxed{u = B\\,l\\,v}$$\n$l$ je vzdálenost elektrod (průměr potrubí), $v$ střední rychlost. Pole se budí střídavě, aby elektrody nepolarizovaly, a napětí se vyhodnocuje synchronním demodulátorem.\nPožadavek: médium musí být ==**elektricky vodivé**==.",
    "mimo": "Aby se elektrody nepolarizovaly, budí se pole obvykle střídavě nebo pulzně.",
    "obrazek": [
-    "img/zk/s11-17.png",
-    "img/zk/s11-17-2.png",
-    "img/zk/s11-17-3.png",
-    "img/zk/s11-18.png"
+    "img/zk/s11-17.png"
    ]
   },
   {
    "okruh": "11. Senzory průtoku",
    "otazka": "Ultrazvukový průtokový senzor: Nakreslete a vysvětlete princip činnosti se senzory umístěnými v ose průtoku, se senzory umístěnými pod úhlem, nakreslete princip vyhodnocování průtoku rozdílem frekvencí nebo fázovým posuvem",
-   "odpoved": "Dva piezoměniče střídavě vysílají **po proudu a proti proudu**; rychlost zvuku se skládá s rychlostí tekutiny:\n$$T_{1,2} = \\frac{D}{c \\pm v\\cos\\alpha}$$\nV ose je $\\alpha = 0$, pod úhlem se měří přes stěnu trubky.\n**Frekvence:** přijatý impulz spustí další, $\\Delta f = f_1 - f_2 = \\dfrac{2v\\cos\\alpha}{D}$ – nezávisí na $c$.\n**Fáze:** $\\Delta\\varphi = 2\\pi f\\,\\Delta T$, $\\Delta T \\approx \\dfrac{2Dv\\cos\\alpha}{c^2}$.\nDopplerovská varianta: posun frekvence odrazu od částic.",
+   "odpoved": "Ultrazvuk se ==po proudu šíří rychleji a proti proudu pomaleji==. Pro dráhu $D$ mezi měniči a úhel $\\Theta$ k ose potrubí:\n$$\\boxed{T_{1,2} = \\frac{D}{c \\pm v\\cos\\Theta}}$$\nMěniče ==**v ose**== ($\\Theta = 0$) jsou přímo v proudu. Měniče ==**pod úhlem**== jsou ve stěně a proud neruší.\n==**Rozdíl frekvencí**==: přijatý impulz spustí další, $f_{1,2} = 1/T_{1,2}$:\n$$\\boxed{\\Delta f = f_1 - f_2 = \\frac{2v\\cos\\Theta}{D}}$$\nRychlost zvuku se vykrátila, takže teplota nevadí.\n==**Fázový (časový) posuv**==:\n$$\\boxed{\\Delta T = T_2 - T_1 \\approx \\frac{2Dv\\cos\\Theta}{c^2}},\\qquad \\Delta\\varphi = 2\\pi f\\,\\Delta T$$\nZde výsledek na $c$ závisí.",
    "obrazek": [
     "img/zk/s11-22.png",
     "img/zk/s11-23.png",
-    "img/zk/s11-23-2.png",
-    "img/zk/s11-24.png"
+    "img/zk/s11-23-2.png"
    ]
   },
   {
    "okruh": "11. Senzory průtoku",
    "otazka": "Rychlostní turbínkový průtokový senzor: Nakreslete a vysvětlete princip činnosti, napište princip vyhodnocování signálu (otáček turbínky), uveďte praktický příklad využití (slovně)",
-   "odpoved": "V potrubí je **turbínka (lopatkové kolo)**, proud ji roztáčí; otáčky jsou úměrné rychlosti, a tím objemovému průtoku.\n**Vyhodnocení:** snímač u lopatek (Hallův, indukční, optický) dává impulzy; **frekvence** udává průtok, **počet impulzů** proteklý objem: $f = k\\,Q_V$.\n**Příklady:** domovní vodoměr, měření spotřeby paliva, hydraulické systémy, lopatkový anemometr.",
+   "odpoved": "Proud tekutiny roztáčí ==**turbínku**== (lopatkové kolo). Její otáčky jsou úměrné rychlosti proudění, a tím i objemovému průtoku.\n**Vyhodnocení**: snímač (Hallův, indukční, optický) dá impulz při průchodu lopatky. ==Frekvence impulzů udává průtok==, jejich počet proteklý objem:\n$$\\boxed{f = k\\,Q_V,\\qquad V = N/k}$$\n**Příklad**: ==domovní vodoměr==.",
    "obrazek": [
     "img/zk/s11-29.png",
     "img/zk/s11-30.png"
@@ -1261,18 +1217,17 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "11. Senzory průtoku",
    "otazka": "Anemometrické senzory průtoku (senzory s vyhřívanými odpory): Nakreslete a vysvětlete princip činnosti, nakreslete princip vyhodnocování signálu (např. Wheatstoneův můstek), nakreslete princip teplotní kompenzace teploty proudícího média",
-   "odpoved": "**Vyhřívaný odpor** (drát, vrstva) v proudu se ochlazuje; čím rychlejší proud, tím víc tepla odebere, a tím se změní jeho odpor.\n**Konstantní teplota:** odpor je ve Wheatstoneově můstku, zesilovač mění napájecí proud tak, aby byl můstek vyvážený; výstupní napětí udává rychlost.\n**Kompenzace:** nevyhřívaný odpor $R_{ref}$ ve stejném médiu v sousední větvi – udržuje se **stálý rozdíl teplot**.",
+   "odpoved": "Elektricky ==**vyhřívaný odpor**== proud tekutiny ==ochlazuje==, a to tím víc, čím je rychlejší. V rovnováze se příkon rovná odvedenému teplu:\n$$\\boxed{I^2R = \\alpha(v)\\,S\\,(T_s - T_m)}$$\n$\\alpha(v)$ je součinitel přestupu tepla, $T_s$ teplota senzoru, $T_m$ teplota média.\n**Vyhodnocení**: senzor je ve ==Wheatstoneově můstku== se zesilovačem. Při ==**konstantním proudu**== se měří pokles teploty, tedy rozvážení můstku. Při ==**konstantní teplotě**== zesilovač mění proud, aby můstek zůstal vyvážený, a výstup udává rychlost.\n==**Teplotní kompenzace**==: v sousední větvi je ==nevyhřívaný odpor $R_{ref}$== ve stejném médiu. Změna teploty média působí na oba stejně a udržuje se stálý rozdíl $T_s - T_m$.",
    "mimo": "Kingův zákon: $P = (A + B\\sqrt{v})\\,\\Delta T$.",
    "obrazek": [
     "img/zk/s11-40.png",
-    "img/zk/s11-41.png",
-    "img/zk/s11-43.png"
+    "img/zk/s11-41.png"
    ]
   },
   {
    "okruh": "11. Senzory průtoku",
    "otazka": "Anemometrické senzory průtoku (senzory s vyhřívanými odpory): Nakreslete a vysvětlete princip činnosti (bez detailů), senzor pro kompenzaci teploty média, uveďte praktický příklad anemometru",
-   "odpoved": "Dva termistory (odpory) v proudu: **měřicí je vyhřívaný**, jeho ochlazení udává rychlost. **Kompenzační není vyhřívaný** a měří jen teplotu média, aby se její změna nevydávala za změnu průtoku. Oba jsou ve stejném můstku.\n**Příklad:** ruční anemometr se sondou (AIRFLOW UA6, 0–50 m/s) pro vzduchotechniku, klimatizaci a větrné tunely.",
+   "odpoved": "==**Vyhřívaný termistor**== je ochlazován proudem, jeho teplota, a tím odpor, závisí na rychlosti. ==**Kompenzační termistor**== není vyhřívaný a měří jen teplotu média, aby se její změna nevydávala za změnu průtoku. Oba jsou v jednom můstku.\n**Příklad**: ==ruční anemometr== se sondou pro vzduchotechniku.",
    "mimo": "Stejný princip má měřič hmotnosti nasávaného vzduchu v autě.",
    "obrazek": [
     "img/zk/s11-48.png"
@@ -1281,7 +1236,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "11. Senzory průtoku",
    "otazka": "Anemometrické senzory průtoku (senzory s vyhřívanými diodami): Nakreslete a vysvětlete princip činnosti (bez detailů), dioda pro kompenzaci teploty média",
-   "odpoved": "Čidlem je **p-n přechod**: napětí v propustném směru klesá asi o 2 mV/K.\n**Vyhřívaná dioda** je ochlazována proudem – její napětí (nebo příkon nutný k udržení teploty) udává rychlost.\n**Druhá, nevyhřívaná dioda** měří teplotu média; vyhodnocuje se **rozdíl napětí**, tím se teplota média vykompenzuje.",
+   "odpoved": "Čidlem je ==**p-n přechod**==, jehož napětí v propustném směru klesá asi o 2 mV/K. ==**Vyhřívaná dioda**== je proudem ochlazována, takže její napětí závisí na rychlosti proudění.\n**Druhá, ==nevyhřívaná dioda==** měří teplotu média. Zesilovač vyhodnocuje **rozdíl napětí** obou diod, a tím se vliv teploty média odečte.",
    "obrazek": [
     "img/zk/s11-49.png"
    ]
@@ -1289,18 +1244,16 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "11. Senzory průtoku",
    "otazka": "Kalorimetrický senzor průtoku s tepelnými značkami: Nakreslete a vysvětlete princip činnosti, modifikace s prvky umístěnými vně",
-   "odpoved": "**Ohřívač** krátkým impulzem tepelně označí médium, **teplotní senzor** po proudu zachytí příchod značky. Z doby $t$ na vzdálenosti $L$:\n$$v = \\frac{L}{t}$$\nDruhý senzor $R_0$ před ohřívačem je reference. Zachytí i malé rychlosti, maximum asi 60 m/s.\n**Prvky vně potrubí:** ohřívač i senzory jsou na stěně – nejsou v médiu, nekorodují a nebrání průtoku, ale reagují pomaleji.\nSpojitá obdoba (Thomas): $Q_m = \\dfrac{P}{c_p\\,\\Delta T}$.",
+   "odpoved": "==**Ohřívač**== krátkým impulzem tepelně označí médium a ==**teplotní senzor**== $R_s$ po proudu zachytí příchod značky. Ze vzdálenosti $L$ a doby $t$:\n$$\\boxed{v = \\frac{L}{t}}$$\nSenzor $R_0$ před ohřívačem měří původní teplotu média; oba senzory jsou v můstku.\n==**Prvky vně potrubí**==: ohřívač i senzory jsou na stěně, takže nepřekážejí a nekorodují, ale reagují pomaleji.",
    "obrazek": [
     "img/zk/s11-52.png",
-    "img/zk/s11-55.png",
-    "img/zk/s11-55-2.png",
-    "img/zk/s11-53.png"
+    "img/zk/s11-55.png"
    ]
   },
   {
    "okruh": "11. Senzory průtoku",
    "otazka": "Senzor průtoku s teplotním profilem: Nakreslete a vysvětlete princip činnosti, způsob vyhodnocování signálu",
-   "odpoved": "**Ohřívač uprostřed**, teplotní senzory **před a za** ním.\nBez průtoku je teplotní profil **symetrický**, $T_1 = T_2$. Průtok profil posune po proudu: přední senzor se ochladí, zadní ohřeje.\n**Vyhodnocení:** rozdíl $\\Delta T = T_2 - T_1$ v můstku se zesilovačem; velikost udává průtok, **znaménko směr**. Pro velmi malé průtoky (MEMS).",
+   "odpoved": "==**Ohřívač je uprostřed**== trubičky, teplotní senzory před ním a za ním. Bez průtoku je teplotní profil ==**symetrický**==, $T_1 = T_2$. Průtok teplo unáší, ==profil se posune po proudu==: první senzor se ochladí a druhý ohřeje.\n**Vyhodnocení**: ==rozdíl teplot== v můstku se zesilovačem. Pro malé průtoky je $\\Delta T = T_2 - T_1$ úměrný $Q_m$ a jeho znaménko udává směr. Pro velké průtoky se trubička zapojí jako obtok.",
    "obrazek": [
     "img/zk/s11-62.png"
    ]
@@ -1308,13 +1261,11 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "11. Senzory průtoku",
    "otazka": "Senzor průtoku oscilační vírový: Nakreslete a vysvětlete princip činnosti, princip vyhodnocování signálu",
-   "odpoved": "Proud za **překážkou** střídavě odtrhává víry (Kármánova stezka), ve **fluidickém oscilátoru** proud střídavě přilne k jedné a druhé stěně díky zpětnovazebním kanálkům.\n**Frekvence oscilací je úměrná rychlosti**, $f \\sim v$. Bez pohyblivých částí.\n**Vyhodnocení:** tlakový nebo vyhřívaný senzor → můstek → zesilovač → tvarovač → **čítač**; výstupem je kmitočet.",
+   "odpoved": "Za **překážkou** v proudu se střídavě na obou stranách ==odtrhávají víry==. Jejich frekvence je ==úměrná rychlosti==, $f \\sim v$. **Fluidický oscilátor** pracuje podobně: proud přilne k jedné stěně, zpětný kanálek ho překlopí k druhé.\n**Vyhodnocení**: kmity zachytí vyhřívaný termistor v kanálku překážky, signál se zesílí, vytvaruje na obdélníky a ==**čítač**== změří frekvenci. Nemá pohyblivé části.",
    "mimo": "Pro vírovou stezku $f = Sh\\,\\dfrac{v}{d}$, $Sh \\approx 0{,}2$ (Strouhalovo číslo), $d$ šířka překážky.",
    "obrazek": [
     "img/zk/s11-77.png",
-    "img/zk/s11-77-2.png",
-    "img/zk/s11-68.png",
-    "img/zk/s11-74.png"
+    "img/zk/s11-77-2.png"
    ]
   }
  ]
@@ -1502,10 +1453,14 @@ function rate(g){
   next();
 }
 function math(el, text){
-  // **tučně** se skládá z textových uzlů, žádné innerHTML z cizích souborů
-  el.replaceChildren(...text.split('**').map((p,i) => {
+  // **tučně** a ==zvýraznění== se skládají z textových uzlů, žádné innerHTML z cizích souborů
+  const bold = t => t.split('**').map((p,i) => {
     if (i % 2 === 0) return document.createTextNode(p);
     const b = document.createElement('strong'); b.textContent = p; return b;
+  });
+  el.replaceChildren(...text.split(/==(?=\S)([^\n]+?)(?<=\S)==/).flatMap((p,i) => {
+    if (i % 2 === 0) return bold(p);
+    const m = document.createElement('mark'); m.append(...bold(p)); return [m];
   }));
   if (window.renderMathInElement) renderMathInElement(el, {throwOnError:false, delimiters:[
     {left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},
@@ -1558,50 +1513,49 @@ function stats(){
 }
 // název světelného zdroje nad grafem spektra
 const NAMES = {
-  "img/zk/s01-12.png": "Energetické domény okolního světa",
-  "img/zk/s01-16.png": "Vznik domén MEMS a MOES",
+  "img/zk/iot.svg": "Zjednodušený nákres",
+  "img/zk/ban.svg": "Zjednodušený nákres",
+  "img/zk/aktivni.svg": "Zjednodušený nákres",
+  "img/zk/retezec.svg": "Zjednodušený nákres",
   "img/zk/s01-17.png": "Měřicí (regulační) řetězec",
+  "img/zk/mems.svg": "Zjednodušený nákres",
+  "img/zk/domeny.svg": "Zjednodušený nákres",
+  "img/zk/s01-12.png": "Energetické domény okolního světa",
+  "img/zk/implant.svg": "Implantovaná síť – zjednodušený nákres",
+  "img/zk/s11-30.png": "Turbínka se snímačem otáček",
+  "img/zk/s10-20-2.png": "Detail MEMS struktury",
+  "img/zk/s07a-03.png": "Šíření povrchové vlny",
+  "img/zk/s05-15-2.png": "Piezoelektrický aktuátor – deformace podle napětí",
+  "img/zk/s05-15.png": "Piezoelektrický senzor – namáhání a polarita náboje",
+  "img/zk/s02-37.png": "Implantovaná senzorová síť BAN",
+  "img/zk/s01-16.png": "Vznik domén MEMS a MOES",
   "img/zk/s01-22.png": "Aktivní a pasivní senzor – blokové zapojení",
   "img/zk/s02-30.png": "BAN – senzorová síť na těle pacienta",
   "img/zk/s02-34.png": "Internet věcí v medicíně – propojení sítí BAN přes internet",
-  "img/zk/s02-37.png": "Implantovaná senzorová síť BAN",
   "img/zk/s03-05-2.png": "Ideální lineární převodní charakteristika",
   "img/zk/s03-05.png": "Obecná převodní charakteristika",
   "img/zk/s03-06.png": "Aditivní a multiplikativní chyba",
   "img/zk/s03-07.png": "Kalibrace – reálná, ideální a kalibrovaná charakteristika",
-  "img/zk/s03-12.png": "Senzor s vnitřním šumem",
   "img/zk/s03-13-2.png": "Reprodukovatelnost",
   "img/zk/s03-13.png": "Hystereze",
-  "img/zk/s03-14.png": "Hystereze a reprodukovatelnost u jednoho senzoru",
   "img/zk/s03-15-2.png": "Model senzoru s proudovým výstupem",
   "img/zk/s03-15.png": "Model senzoru s napěťovým výstupem",
   "img/zk/s03-16-2.png": "Pracovní rozsah senzoru",
   "img/zk/s03-16.png": "Práh měření",
-  "img/zk/s03-19.png": "Dynamická odezva senzoru podle tlumení",
   "img/zk/s03-23.png": "Black-box senzoru a zpětné působení",
   "img/zk/s03-24.png": "Hlavní, vedlejší a chybové veličiny (tlakový senzor)",
-  "img/zk/s03-26-2.png": "Příklad: měřicí a kompenzační snímač",
   "img/zk/s03-26.png": "Kompenzační metoda",
   "img/zk/s03-27.png": "Diferenciální zapojení dvou senzorů",
   "img/zk/s03-28.png": "Zpětnovazební metoda",
   "img/zk/s03-29.png": "Linearizace sériovým členem",
-  "img/zk/s03-30.png": "Linearizace v digitálním tvaru",
   "img/zk/s03-32.png": "Korekce dynamické charakteristiky",
   "img/zk/s04a-04.png": "Náhradní zapojení kapacitního senzoru",
   "img/zk/s04a-05-2.png": "Změna vzdálenosti elektrod a charakteristika C(x)",
   "img/zk/s04a-05-3.png": "Diferenciální zapojení",
-  "img/zk/s04a-05.png": "Deskový kondenzátor – kapacita a impedance podle posunu",
-  "img/zk/s04a-06-2.png": "Diferenciální uspořádání",
-  "img/zk/s04a-06-3.png": "Chyba při změně vzdálenosti desek",
   "img/zk/s04a-06.png": "Posuv elektrod – uspořádání a charakteristiky",
-  "img/zk/s04a-07-2.png": "Válcový senzor – diferenciální uspořádání",
-  "img/zk/s04a-07.png": "Válcový kapacitní senzor posunu",
   "img/zk/s04a-09-2.png": "Rozdělení na kapacity C_A a C_B",
   "img/zk/s04a-09.png": "Zasouvání dielektrika – uspořádání a C(h)",
-  "img/zk/s04a-10-2.png": "Elektrody pro vodivou a nevodivou kapalinu",
-  "img/zk/s04a-10.png": "Měření výšky hladiny v zásobníku",
   "img/zk/s04a-11-2.png": "Dvě dielektrika v sérii",
-  "img/zk/s04a-11-3.png": "Charakteristika pro různá ε1/ε2",
   "img/zk/s04a-11.png": "Změna εr vlhkostí nebo teplotou",
   "img/zk/s04a-13.png": "Kapacitní dělič se střídavým výstupem",
   "img/zk/s04a-14.png": "Dělič s usměrňovačem – stejnosměrný a diferenciální výstup",
@@ -1612,32 +1566,21 @@ const NAMES = {
   "img/zk/s04b-04.png": "Model kapacitního tlakového senzoru",
   "img/zk/s04b-07.png": "Měřicí kapacita C a referenční C0",
   "img/zk/s04b-08.png": "Relativní citlivost v závislosti na γ",
-  "img/zk/s04b-11.png": "Dvouprstencová struktura",
   "img/zk/s04b-15.png": "Impedanční můstek",
   "img/zk/s04b-16.png": "Kapacitně řízený oscilátor (integrátor a komparátor)",
   "img/zk/s04b-19.png": "Obvod se spínanými kondenzátory",
   "img/zk/s04b-22.png": "Vyhodnocení s fázovým závěsem (PLL)",
   "img/zk/s05-04.png": "Podélný piezoelektrický jev",
   "img/zk/s05-05.png": "Příčný piezoelektrický jev",
-  "img/zk/s05-09.png": "Polarizace piezokeramiky",
-  "img/zk/s05-13.png": "Teplotní závislost εr a ztráta piezoelektrických vlastností",
-  "img/zk/s05-15-2.png": "Piezoelektrický aktuátor – deformace podle napětí",
-  "img/zk/s05-15.png": "Piezoelektrický senzor – namáhání a polarita náboje",
-  "img/zk/s05-18.png": "Oscilační módy piezoelektrických rezonátorů",
   "img/zk/s05-23.png": "Náhradní obvod senzoru a připojení k vyhodnocení",
   "img/zk/s05-24.png": "Impedanční převodníky a nábojový zesilovač",
-  "img/zk/s05-26.png": "Použití: dráha, tlak, síla, zrychlení, moment",
-  "img/zk/s06-02.png": "Hookeův zákon",
-  "img/zk/s06-03.png": "Odpor vodiče",
   "img/zk/s06-04.png": "Objemová deformace",
   "img/zk/s06-05.png": "Podélná deformace",
   "img/zk/s06-09.png": "Tenzometry s volným (nelepeným) drátkem",
   "img/zk/s06-10.png": "Lepené drátkové tenzometry",
-  "img/zk/s06-11.png": "Lepený tenzometr – řez strukturou",
   "img/zk/s06-14.png": "Fóliové tenzometry",
   "img/zk/s06-20.png": "Součinitel K – vliv dotace, osy a teploty",
   "img/zk/s06-21.png": "Lepené a difúzní polovodičové tenzometry",
-  "img/zk/s06-24.png": "Porovnání Si a kovového tenzometru",
   "img/zk/s06-32.png": "Wheatstoneův můstek s tenzometrem",
   "img/zk/s06-33.png": "Teplotní kompenzace kompenzačním tenzometrem",
   "img/zk/s06-34.png": "Dva aktivní tenzometry – citlivost 2×",
@@ -1645,8 +1588,6 @@ const NAMES = {
   "img/zk/s06-63.png": "Absolutní, diferenciální a manometrický senzor",
   "img/zk/s06-65.png": "Membrána se čtyřmi piezoodpory v můstku",
   "img/zk/s06-69.png": "Můstek bez kompenzace a s termistorem",
-  "img/zk/s06-70.png": "Obvod pro teplotní kompenzaci",
-  "img/zk/s07a-03.png": "Šíření povrchové vlny",
   "img/zk/s07a-04.png": "Interdigitální měniče na piezoelektrickém substrátu",
   "img/zk/s07a-05.png": "Oscilátor se SAW ve zpětné vazbě",
   "img/zk/s07a-13.png": "Teplota – zapojení a převodní charakteristika",
@@ -1656,11 +1597,8 @@ const NAMES = {
   "img/zk/s07b-03.png": "Závislost rychlosti zvuku na teplotě a tlaku",
   "img/zk/s07b-06-2.png": "Blokové zapojení ultrazvukového systému",
   "img/zk/s07b-06.png": "Vyslání a příjem impulzu, časový průběh",
-  "img/zk/s07b-08.png": "Synchronizace, prostorové oddělení a časový multiplex",
   "img/zk/s08-10.png": "R(t)/R0 pro Ni, W a Pt",
   "img/zk/s08-13.png": "2-, 3- a 4vodičové zapojení",
-  "img/zk/s08-14.png": "Vyhodnocení: můstek a proudový zdroj s OZ",
-  "img/zk/s08-17.png": "Můstek s termistorem",
   "img/zk/s08-18.png": "Charakteristiky NTC a PTC",
   "img/zk/s08-19.png": "Monokrystalický Si senzor – struktura a charakteristiky",
   "img/zk/s08-25.png": "V-A charakteristika, U(T) a široký teplotní rozsah",
@@ -1673,12 +1611,9 @@ const NAMES = {
   "img/zk/s08-46.png": "Membrána s termočlánky – pohled shora",
   "img/zk/s08-52.png": "Bolometrická matice pro termokamery",
   "img/zk/s08-68.png": "SAW teplotní senzor – zapojení a závislost frekvence na teplotě",
-  "img/zk/s08-72.png": "Typy kryogenních senzorů a jejich teplotní rozsahy",
-  "img/zk/s08-75.png": "Napětí na přechodu v širokém rozsahu teplot",
   "img/zk/s09-04.png": "Princip Hallova senzoru",
   "img/zk/s09-10.png": "Přiblížení a posuv feromagnetika",
   "img/zk/s09-13.png": "Diferenciální uspořádání pro měření posuvu x",
-  "img/zk/s09-16-2.png": "Vnitřní bloková struktura Hallova obvodu",
   "img/zk/s09-16.png": "Vyhodnocovací zapojení Hallova senzoru",
   "img/zk/s09-28.png": "Princip magnetoodporového senzoru",
   "img/zk/s09-29.png": "Směrová citlivost polovodiče a kovu (R = f(B))",
@@ -1686,42 +1621,26 @@ const NAMES = {
   "img/zk/s09-31.png": "Vyhodnocení – můstek se zesilovačem",
   "img/zk/s09-35-2.png": "V-A charakteristiky v magnetickém poli",
   "img/zk/s09-35.png": "Struktura magnetodiody (p+ – n – n+)",
-  "img/zk/s09-36.png": "Magnetodioda na safíru (SOS)",
   "img/zk/s09-40.png": "Laterální bipolární magnetotranzistor",
   "img/zk/s09-46.png": "Smyčka se dvěma Josephsonovými přechody",
-  "img/zk/s09-47.png": "Struktura SQUID a vstupní cívka",
   "img/zk/s10-05.png": "Model jednoosého akcelerometru",
   "img/zk/s10-09.png": "Vetknutý nosník s piezoodporem a seismickou hmotou",
-  "img/zk/s10-11-2.png": "Integrovaný nosník s vrstvou ZnO",
   "img/zk/s10-11.png": "Zjednodušená struktura se seismickou hmotou",
   "img/zk/s10-14.png": "Diferenciální kapacitní akcelerometr",
   "img/zk/s10-17.png": "Hřebenové uspořádání v klidu a při zrychlení",
-  "img/zk/s10-20-2.png": "Detail MEMS struktury",
-  "img/zk/s10-20.png": "Měřicí a samotestovací část",
-  "img/zk/s11-12.png": "Rychlostní profil v potrubí",
   "img/zk/s11-15.png": "Clona (zúžení) a porézní odpor s diferenciálním snímačem tlaku",
-  "img/zk/s11-17-2.png": "Řez potrubím – směr B, toku a napětí",
-  "img/zk/s11-17-3.png": "Vyhodnocovací obvod se synchronním demodulátorem",
   "img/zk/s11-17.png": "Potrubí v magnetickém poli s elektrodami",
-  "img/zk/s11-18.png": "Prostorové uspořádání cívek a elektrod",
   "img/zk/s11-22.png": "Senzory v ose – rozdíl frekvencí",
   "img/zk/s11-23-2.png": "Vyhodnocení fázovým posuvem ΔT",
   "img/zk/s11-23.png": "Senzory pod úhlem Θ",
-  "img/zk/s11-24.png": "Obvod s přepínáním směru šíření",
   "img/zk/s11-29.png": "Lopatkové kolo v potrubí",
-  "img/zk/s11-30.png": "Turbínka se snímačem otáček",
   "img/zk/s11-40.png": "Princip – odpor ochlazovaný proudem",
   "img/zk/s11-41.png": "Můstek s měřicím a referenčním termistorem",
-  "img/zk/s11-43.png": "Zapojení s konstantní teplotní diferencí",
   "img/zk/s11-48.png": "Příklad anemometru s termistory",
   "img/zk/s11-49.png": "Příklad anemometru s diodami",
   "img/zk/s11-52.png": "Ohřívač a teplotní senzory R0, Rs v potrubí",
-  "img/zk/s11-53.png": "Zapojení do můstku a charakteristiky",
-  "img/zk/s11-55-2.png": "Kapilára s ohřevem",
   "img/zk/s11-55.png": "Prvky vně potrubí",
   "img/zk/s11-62.png": "Bypass s ohřevem a teplotní profil trubky",
-  "img/zk/s11-68.png": "Fluidický oscilátor – princip",
-  "img/zk/s11-74.png": "Fluidický oscilátor – vyhodnocování",
   "img/zk/s11-77-2.png": "Řetězec vyhodnocení signálu",
   "img/zk/s11-77.png": "Vírový senzor – překážka a termistor v kanálku",
   'img/slunce.png':'Sluneční záření',
