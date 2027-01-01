@@ -1,5 +1,5 @@
 // offline provoz: vlastní soubory nejdřív ze sítě (ať se projeví nové verze), KaTeX z mezipaměti
-const CACHE = 'karticky-v9';
+const CACHE = 'karticky-v10';
 const FILES = [
   "./",
   "index.html",
@@ -115,6 +115,8 @@ const FILES = [
   "img/zk/s07b-06.png",
   "img/zk/s08-10.png",
   "img/zk/s08-13.png",
+  "img/zk/s08-14.png",
+  "img/zk/s08-14-2.png",
   "img/zk/s08-18.png",
   "img/zk/s08-19.png",
   "img/zk/s08-25.png",

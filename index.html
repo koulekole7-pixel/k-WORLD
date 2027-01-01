@@ -1017,10 +1017,12 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "8. Teplotní senzory",
    "otazka": "Odporové kovové teplotní senzory (RTD), typické materiály, typický teplotní rozsah, aproximace průběhu odporu v závislosti na teplotě, obvodová zapojení pro vyhodnocování signálu z RTD",
-   "odpoved": "Princip: odpor čistých kovů ==**roste s teplotou**==, protože kmity mřížky víc brzdí elektrony.\n**Materiály**: ==platina== (nejběžnější, stálá, −260 až 630 °C), ==nikl== (levnější, citlivější, ale nelineární, −60 až 120 °C), ==měď== (malý rozsah).\n**Aproximace**:\n$$\\boxed{R = R_0(1+\\alpha\\vartheta+\\beta\\vartheta^2+\\gamma\\vartheta^3)}$$\n$R_0$ je odpor při 0 °C. V malém rozsahu stačí $\\boxed{R = R_0(1+\\alpha\\vartheta)}$.\n**Vyhodnocení**: Wheatstoneův můstek, nebo zdroj konstantního proudu a zesilovač ($U = IR$). Proud musí být malý, aby senzor sám sebe neohříval.\n**Odpor vedení** se ve dvouvodičovém zapojení přičítá k senzoru. ==**Třívodičové**== zapojení ho rozdělí do sousedních větví můstku, kde se odečte. ==**Čtyřvodičové**== vede proud jedním párem a napětí měří druhým, takže na vedení nezávisí.",
+   "odpoved": "Princip: odpor čistých kovů ==**roste s teplotou**==, protože kmity mřížky víc brzdí elektrony.\n**Materiály**: především čisté kovy (Pt, Ni, Cu…)\n• ==platina== (vysoká cena, lineární, nejběžnější, −260 až 630 °C)\n• ==nikl== (nižší teploty, nízká cena, nelineární, −60 až 120 °C)\n• ==wolfram== (vysoce lineární)\n• ==měď== (menší teplotní rozsahy)\n• ==slitiny Ni== (nižší teploty, nízká cena)\n• ==slitiny Ag, Au== (do 120 °C)\n**Aproximace**:\n$$\\boxed{R = R_0(1+\\alpha\\vartheta+\\beta\\vartheta^2+\\gamma\\vartheta^3)}$$\n$R_0$ je odpor při 0 °C. V malém rozsahu stačí $\\boxed{R = R_0(1+\\alpha\\vartheta)}$.\n**Vyhodnocení**: Wheatstoneův můstek, nebo zdroj konstantního proudu a zesilovač ($U = IR$). Proud musí být malý, aby senzor sám sebe neohříval.\n**Odpor vedení** se ve dvouvodičovém zapojení přičítá k senzoru. ==**Třívodičové**== zapojení ho rozdělí do sousedních větví můstku, kde se odečte. ==**Čtyřvodičové**== vede proud jedním párem a napětí měří druhým, takže na vedení nezávisí.\n**Můstek s OZ**: ==PT100== je v jedné větvi můstku napájeného z +5 V. Napětí z úhlopříčky můstku jde přes $R_4$ a $R_5$ na vstupy operačního zesilovače se zpětnou vazbou $R_6$.\n**Proudový zdroj s OZ**: ==zdroj proudu 1 mA== napájí senzor Pt100, operační zesilovač zesílí napětí na něm (zesílení 70) a výsledek ukazuje digitální zobrazovač.",
    "obrazek": [
     "img/zk/s08-10.png",
-    "img/zk/s08-13.png"
+    "img/zk/s08-13.png",
+    "img/zk/s08-14.png",
+    "img/zk/s08-14-2.png"
    ]
   },
   {
@@ -1045,7 +1047,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "8. Teplotní senzory",
    "otazka": "Termoelektrické kovové teplotní senzory, materiály, princip činnosti, typické charakteristiky, princip vyhodnocování signálu z termočlánků",
-   "odpoved": "==**Seebeckův jev**==: spojí-li se dva různé kovy a spoje mají různé teploty, vzniká termoelektrické napětí úměrné ==rozdílu teplot==:\n$$\\boxed{U = \\alpha_{AB}(T_1 - T_2)}$$\n**Materiály**: typ K (NiCr–Ni, nejběžnější, do 1200 °C), J (Fe–CuNi, do 750 °C), T (Cu–CuNi, nízké teploty), S, R, B (PtRh, do 1700 °C). Charakteristiky jsou téměř lineární, napětí jen desítky µV/K.\n**Vyhodnocení**: napětí se zesílí. Termočlánek měří jen **rozdíl** teplot, proto se k výsledku přičítá teplota ==studeného (srovnávacího) konce==, měřená jiným senzorem.",
+   "odpoved": "==**Seebeckův jev**==: spojí-li se dva různé kovy a spoje mají různé teploty, vzniká termoelektrické napětí úměrné ==rozdílu teplot==:\n$$\\boxed{U = \\alpha_{AB}(T_1 - T_2)}$$\n**Materiály**:\n• ==**Chromel-Constantan**== (E křivka): pro použití pro teploty do cca 870–900 °C ve vakuu nebo inertním prostředí. Při záporných teplotách nekoroduje. Mají nejvyšší výstupní napětí ze všech standardních kovových termočlánků.\n• ==**Platinum-Rhodium**== (S a R křivka): velká odolnost proti oxidaci a korozi. Horní hranice pracovních teplot: dlouhodobě do cca 1450–1540 °C, krátkodobě do 1600 °C.\n• ==**Wolfram-Rhenium (W-Re)**== (C křivka): pro měření teplot do cca 2320 °C (krátkodobě maximálně do 2760 °C).\nCharakteristiky jsou téměř lineární, napětí jen desítky µV/K.\n**Vyhodnocení**: napětí se zesílí. Termočlánek měří jen **rozdíl** teplot, proto se k výsledku přičítá teplota ==studeného (srovnávacího) konce==, měřená jiným senzorem.",
    "obrazek": [
     "img/zk/s08-37.png",
     "img/zk/s08-39.png",
@@ -1074,7 +1076,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "8. Teplotní senzory",
    "otazka": "Teplotní senzory pro měření kryogenních teplot, základní typy teplotních senzorů, teplotní rozsahy.",
-   "odpoved": "Kryogenní teploty jsou přibližně ==**od 50 K níže**==. Běžné senzory tam ztrácejí citlivost.\n• ==**Odporové**==: platina (asi 14 až 850 K), rhodium-železo (0,65 až 400 K), germanium (0,05 až 100 K), oxid ruthenia (od 0,05 K)\n• ==**Diodové**==: Si a GaAlAs, 1,4 až 500 K\n• ==**Termočlánky**==: asi od 1,4 K, ale s malým napětím\n• ==**Kapacitní**==: 1,4 až 290 K, málo citlivé na magnetické pole\n• ==**Šumové**==: ze šumového napětí odporu $\\overline{u^2} = 4kTR\\,\\Delta f$ plyne přímo $T$"
+   "odpoved": "Kryogenní teploty jsou přibližně ==**od 50 K níže**==. Běžné senzory tam ztrácejí citlivost.\n• ==**Termoelektrické články**==: jednoduché a laciné, ale termoelektrické napětí je malé a není stabilní\n• ==**Odporové senzory**==: **kovové** (platina, 2 až 90 K), **uhlíkové** (záporná teplotní charakteristika, 1 až 20 K, popřípadě 0,01 až 1 K), **termistory** (až od 20 K)\n• ==**Kapacitní**==: vhodné v silném magnetickém poli, dielektrikem je krystalické sklo; v lineárním úseku (do 5 K) 250 pF/K\n• ==**Magnetický princip**==: mK až 5 K, teplotní závislost magnetické susceptibility paramagnetických solí\n• ==**Šumové**==: ze šumového napětí odporu $\\overline{u^2} = 4kTR\\,\\Delta f$ plyne přímo $T$\n• ==**p-n přechod**==: do 50 K citlivost asi −2 mV/K, pod 50 K jiné koeficienty udávané výrobcem (Si – 55 mV/K pro 1 až 30 K); značně citlivý na magnetické pole"
   },
   {
    "okruh": "9. Magnetické senzory",
