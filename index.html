@@ -280,7 +280,7 @@ footer button:hover{color:var(--text)}
 {
 "okruh": "4. Detektory kovů",
 "otazka": "Na jakém principu pracuje záznějový detektor kovů (BFO)?",
-"odpoved": "Kov změní indukčnost hledací cívky a tím frekvenci oscilátoru $f_0=\\dfrac{1}{2\\pi\\sqrt{LC}}$. Signál se smíchá se signálem referenčního oscilátoru a vyhodnocuje se jen **rozdílová frekvence** (zázněj), obvykle slyšitelná."
+"odpoved": "Konstrukce: Hledací a referenční oscilátor (oba kolem 100 kHz), směšovač, usměrňovač s vyhlazením a sluchátka.\nPrincip: Bez kovu mají oba oscilátory stejnou nebo velmi blízkou frekvenci (samotných 100 kHz není slyšet). Kov u cívky změní její indukčnost a posune frekvenci hledacího oscilátoru. Ve směšovači se oba signály sečtou (vznikne zázněj) a po usměrnění zůstane jen jejich nízkofrekvenční rozdíl. Ten už je v akustické oblasti, takže změnu slyšíš jako tón."
 },
 {
 "okruh": "4. Detektory kovů",
@@ -290,7 +290,7 @@ footer button:hover{color:var(--text)}
 {
 "okruh": "4. Detektory kovů",
 "otazka": "Co je to zázněj?",
-"odpoved": "Jev vznikající sečtením dvou signálů s blízkými frekvencemi: amplituda výsledného signálu se periodicky mění v rytmu **rozdílové frekvence**.\n$$\\sin\\omega t+\\sin(\\omega+\\Delta\\omega)t=2\\sin\\!\\left(\\omega+\\tfrac{\\Delta\\omega}{2}\\right)t\\,\\cos\\tfrac{\\Delta\\omega}{2}t$$",
+"odpoved": "Jev vznikající sečtením dvou signálů s blízkými frekvencemi: amplituda výsledného signálu se periodicky mění v rytmu **rozdílové frekvence**.",
 "obrazek": [
 "img/zaznej.png"
 ]
@@ -313,13 +313,12 @@ footer button:hover{color:var(--text)}
 {
 "okruh": "4. Detektory kovů",
 "otazka": "Jak ovlivňuje pracovní frekvence detektoru jeho citlivost na mineralizované prostředí (vlhká půda, ruka)?",
-"odpoved": "Čím **vyšší** frekvence, tím větší citlivost na mineralizované prostředí (rušivé signály). BFO (~100 kHz) a útlumový (~200 kHz) reagují, TR do 20 kHz je ovlivněn minimálně."
+"odpoved": "Čím **vyšší** frekvence, tím větší citlivost na mineralizované prostředí (rušivé signály)."
 },
 {
 "okruh": "4. Detektory kovů",
 "otazka": "Jaký je maximální dosah záznějového detektoru s hledací cívkou o průměru 15 cm?",
-"odpoved": "V protokolech to přímo uvedeno není. Dosah se zjišťuje měřením v úloze.",
-"mimo": "Orientační pravidlo: pro velký předmět zhruba průměr cívky (kolem 15 cm), pro drobné mince jen několik cm. Raději použij hodnotu ze svého měření nebo ze cvičení."
+"odpoved": "Obecně platí u záznějových (BFO) detektorů jednoduché pravidlo – maximální dosah přibližně odpovídá průměru hledací cívky, takže pro cívku 15 cm je dosah cca 15 cm."
 },
 {
 "okruh": "5. MEMS akcelerometry",
@@ -329,7 +328,7 @@ footer button:hover{color:var(--text)}
 {
 "okruh": "5. MEMS akcelerometry",
 "otazka": "Jaké průběhy napětí z akcelerometru lze očekávat u harmonických vibrací a skokových změn polohy?",
-"odpoved": "Akcelerometr měří druhou derivaci polohy.\n**Harmonické:** $y=Y_m\\sin\\omega t \\Rightarrow a=-\\omega^2 Y_m\\sin\\omega t$ – opět sinus, v protifázi, amplituda roste s $\\omega^2$.\n**Skok polohy:** krátké špičky opačné polarity na hranách, mezi nimi nula; reálně po nich doznívají tlumené vlastní kmity soustavy."
+"odpoved": "Akcelerometr měří druhou derivaci polohy.\n**Harmonické:** Harmonický (sinusový) průběh o stejné frekvenci, jakou mají samotné vibrace.\n**Skok polohy:** krátké špičky opačné polarity na hranách, mezi nimi nula; reálně po nich doznívají tlumené vlastní kmity soustavy."
 },
 {
 "okruh": "5. MEMS akcelerometry",
@@ -349,16 +348,12 @@ footer button:hover{color:var(--text)}
 {
 "okruh": "6. Optické senzory",
 "otazka": "V jakém rozsahu lze využít senzor vzdálenosti GP2D120?",
-"odpoved": "Přibližně od $4$ do $30$–$40\\ \\text{cm}$. Pod cca 3 cm charakteristika prudce klesá, takže jedno napětí odpovídá dvěma vzdálenostem (odvozeno z grafu výrobce v protokolu, ten sahá do 40 cm).",
-"mimo": "Katalog Sharp udává rozsah 4–30 cm.",
-"obrazek": [
-"img/gp2d120.png"
-]
+"odpoved": "Přibližně od $4$ do $30$–$40\\ \\text{cm}$."
 },
 {
 "okruh": "6. Optické senzory",
 "otazka": "Jaké jsou vlastnosti Grayova kódu?",
-"odpoved": "Mezi dvěma po sobě jdoucími stavy se změní **vždy jen jeden bit**, takže nemohou vzniknout falešné mezistavy. Proto je „bezpečný“ pro kodéry. Konstruuje se zrcadlením: kód se zrcadlově přepíše, horní polovině se předřadí 0, spodní 1."
+"odpoved": "Mezi dvěma po sobě jdoucími stavy se změní **vždy jen jeden bit**, takže nemohou vzniknout falešné mezistavy. Proto je „bezpečný“ pro kodéry."
 },
 {
 "okruh": "6. Optické senzory",
@@ -395,7 +390,7 @@ footer button:hover{color:var(--text)}
 {
 "okruh": "7. Teplotní senzory",
 "otazka": "Jaké jsou vlastnosti PT1000, PN diody, NTC termistoru a KTY 83-120 z hlediska linearity a citlivosti?",
-"odpoved": "**PT1000:** téměř lineární, malá citlivost (dle tabulky asi $3{,}85\\ \\Omega/^\\circ\\text{C}$, tj. cca 0,39 %/°C).\n**PN dioda:** mírně nelineární, napětí s teplotou klesá.\n**NTC:** vysoká citlivost, silně nelineární (nutná linearizace).\n**KTY:** křemíkový, kladný koeficient, prakticky lineární (protokol a katalog popisují KTY82).",
+"odpoved": "**PT1000:** téměř lineární, malá citlivost (dle tabulky asi $3{,}85\\ \\Omega/^\\circ\\text{C}$, tj. cca 0,39 %/°C).\n**PN dioda:** mírně nelineární, napětí s teplotou klesá.\n**NTC:** vysoká citlivost, silně nelineární (nutná linearizace).\n**KTY:** křemíkový, kladný koeficient, prakticky lineární.",
 "mimo": "KTY83-120 v podkladech není. Má podobné chování: R₂₅ ≈ 1000 Ω, citlivost asi 0,8 %/°C (tedy zhruba dvojnásobná proti Pt). Dioda: asi −2 mV/°C.",
 "obrazek": [
 "img/teplotni-senzory.svg"
@@ -404,8 +399,7 @@ footer button:hover{color:var(--text)}
 {
 "okruh": "7. Teplotní senzory",
 "otazka": "Jakou citlivost má křemíková dioda?",
-"odpoved": "V protokolech to přímo uvedeno není. Má se určit měřením.",
-"mimo": "Přibližně $-2\\ \\text{mV}/^\\circ\\text{C}$ (napětí v propustném směru s rostoucí teplotou klesá)."
+"odpoved": "-2 mV/°C"
 },
 {
 "okruh": "7. Teplotní senzory",
@@ -428,10 +422,7 @@ footer button:hover{color:var(--text)}
 {
 "okruh": "8. Ultrazvuk a plyny",
 "otazka": "Na jakém principu pracuje ultrazvukový senzor vzdálenosti?",
-"odpoved": "Vysílač vyšle krátký shluk ultrazvuku, ten se odrazí od překážky a přijímač zachytí ozvěnu. Z **doby letu** $t$ se určí vzdálenost (dělí se dvěma – cesta tam i zpět):\n$$d=\\frac{v\\,t}{2}$$",
-"obrazek": [
-"img/ultrazvuk-prubehy.png"
-]
+"odpoved": "Vysílač vyšle krátký shluk ultrazvuku, ten se odrazí od překážky a přijímač zachytí ozvěnu. Z **doby letu** $t$ se určí vzdálenost (dělí se dvěma – cesta tam i zpět):\n$$d=\\frac{v\\,t}{2}$$"
 },
 {
 "okruh": "8. Ultrazvuk a plyny",
@@ -457,18 +448,12 @@ footer button:hover{color:var(--text)}
 {
 "okruh": "8. Ultrazvuk a plyny",
 "otazka": "Jaká je selektivita senzorů plynů řady TGS?",
-"odpoved": "**Malá** – každý senzor reaguje na více plynů, jen s různou citlivostí. K rozpoznání konkrétního plynu je třeba použít více typů senzorů a vyhodnotit poměr jejich odezev.",
-"obrazek": [
-"img/tgs-citlivost.png"
-]
+"odpoved": "**Malá** – každý senzor reaguje na více plynů, jen s různou citlivostí. K rozpoznání konkrétního plynu je třeba použít více typů senzorů a vyhodnotit poměr jejich odezev."
 },
 {
 "okruh": "8. Ultrazvuk a plyny",
 "otazka": "Jaký je vliv teploty měřeného vzduchu na výstupní signál senzoru řady TGS?",
-"odpoved": "**Výrazný** (stejně jako vlhkost). Podle charakteristiky TGS 2600 s rostoucí teplotou a vlhkostí klesá poměr $R_S/R_0$, což může vypadat jako přítomnost plynu. Pro přesné měření je nutná **teplotní kompenzace** (např. termistorem).",
-"obrazek": [
-"img/tgs-teplota.png"
-]
+"odpoved": "**Výrazný** (stejně jako vlhkost). Podle charakteristiky TGS 2600 s rostoucí teplotou a vlhkostí klesá poměr $R_S/R_0$, což může vypadat jako přítomnost plynu. Pro přesné měření je nutná **teplotní kompenzace** (např. termistorem)."
 },
 {
 "okruh": "9. Termočlánek a Peltier",
