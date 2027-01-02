@@ -1070,7 +1070,6 @@ footer button:hover{color:var(--text)}
    "obrazek": [
     "img/zk/s09-04.png",
     "img/zk/s09-10.png",
-    "img/zk/s09-13.png",
     "img/zk/s09-16.png"
    ]
   },
@@ -1081,14 +1080,13 @@ footer button:hover{color:var(--text)}
    "obrazek": [
     "img/zk/s09-28.png",
     "img/zk/s09-29.png",
-    "img/zk/s09-31.png",
-    "img/zk/s09-31-2.png"
+    "img/zk/s09-31.png"
    ]
   },
   {
    "okruh": "9. Magnetické senzory",
    "otazka": "Magnetodioda, princip činnosti zjednodušené struktury magnetodiody",
-   "odpoved": "Magnetodioda je dlouhá slabě dotovaná oblast mezi ==**p⁺ a n⁺**==, do které se injektují díry i elektrony. Jeden bok destičky má ==**velkou rychlost rekombinace**== a druhý malou.\nPole $B$ Lorentzovou silou tlačí oba druhy nosičů (jdou proti sobě) ==**ke stejnému boku**==. K boku s velkou rekombinací: nosiče zanikají, ==odpor roste a proud klesá==. K druhému boku: proud vzroste. Mění se tak V-A charakteristika a směr pole lze rozlišit.\nCitlivost je velká, ale nelineární a teplotně závislá.",
+   "odpoved": "Magnetodioda je dlouhá slabě dotovaná oblast mezi ==**p⁺ a n⁺**==, do které se injektují díry i elektrony. Po připojení napětí proudí středem diody elektrony a díry (jdou proti sobě), které vnější magnetické pole pomocí ==Lorentzovy síly== vytlačuje ==**ke stejnému boku**==, k jedné z bočních stěn.\nJedna stěna je upravená tak, aby na ní náboje rychle zanikaly (==**vysoká rekombinace**==), zatímco na protilehlé stěně přežívají (==**nízká rekombinace**==). Podle směru a velikosti magnetického pole tak v diodě buď ubývá, nebo přibývá volných nábojů: k boku s vysokou rekombinací ==odpor roste a proud klesá==, k druhému boku proud vzroste. Tím se mění elektrický odpor diody (V-A charakteristika) a směr pole lze rozlišit.\nCitlivost je velká, ale nelineární a teplotně závislá.",
    "obrazek": [
     "img/zk/s09-35.png",
     "img/zk/s09-35-2.png"
@@ -1097,7 +1095,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "9. Magnetické senzory",
    "otazka": "Magnetotranzistor, základní struktura bipolárního laterálního magnetotranzistoru, princip činnosti.",
-   "odpoved": "Laterální bipolární magnetotranzistor má na povrchu čipu emitor, ==**dva kolektory**== a dva bázové kontakty. Bez pole se proud emitoru dělí mezi kolektory stejně. Pole $B$ kolmé k povrchu Lorentzovou silou ==proud vychýlí k jednomu z nich==:\n$$\\boxed{\\Delta I_C = I_{C1} - I_{C2} \\sim B}$$\nNapětí mezi bázovými kontakty urychluje nosiče a vzniklé Hallovo pole vychýlení ještě zvětšuje.",
+   "odpoved": "Napětí mezi bázovými kontakty ($b_1, b_2$) vyvolá v magnetickém poli $B_z$ Hallovo napětí, které spolu s Lorentzovou silou vychyluje emitorový proud ($I_e$) více k jednomu z kolektorů ($c_1$ nebo $c_2$). Rozdíl proudů mezi oběma kolektory pak udává velikost i směr magnetického pole.",
    "obrazek": [
     "img/zk/s09-40.png"
    ]
@@ -1105,7 +1103,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "9. Magnetické senzory",
    "otazka": "SQUID, princip činnosti struktury SQUID, nejmenší měřitelné magnetické pole, typy plynů k dosažení kryogenních teplot.",
-   "odpoved": "**SQUID** je supravodivá smyčka přerušená ==**dvěma Josephsonovými přechody**==, tenkými izolanty, kterými supravodivý proud tuneluje. Proud $I$ se rozdělí do obou větví a za smyčkou se sčítá. Magnetický tok $\\Phi$ posouvá fáze vln v obou větvích proti sobě, takže ==**interferují**==:\n$$I = I_a + I_b$$\nJejich fázový rozdíl je úměrný toku $\\Phi$, proto lze měřit velmi malá pole. ==**Nejmenší pole**== je řádu $10^{-18}$ T (udává se $5\\cdot10^{-18}$ T).\n**Chlazení**: ==kapalné helium== (4,2 K, niob, nejpřesnější) nebo ==kapalný dusík== (77 K, YBaCuO, levnější, méně přesné).",
+   "odpoved": "**SQUID** = supravodivé kvantové interferenční zařízení\n**Josephsonův jev** = vznik proudu mezi dvěma supravodiči oddělenými vrstvou izolantu\n**SQUID** je supravodivá smyčka přerušená ==**dvěma Josephsonovými přechody**==, tenkými izolanty, kterými supravodivý proud tuneluje. Proud $I$ se rozdělí do obou větví a za smyčkou se sčítá. Magnetický tok $\\Phi$ posouvá fáze vln v obou větvích proti sobě, takže ==**interferují**==:\n$$I = I_a + I_b$$\nJejich fázový rozdíl je úměrný toku $\\Phi$, proto lze měřit velmi malá pole. ==**Nejmenší pole**== je řádu $10^{-18}$ T (udává se $5\\cdot10^{-18}$ T).\n**Chlazení**: ==kapalné helium== (4,2 K, niob, nejpřesnější) nebo ==kapalný dusík== (77 K, YBaCuO, levnější, méně přesné).",
    "mimo": "Výstup je periodický s kvantem toku $\\Phi_0 = h/2e \\approx 2{,}07\\cdot10^{-15}$ Wb; He vře při 4,2 K, N₂ při 77 K.",
    "obrazek": [
     "img/zk/s09-46.png"
@@ -1122,7 +1120,7 @@ footer button:hover{color:var(--text)}
   {
    "okruh": "10. Akcelerometry",
    "otazka": "Akcelerometr: Nakreslete a vysvětlete princip činnosti, co je to seismická hmota, napište základní rovnici popisující pohyb hmoty u jednoosého akcelerometru",
-   "odpoved": "Uvnitř pouzdra je ==**seismická (setrvačná) hmota**== $m$, uložená na pružině $k$ a tlumiči $b$. Když pouzdro zrychlí, hmota se díky setrvačnosti ==opozdí a vychýlí== se o $x$. ==Výchylka je mírou zrychlení==.\nPohyb základny je $y$, absolutní poloha hmoty $z = x + y$. Na hmotu působí jen pružina a tlumič:\n$$m\\ddot z + b\\dot x + kx = 0\\quad\\Rightarrow\\quad \\boxed{m\\ddot x + b\\dot x + kx = -m\\ddot y}$$\nPři pomalých změnách (pod rezonancí $\\omega_0 = \\sqrt{k/m}$) jsou derivace $x$ zanedbatelné:\n$$kx = -ma\\quad\\Rightarrow\\quad \\boxed{x = -\\frac{m}{k}a}$$\nVětší hmota a měkčí pružina dají větší citlivost, ale menší frekvenční rozsah.",
+   "odpoved": "**Absolutního zrychlení** – měření zrychlení vůči zemi, např. zemská přitažlivost.\n**Relativního zrychlení** – měření zrychlení hmoty vůči pohybujícímu se předmětu.\nUvnitř pouzdra je ==**seismická (setrvačná) hmota**== $m$, uložená na pružině $k$ a tlumiči $b$. Když pouzdro zrychlí, hmota se díky setrvačnosti ==opozdí a vychýlí== se o $x$. ==Výchylka je mírou zrychlení==.\n**Akcelerometr se skládá z:**\n• **základny** pevně spojené s měřeným objektem (M),\n• **pružně** ($k$) uložené **setrvačné hmoty** ($m$), jejíž výchylka vůči základně se vyhodnocuje,\n• **tlumení** (viskózního) ($b$), které představují jak fyzické tlumiče, tak např. proudění vzduchu při pohybu hmoty.\nPohyb základny je $y$, absolutní poloha hmoty $z = x + y$. Na hmotu působí jen pružina a tlumič:\n$$m\\ddot{z} + b\\dot{x} + kx = 0 \\quad \\text{resp. po dosazení } z = x + y: \\quad m\\ddot{x} + b\\dot{x} + kx = -m\\ddot{y}$$\nVětší hmota a měkčí pružina dají větší citlivost, ale menší frekvenční rozsah.",
    "obrazek": [
     "img/zk/s10-05.png"
    ]
@@ -1131,6 +1129,7 @@ footer button:hover{color:var(--text)}
    "okruh": "10. Akcelerometry",
    "otazka": "Akcelerometr s principem piezoelektrickým: Nakreslete zjednodušeně základní strukturu a popište princip činnosti akcelerometru",
    "odpoved": "Na ==**piezokrystalu**== s elektrodami sedí ==**seismická hmota**==. Při zrychlení tlačí hmota na krystal silou $F = ma$ a vzniká náboj:\n$$\\boxed{Q = k_p F = k_p\\,m\\,a}$$\nJe tuhý, má široké frekvenční pásmo a hodí se na vibrace a rázy. ==**Statické zrychlení neměří**==, náboj se vybije.",
+   "mimo": "Rovnice $Q = k_p F = k_p\\,m\\,a$ uvedená na této kartičce není v prezentaci.",
    "obrazek": [
     "img/zk/s10-11.png"
    ]
